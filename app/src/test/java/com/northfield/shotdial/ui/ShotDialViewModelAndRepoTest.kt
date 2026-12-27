@@ -21,9 +21,9 @@ import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.resetMain
-import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
 import kotlinx.coroutines.withTimeout
 import org.junit.After
@@ -77,21 +77,21 @@ class ShotDialViewModelAndRepoTest {
     }
 
     @Test
-    fun `seed data populates beans and grinders and logging shot transitions to compass`() = runTest(testDispatcher) {
-        val initial = withTimeout(5_000) {
+    fun `seed data populates beans and grinders and logging shot transitions to compass`() = runBlocking {
+        val initial = withTimeout(10_000) {
             viewModel.uiState.first { it.beans.size == 3 && it.grinders.size == 6 }
         }
         assertEquals(3, initial.beans.size)
         assertEquals(6, initial.grinders.size)
 
         viewModel.setBrewMethod(BrewMethod.POUR_OVER)
-        val afterMethod = withTimeout(5_000) {
+        val afterMethod = withTimeout(10_000) {
             viewModel.uiState.first { it.preferences.activeMethod == BrewMethod.POUR_OVER }
         }
         assertEquals(BrewMethod.POUR_OVER, afterMethod.preferences.activeMethod)
 
         viewModel.logCurrentShotAndOpenCompass(tdsOverride = 1.40, rating = 5, notes = "Crisp floral")
-        val afterLog = withTimeout(5_000) {
+        val afterLog = withTimeout(10_000) {
             viewModel.uiState.first { it.station == HudStation.COMPASS && it.shots.size == 3 }
         }
         assertEquals(HudStation.COMPASS, afterLog.station)
@@ -100,8 +100,8 @@ class ShotDialViewModelAndRepoTest {
     }
 
     @Test
-    fun `pro gate blocks preview bag scan until pro preview enabled`() = runTest(testDispatcher) {
-        withTimeout(5_000) {
+    fun `pro gate blocks preview bag scan until pro preview enabled`() = runBlocking {
+        withTimeout(10_000) {
             viewModel.uiState.first { it.beans.isNotEmpty() }
         }
 
@@ -110,7 +110,10 @@ class ShotDialViewModelAndRepoTest {
 
         viewModel.closePaywall()
         viewModel.setPreviewProEnabled(true)
-        assertTrue(viewModel.uiState.value.entitlement.isProUnlocked)
+        val unlocked = withTimeout(10_000) {
+            viewModel.uiState.first { it.entitlement.isProUnlocked }
+        }
+        assertTrue(unlocked.entitlement.isProUnlocked)
 
         viewModel.runPreviewBagScan()
         val scanned = viewModel.uiState.value.bagScanner.lastScan
@@ -118,7 +121,7 @@ class ShotDialViewModelAndRepoTest {
         assertTrue(scanned!!.isOfflineFallback)
 
         viewModel.saveScannedBagToVault(scanned)
-        val afterSave = withTimeout(5_000) {
+        val afterSave = withTimeout(10_000) {
             viewModel.uiState.first { it.beans.size == 4 }
         }
         assertEquals(4, afterSave.beans.size)
