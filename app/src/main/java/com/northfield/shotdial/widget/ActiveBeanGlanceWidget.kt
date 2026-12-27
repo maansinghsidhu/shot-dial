@@ -49,9 +49,6 @@ class ActiveBeanGlanceWidgetReceiver : GlanceAppWidgetReceiver() {
 @Composable
 private fun ActiveBeanWidgetContent(snapshot: WidgetSnapshot) {
     val bgDark = Color(0xFF11100F)
-    val cardDark = Color(0xFF23201D)
-    val copperAccent = Color(0xFFE89272)
-    val mintAccent = Color(0xFF82C2A3)
     val creamInk = Color(0xFFF5EFE6)
     val mutedInk = Color(0xFFC7BDB0)
 
@@ -64,89 +61,92 @@ private fun ActiveBeanWidgetContent(snapshot: WidgetSnapshot) {
             .clickable(actionStartActivity<MainActivity>()),
         verticalAlignment = Alignment.Vertical.CenterVertically,
     ) {
-        Row(
-            modifier = GlanceModifier.fillMaxWidth(),
-            verticalAlignment = Alignment.Vertical.CenterVertically,
-        ) {
-            Text(
-                text = "SHOTDIAL // ACTIVE BEAN",
-                style = TextStyle(
-                    color = ColorProvider(copperAccent),
-                    fontSize = 10.sp,
-                    fontWeight = FontWeight.Bold,
-                    fontFamily = FontFamily.Monospace,
-                ),
-            )
-            Spacer(modifier = GlanceModifier.defaultWeight())
-            Text(
-                text = "${snapshot.daysOffRoast}d ROAST",
-                style = TextStyle(
-                    color = ColorProvider(mintAccent),
-                    fontSize = 10.sp,
-                    fontWeight = FontWeight.Medium,
-                    fontFamily = FontFamily.Monospace,
-                ),
-            )
-        }
-
+        WidgetHeaderRow(daysOffRoast = snapshot.daysOffRoast)
         Spacer(modifier = GlanceModifier.height(6.dp))
-
         Text(
             text = snapshot.beanName,
             maxLines = 1,
-            style = TextStyle(
-                color = ColorProvider(creamInk),
-                fontSize = 16.sp,
-                fontWeight = FontWeight.Bold,
-            ),
+            style = TextStyle(color = ColorProvider(creamInk), fontSize = 16.sp, fontWeight = FontWeight.Bold),
         )
         Text(
             text = snapshot.roaster,
             maxLines = 1,
+            style = TextStyle(color = ColorProvider(mutedInk), fontSize = 12.sp),
+        )
+        Spacer(modifier = GlanceModifier.height(10.dp))
+        WidgetGrinderCard(snapshot)
+    }
+}
+
+@Composable
+private fun WidgetHeaderRow(daysOffRoast: Int) {
+    val copperAccent = Color(0xFFE89272)
+    val mintAccent = Color(0xFF82C2A3)
+    Row(
+        modifier = GlanceModifier.fillMaxWidth(),
+        verticalAlignment = Alignment.Vertical.CenterVertically,
+    ) {
+        Text(
+            text = "SHOTDIAL // ACTIVE BEAN",
             style = TextStyle(
-                color = ColorProvider(mutedInk),
-                fontSize = 12.sp,
+                color = ColorProvider(copperAccent),
+                fontSize = 10.sp,
+                fontWeight = FontWeight.Bold,
+                fontFamily = FontFamily.Monospace,
             ),
         )
+        Spacer(modifier = GlanceModifier.defaultWeight())
+        Text(
+            text = "${daysOffRoast}d ROAST",
+            style = TextStyle(
+                color = ColorProvider(mintAccent),
+                fontSize = 10.sp,
+                fontWeight = FontWeight.Medium,
+                fontFamily = FontFamily.Monospace,
+            ),
+        )
+    }
+}
 
-        Spacer(modifier = GlanceModifier.height(10.dp))
+@Composable
+private fun WidgetGrinderCard(snapshot: WidgetSnapshot) {
+    val cardDark = Color(0xFF23201D)
+    val copperAccent = Color(0xFFE89272)
+    val creamInk = Color(0xFFF5EFE6)
+    val mutedInk = Color(0xFFC7BDB0)
 
-        Row(
-            modifier = GlanceModifier
-                .fillMaxWidth()
-                .background(cardDark)
-                .cornerRadius(12.dp)
-                .padding(horizontal = 10.dp, vertical = 8.dp),
-            verticalAlignment = Alignment.Vertical.CenterVertically,
-        ) {
-            Column(modifier = GlanceModifier.defaultWeight()) {
-                Text(
-                    text = snapshot.grinderName,
-                    maxLines = 1,
-                    style = TextStyle(
-                        color = ColorProvider(mutedInk),
-                        fontSize = 11.sp,
-                    ),
-                )
-                Text(
-                    text = "${String.format(Locale.US, "%.1f", snapshot.clickValue)} clicks",
-                    style = TextStyle(
-                        color = ColorProvider(creamInk),
-                        fontSize = 14.sp,
-                        fontWeight = FontWeight.Bold,
-                        fontFamily = FontFamily.Monospace,
-                    ),
-                )
-            }
+    Row(
+        modifier = GlanceModifier
+            .fillMaxWidth()
+            .background(cardDark)
+            .cornerRadius(12.dp)
+            .padding(horizontal = 10.dp, vertical = 8.dp),
+        verticalAlignment = Alignment.Vertical.CenterVertically,
+    ) {
+        Column(modifier = GlanceModifier.defaultWeight()) {
             Text(
-                text = "${snapshot.microns} µm",
+                text = snapshot.grinderName,
+                maxLines = 1,
+                style = TextStyle(color = ColorProvider(mutedInk), fontSize = 11.sp),
+            )
+            Text(
+                text = "${String.format(Locale.US, "%.1f", snapshot.clickValue)} clicks",
                 style = TextStyle(
-                    color = ColorProvider(copperAccent),
-                    fontSize = 16.sp,
+                    color = ColorProvider(creamInk),
+                    fontSize = 14.sp,
                     fontWeight = FontWeight.Bold,
                     fontFamily = FontFamily.Monospace,
                 ),
             )
         }
+        Text(
+            text = "${snapshot.microns} µm",
+            style = TextStyle(
+                color = ColorProvider(copperAccent),
+                fontSize = 16.sp,
+                fontWeight = FontWeight.Bold,
+                fontFamily = FontFamily.Monospace,
+            ),
+        )
     }
 }

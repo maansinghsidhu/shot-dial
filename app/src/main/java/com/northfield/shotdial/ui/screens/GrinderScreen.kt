@@ -33,14 +33,15 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.northfield.shotdial.domain.engine.DegasStatus
 import com.northfield.shotdial.domain.engine.GrinderEngine
+import com.northfield.shotdial.domain.model.GrinderProfile
 import com.northfield.shotdial.domain.model.RoastLevel
 import com.northfield.shotdial.ui.ShotDialUiState
 import com.northfield.shotdial.ui.components.DegassingCurveCanvas
 import java.time.LocalDate
 import java.util.Locale
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun GrinderScreen(
     uiState: ShotDialUiState,
@@ -53,7 +54,6 @@ fun GrinderScreen(
     modifier: Modifier = Modifier,
 ) {
     val activeGrinder = uiState.activeGrinder
-    val activeMicrons = uiState.activeGrinderMicrons
     val activeBean = uiState.activeBean
     val today = LocalDate.now().toEpochDay()
     val daysOffRoast = activeBean?.let { (today - it.roastDateEpochDays).toInt().coerceAtLeast(0) } ?: 12
@@ -66,43 +66,19 @@ fun GrinderScreen(
             .verticalScroll(rememberScrollState())
             .padding(horizontal = 16.dp, vertical = 8.dp),
     ) {
-        Text(
-            text = "ACTIVE BURR PROFILE",
-            style = MaterialTheme.typography.labelMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        GrinderSelectorChips(
+            grinders = uiState.grinders,
+            activeGrinderId = activeGrinder?.id,
+            onSelectGrinder = onSelectGrinder,
         )
-        Spacer(modifier = Modifier.height(6.dp))
-
-        FlowRow(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-            verticalArrangement = Arrangement.spacedBy(6.dp),
-        ) {
-            uiState.grinders.forEach { grinder ->
-                FilterChip(
-                    selected = grinder.id == activeGrinder?.id,
-                    onClick = { onSelectGrinder(grinder.id) },
-                    label = { Text(grinder.name, maxLines = 1, overflow = TextOverflow.Ellipsis) },
-                    modifier = Modifier
-                        .defaultMinSize(minHeight = 48.dp)
-                        .testTag("grinder_chip_${grinder.id}"),
-                )
-            }
-        }
-
         if (activeGrinder != null) {
             Spacer(modifier = Modifier.height(12.dp))
             GrinderDialCard(
-                grinderName = activeGrinder.name,
-                burrType = activeGrinder.burrType,
-                currentClick = activeGrinder.currentClick,
-                minClick = activeGrinder.minClick,
-                maxClick = activeGrinder.maxClick,
-                activeMicrons = activeMicrons,
+                grinder = activeGrinder,
+                activeMicrons = uiState.activeGrinderMicrons,
                 onStepClick = onStepClick,
                 onSetClickExact = onSetClickExact,
             )
-
             Spacer(modifier = Modifier.height(12.dp))
             CrossGrinderTranslatorCard(
                 uiState = uiState,
@@ -110,58 +86,88 @@ fun GrinderScreen(
                 onOpenPaywall = onOpenPaywall,
             )
         }
-
         Spacer(modifier = Modifier.height(12.dp))
-
         DegassingCurveCanvas(roastLevel = roastLevel, daysOffRoast = daysOffRoast)
-
         Spacer(modifier = Modifier.height(10.dp))
+        DegasStatusCard(degasStatus = degasStatus, onApplyDegasCompensation = onApplyDegasCompensation)
+        Spacer(modifier = Modifier.height(16.dp))
+    }
+}
 
-        Surface(
-            color = MaterialTheme.colorScheme.surfaceContainerLow,
-            shape = RoundedCornerShape(16.dp),
-            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-            modifier = Modifier.fillMaxWidth(),
-        ) {
-            Column(modifier = Modifier.padding(14.dp)) {
-                Text(
-                    text = "${degasStatus.readiness.label} · ${degasStatus.co2RetentionPercent}% CO2",
-                    style = MaterialTheme.typography.titleSmall,
-                    color = MaterialTheme.colorScheme.primary,
-                )
-                Spacer(modifier = Modifier.height(4.dp))
-                Text(
-                    text = degasStatus.summary,
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurface,
-                )
-                if (degasStatus.recommendedMicronShift != 0) {
-                    Spacer(modifier = Modifier.height(8.dp))
-                    OutlinedButton(
-                        onClick = { onApplyDegasCompensation(degasStatus.recommendedMicronShift) },
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .defaultMinSize(minHeight = 48.dp)
-                            .testTag("btn_apply_degas_shift"),
-                    ) {
-                        val sign = if (degasStatus.recommendedMicronShift > 0) "+" else ""
-                        Text("Compensate ${sign}${degasStatus.recommendedMicronShift} µm for Roast Age")
-                    }
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun GrinderSelectorChips(
+    grinders: List<GrinderProfile>,
+    activeGrinderId: String?,
+    onSelectGrinder: (String) -> Unit,
+) {
+    Text(
+        text = "ACTIVE BURR PROFILE",
+        style = MaterialTheme.typography.labelMedium,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+    )
+    Spacer(modifier = Modifier.height(6.dp))
+    FlowRow(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        grinders.forEach { grinder ->
+            FilterChip(
+                selected = grinder.id == activeGrinderId,
+                onClick = { onSelectGrinder(grinder.id) },
+                label = { Text(grinder.name, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                modifier = Modifier
+                    .defaultMinSize(minHeight = 48.dp)
+                    .testTag("grinder_chip_${grinder.id}"),
+            )
+        }
+    }
+}
+
+@Composable
+private fun DegasStatusCard(
+    degasStatus: DegasStatus,
+    onApplyDegasCompensation: (Int) -> Unit,
+) {
+    Surface(
+        color = MaterialTheme.colorScheme.surfaceContainerLow,
+        shape = RoundedCornerShape(16.dp),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Column(modifier = Modifier.padding(14.dp)) {
+            Text(
+                text = "${degasStatus.readiness.label} · ${degasStatus.co2RetentionPercent}% CO2",
+                style = MaterialTheme.typography.titleSmall,
+                color = MaterialTheme.colorScheme.primary,
+            )
+            Spacer(modifier = Modifier.height(4.dp))
+            Text(
+                text = degasStatus.summary,
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurface,
+            )
+            if (degasStatus.recommendedMicronShift != 0) {
+                Spacer(modifier = Modifier.height(8.dp))
+                OutlinedButton(
+                    onClick = { onApplyDegasCompensation(degasStatus.recommendedMicronShift) },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .defaultMinSize(minHeight = 48.dp)
+                        .testTag("btn_apply_degas_shift"),
+                ) {
+                    val sign = if (degasStatus.recommendedMicronShift > 0) "+" else ""
+                    Text("Compensate ${sign}${degasStatus.recommendedMicronShift} µm for Roast Age")
                 }
             }
         }
-
-        Spacer(modifier = Modifier.height(16.dp))
     }
 }
 
 @Composable
 private fun GrinderDialCard(
-    grinderName: String,
-    burrType: String,
-    currentClick: Float,
-    minClick: Float,
-    maxClick: Float,
+    grinder: GrinderProfile,
     activeMicrons: Int,
     onStepClick: (Float) -> Unit,
     onSetClickExact: (Float) -> Unit,
@@ -173,18 +179,13 @@ private fun GrinderDialCard(
         modifier = Modifier.fillMaxWidth(),
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
+            Text(text = grinder.name, style = MaterialTheme.typography.titleLarge)
             Text(
-                text = grinderName,
-                style = MaterialTheme.typography.titleLarge,
-                color = MaterialTheme.colorScheme.onSurface,
-            )
-            Text(
-                text = burrType,
+                text = grinder.burrType,
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Spacer(modifier = Modifier.height(12.dp))
-
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
@@ -192,9 +193,8 @@ private fun GrinderDialCard(
             ) {
                 Column {
                     Text(
-                        text = String.format(Locale.US, "%.1f clicks", currentClick),
+                        text = String.format(Locale.US, "%.1f clicks", grinder.currentClick),
                         style = MaterialTheme.typography.headlineSmall,
-                        color = MaterialTheme.colorScheme.onSurface,
                         modifier = Modifier.testTag("grinder_click_text"),
                     )
                     Text(
@@ -204,40 +204,32 @@ private fun GrinderDialCard(
                         modifier = Modifier.testTag("grinder_microns_text"),
                     )
                 }
-
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     FilledTonalButton(
                         onClick = { onStepClick(-1f) },
-                        modifier = Modifier
-                            .defaultMinSize(minWidth = 56.dp, minHeight = 48.dp)
-                            .testTag("btn_click_minus"),
+                        modifier = Modifier.defaultMinSize(minWidth = 56.dp, minHeight = 48.dp).testTag("btn_click_minus"),
                     ) {
                         Text("-1")
                     }
                     Button(
                         onClick = { onStepClick(1f) },
-                        modifier = Modifier
-                            .defaultMinSize(minWidth = 56.dp, minHeight = 48.dp)
-                            .testTag("btn_click_plus"),
+                        modifier = Modifier.defaultMinSize(minWidth = 56.dp, minHeight = 48.dp).testTag("btn_click_plus"),
                     ) {
                         Text("+1")
                     }
                 }
             }
-
             Spacer(modifier = Modifier.height(8.dp))
-
             Slider(
-                value = currentClick.coerceIn(minClick, maxClick),
+                value = grinder.currentClick.coerceIn(grinder.minClick, grinder.maxClick),
                 onValueChange = onSetClickExact,
-                valueRange = minClick..maxClick,
+                valueRange = grinder.minClick..grinder.maxClick,
                 modifier = Modifier.fillMaxWidth().testTag("grinder_click_slider"),
             )
         }
     }
 }
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun CrossGrinderTranslatorCard(
     uiState: ShotDialUiState,
@@ -274,61 +266,84 @@ private fun CrossGrinderTranslatorCard(
                 }
             }
             Spacer(modifier = Modifier.height(8.dp))
-
             if (uiState.entitlement.isProUnlocked) {
-                others.forEach { target ->
-                    val tr = GrinderEngine.translateGrindAcrossGrinders(active, active.currentClick, target)
-                    Row(
-                        modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                    ) {
-                        Text(
-                            text = target.name,
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurface,
-                            modifier = Modifier.weight(1f),
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                        )
-                        Text(
-                            text = "${String.format(Locale.US, "%.1f", tr.targetClick)} clicks (${tr.targetMicrons} µm)",
-                            style = MaterialTheme.typography.labelLarge,
-                            color = MaterialTheme.colorScheme.secondary,
-                        )
-                    }
-                }
+                ProGrinderMatrixRows(active = active, others = others)
             } else if (selectedCompare != null) {
-                FlowRow(
-                    horizontalArrangement = Arrangement.spacedBy(6.dp),
-                    verticalArrangement = Arrangement.spacedBy(6.dp),
-                ) {
-                    others.take(3).forEach { target ->
-                        FilterChip(
-                            selected = target.id == selectedCompare.id,
-                            onClick = { onSelectCompareGrinder(target.id) },
-                            label = { Text(target.name, maxLines = 1, overflow = TextOverflow.Ellipsis) },
-                            modifier = Modifier.defaultMinSize(minHeight = 48.dp),
-                        )
-                    }
-                }
-                Spacer(modifier = Modifier.height(8.dp))
-                val tr = GrinderEngine.translateGrindAcrossGrinders(active, active.currentClick, selectedCompare)
-                Text(
-                    text = "${selectedCompare.name} equivalent: ${String.format(Locale.US, "%.1f", tr.targetClick)} clicks (${tr.targetMicrons} µm)",
-                    style = MaterialTheme.typography.titleSmall,
-                    color = MaterialTheme.colorScheme.secondary,
-                    modifier = Modifier.testTag("translator_result_text"),
+                FreeGrinderCompareSection(
+                    active = active,
+                    others = others,
+                    selectedCompare = selectedCompare,
+                    onSelectCompareGrinder = onSelectCompareGrinder,
+                    onOpenPaywall = onOpenPaywall,
                 )
-                Spacer(modifier = Modifier.height(8.dp))
-                OutlinedButton(
-                    onClick = onOpenPaywall,
-                    modifier = Modifier.fillMaxWidth().defaultMinSize(minHeight = 48.dp),
-                ) {
-                    Icon(imageVector = Icons.Outlined.LockOpen, contentDescription = null)
-                    Spacer(modifier = Modifier.width(6.dp))
-                    Text("Unlock Full 6-Grinder Matrix (Pro)")
-                }
             }
         }
+    }
+}
+
+@Composable
+private fun ProGrinderMatrixRows(active: GrinderProfile, others: List<GrinderProfile>) {
+    others.forEach { target ->
+        val tr = GrinderEngine.translateGrindAcrossGrinders(active, active.currentClick, target)
+        val clickFormatted = String.format(Locale.US, "%.1f", tr.targetClick)
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+        ) {
+            Text(
+                text = target.name,
+                style = MaterialTheme.typography.bodyMedium,
+                modifier = Modifier.weight(1f),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+            Text(
+                text = "$clickFormatted clicks (${tr.targetMicrons} µm)",
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.secondary,
+            )
+        }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun FreeGrinderCompareSection(
+    active: GrinderProfile,
+    others: List<GrinderProfile>,
+    selectedCompare: GrinderProfile,
+    onSelectCompareGrinder: (String) -> Unit,
+    onOpenPaywall: () -> Unit,
+) {
+    FlowRow(
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        others.take(3).forEach { target ->
+            FilterChip(
+                selected = target.id == selectedCompare.id,
+                onClick = { onSelectCompareGrinder(target.id) },
+                label = { Text(target.name, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                modifier = Modifier.defaultMinSize(minHeight = 48.dp),
+            )
+        }
+    }
+    Spacer(modifier = Modifier.height(8.dp))
+    val tr = GrinderEngine.translateGrindAcrossGrinders(active, active.currentClick, selectedCompare)
+    val clickFormatted = String.format(Locale.US, "%.1f", tr.targetClick)
+    Text(
+        text = "${selectedCompare.name} equivalent: $clickFormatted clicks (${tr.targetMicrons} µm)",
+        style = MaterialTheme.typography.titleSmall,
+        color = MaterialTheme.colorScheme.secondary,
+        modifier = Modifier.testTag("translator_result_text"),
+    )
+    Spacer(modifier = Modifier.height(8.dp))
+    OutlinedButton(
+        onClick = onOpenPaywall,
+        modifier = Modifier.fillMaxWidth().defaultMinSize(minHeight = 48.dp),
+    ) {
+        Icon(imageVector = Icons.Outlined.LockOpen, contentDescription = null)
+        Spacer(modifier = Modifier.width(6.dp))
+        Text("Unlock Full 6-Grinder Matrix (Pro)")
     }
 }

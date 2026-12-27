@@ -63,24 +63,27 @@ import com.northfield.shotdial.ui.ShotDialUiState
 import java.time.LocalDate
 import java.util.Locale
 
-@OptIn(ExperimentalLayoutApi::class)
+data class VaultActions(
+    val onSelectBean: (String) -> Unit,
+    val onAddBean: (String, String, String, String, RoastLevel, Int, Int, String, Int) -> Unit,
+    val onDeleteBean: (String) -> Unit,
+    val onDeleteShot: (String) -> Unit,
+    val onLaunchPhotoScan: () -> Unit,
+    val onRunPreviewScan: () -> Unit,
+    val onSaveScannedBag: (BagScanResult) -> Unit,
+    val onDismissScan: () -> Unit,
+    val onExportCsv: () -> Unit,
+    val onShareMarkdownCard: () -> Unit,
+    val onExportJsonBackup: () -> Unit,
+    val onImportJsonBackup: () -> Unit,
+    val onExportPdfSop: () -> Unit,
+    val onOpenPaywall: () -> Unit,
+)
+
 @Composable
 fun VaultScreen(
     uiState: ShotDialUiState,
-    onSelectBean: (String) -> Unit,
-    onAddBean: (String, String, String, String, RoastLevel, Int, Int, String, Int) -> Unit,
-    onDeleteBean: (String) -> Unit,
-    onDeleteShot: (String) -> Unit,
-    onLaunchPhotoScan: () -> Unit,
-    onRunPreviewScan: () -> Unit,
-    onSaveScannedBag: (BagScanResult) -> Unit,
-    onDismissScan: () -> Unit,
-    onExportCsv: () -> Unit,
-    onShareMarkdownCard: () -> Unit,
-    onExportJsonBackup: () -> Unit,
-    onImportJsonBackup: () -> Unit,
-    onExportPdfSop: () -> Unit,
-    onOpenPaywall: () -> Unit,
+    actions: VaultActions,
     modifier: Modifier = Modifier,
 ) {
     var showAddBeanDialog by remember { mutableStateOf(false) }
@@ -91,148 +94,24 @@ fun VaultScreen(
             .verticalScroll(rememberScrollState())
             .padding(horizontal = 16.dp, vertical = 8.dp),
     ) {
-        AiBagScannerCard(
-            uiState = uiState,
-            onLaunchPhotoScan = onLaunchPhotoScan,
-            onRunPreviewScan = onRunPreviewScan,
-            onSaveScannedBag = onSaveScannedBag,
-            onDismissScan = onDismissScan,
-            onOpenPaywall = onOpenPaywall,
-        )
-
+        AiBagScannerCard(uiState = uiState, actions = actions)
         Spacer(modifier = Modifier.height(14.dp))
-
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Text(
-                text = "BEAN VAULT (${uiState.beans.size})",
-                style = MaterialTheme.typography.labelMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            FilledTonalButton(
-                onClick = { showAddBeanDialog = true },
-                modifier = Modifier
-                    .defaultMinSize(minHeight = 48.dp)
-                    .testTag("btn_add_bean"),
-            ) {
-                Icon(imageVector = Icons.Outlined.Add, contentDescription = null)
-                Spacer(modifier = Modifier.width(4.dp))
-                Text("Add Bean")
-            }
-        }
-
-        Spacer(modifier = Modifier.height(8.dp))
-
-        uiState.beans.forEach { bean ->
-            BeanVaultCard(
-                bean = bean,
-                canDelete = uiState.beans.size > 1,
-                onSelect = { onSelectBean(bean.id) },
-                onDelete = { onDeleteBean(bean.id) },
-            )
-            Spacer(modifier = Modifier.height(8.dp))
-        }
-
+        BeanVaultSection(
+            beans = uiState.beans,
+            onOpenAddDialog = { showAddBeanDialog = true },
+            onSelectBean = actions.onSelectBean,
+            onDeleteBean = actions.onDeleteBean,
+        )
         Spacer(modifier = Modifier.height(10.dp))
-
         ExtractionTrendCard(
             shots = uiState.shots,
             isProUnlocked = uiState.entitlement.isProUnlocked,
-            onOpenPaywall = onOpenPaywall,
+            onOpenPaywall = actions.onOpenPaywall,
         )
-
         Spacer(modifier = Modifier.height(12.dp))
-
-        Text(
-            text = "EXPORT & SOP STUDIO",
-            style = MaterialTheme.typography.labelMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-        Spacer(modifier = Modifier.height(8.dp))
-
-        FlowRow(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            OutlinedButton(
-                onClick = onExportCsv,
-                modifier = Modifier.defaultMinSize(minHeight = 48.dp).testTag("btn_export_csv"),
-            ) {
-                Icon(imageVector = Icons.Outlined.Download, contentDescription = null)
-                Spacer(modifier = Modifier.width(6.dp))
-                Text("CSV Shots")
-            }
-            OutlinedButton(
-                onClick = onShareMarkdownCard,
-                modifier = Modifier.defaultMinSize(minHeight = 48.dp).testTag("btn_share_card"),
-            ) {
-                Icon(imageVector = Icons.Outlined.Share, contentDescription = null)
-                Spacer(modifier = Modifier.width(6.dp))
-                Text("Recipe Card")
-            }
-            OutlinedButton(
-                onClick = onExportJsonBackup,
-                modifier = Modifier.defaultMinSize(minHeight = 48.dp).testTag("btn_export_json"),
-            ) {
-                Icon(imageVector = Icons.Outlined.Description, contentDescription = null)
-                Spacer(modifier = Modifier.width(6.dp))
-                Text("Backup JSON")
-            }
-            OutlinedButton(
-                onClick = onImportJsonBackup,
-                modifier = Modifier.defaultMinSize(minHeight = 48.dp).testTag("btn_import_json"),
-            ) {
-                Icon(imageVector = Icons.Outlined.Upload, contentDescription = null)
-                Spacer(modifier = Modifier.width(6.dp))
-                Text("Import JSON")
-            }
-            Button(
-                onClick = { if (uiState.entitlement.isProUnlocked) onExportPdfSop() else onOpenPaywall() },
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = MaterialTheme.colorScheme.secondary,
-                    contentColor = MaterialTheme.colorScheme.onSecondary,
-                ),
-                modifier = Modifier.defaultMinSize(minHeight = 48.dp).testTag("btn_export_pdf"),
-            ) {
-                Icon(imageVector = Icons.Outlined.PictureAsPdf, contentDescription = null)
-                Spacer(modifier = Modifier.width(6.dp))
-                Text(if (uiState.entitlement.isProUnlocked) "Cafe SOP PDF" else "SOP PDF (Pro)")
-            }
-        }
-
+        ExportStudioSection(isProUnlocked = uiState.entitlement.isProUnlocked, actions = actions)
         Spacer(modifier = Modifier.height(14.dp))
-
-        Text(
-            text = "SHOT LOGS (${uiState.shots.size})",
-            style = MaterialTheme.typography.labelMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-        Spacer(modifier = Modifier.height(8.dp))
-
-        if (uiState.shots.isEmpty()) {
-            Surface(
-                color = MaterialTheme.colorScheme.surfaceContainerLow,
-                shape = RoundedCornerShape(14.dp),
-                modifier = Modifier.fillMaxWidth(),
-            ) {
-                Text(
-                    text = "No shots recorded yet. Pull a shot in Timer HUD to log telemetry.",
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(14.dp),
-                )
-            }
-        } else {
-            uiState.shots.take(20).forEach { shot ->
-                ShotHistoryRow(shot = shot, onDelete = { onDeleteShot(shot.id) })
-                Spacer(modifier = Modifier.height(6.dp))
-            }
-        }
-
+        ShotLogsSection(shots = uiState.shots, onDeleteShot = actions.onDeleteShot)
         Spacer(modifier = Modifier.height(18.dp))
     }
 
@@ -240,23 +119,144 @@ fun VaultScreen(
         AddBeanDialog(
             onDismiss = { showAddBeanDialog = false },
             onSave = { name, roaster, origin, process, roast, daysAgo, notes, microns ->
-                onAddBean(name, roaster, origin, process, roast, daysAgo, 1850, notes, microns)
+                actions.onAddBean(name, roaster, origin, process, roast, daysAgo, 1850, notes, microns)
                 showAddBeanDialog = false
             },
         )
     }
 }
 
+@Composable
+private fun BeanVaultSection(
+    beans: List<CoffeeBean>,
+    onOpenAddDialog: () -> Unit,
+    onSelectBean: (String) -> Unit,
+    onDeleteBean: (String) -> Unit,
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            text = "BEAN VAULT (${beans.size})",
+            style = MaterialTheme.typography.labelMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        FilledTonalButton(
+            onClick = onOpenAddDialog,
+            modifier = Modifier.defaultMinSize(minHeight = 48.dp).testTag("btn_add_bean"),
+        ) {
+            Icon(imageVector = Icons.Outlined.Add, contentDescription = null)
+            Spacer(modifier = Modifier.width(4.dp))
+            Text("Add Bean")
+        }
+    }
+    Spacer(modifier = Modifier.height(8.dp))
+    beans.forEach { bean ->
+        BeanVaultCard(
+            bean = bean,
+            canDelete = beans.size > 1,
+            onSelect = { onSelectBean(bean.id) },
+            onDelete = { onDeleteBean(bean.id) },
+        )
+        Spacer(modifier = Modifier.height(8.dp))
+    }
+}
+
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun AiBagScannerCard(
-    uiState: ShotDialUiState,
-    onLaunchPhotoScan: () -> Unit,
-    onRunPreviewScan: () -> Unit,
-    onSaveScannedBag: (BagScanResult) -> Unit,
-    onDismissScan: () -> Unit,
-    onOpenPaywall: () -> Unit,
-) {
+private fun ExportStudioSection(isProUnlocked: Boolean, actions: VaultActions) {
+    Text(
+        text = "EXPORT & SOP STUDIO",
+        style = MaterialTheme.typography.labelMedium,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+    )
+    Spacer(modifier = Modifier.height(8.dp))
+    FlowRow(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        OutlinedButton(
+            onClick = actions.onExportCsv,
+            modifier = Modifier.defaultMinSize(minHeight = 48.dp).testTag("btn_export_csv"),
+        ) {
+            Icon(imageVector = Icons.Outlined.Download, contentDescription = null)
+            Spacer(modifier = Modifier.width(6.dp))
+            Text("CSV Shots")
+        }
+        OutlinedButton(
+            onClick = actions.onShareMarkdownCard,
+            modifier = Modifier.defaultMinSize(minHeight = 48.dp).testTag("btn_share_card"),
+        ) {
+            Icon(imageVector = Icons.Outlined.Share, contentDescription = null)
+            Spacer(modifier = Modifier.width(6.dp))
+            Text("Recipe Card")
+        }
+        OutlinedButton(
+            onClick = actions.onExportJsonBackup,
+            modifier = Modifier.defaultMinSize(minHeight = 48.dp).testTag("btn_export_json"),
+        ) {
+            Icon(imageVector = Icons.Outlined.Description, contentDescription = null)
+            Spacer(modifier = Modifier.width(6.dp))
+            Text("Backup JSON")
+        }
+        OutlinedButton(
+            onClick = actions.onImportJsonBackup,
+            modifier = Modifier.defaultMinSize(minHeight = 48.dp).testTag("btn_import_json"),
+        ) {
+            Icon(imageVector = Icons.Outlined.Upload, contentDescription = null)
+            Spacer(modifier = Modifier.width(6.dp))
+            Text("Import JSON")
+        }
+        Button(
+            onClick = { if (isProUnlocked) actions.onExportPdfSop() else actions.onOpenPaywall() },
+            colors = ButtonDefaults.buttonColors(
+                containerColor = MaterialTheme.colorScheme.secondary,
+                contentColor = MaterialTheme.colorScheme.onSecondary,
+            ),
+            modifier = Modifier.defaultMinSize(minHeight = 48.dp).testTag("btn_export_pdf"),
+        ) {
+            Icon(imageVector = Icons.Outlined.PictureAsPdf, contentDescription = null)
+            Spacer(modifier = Modifier.width(6.dp))
+            Text(if (isProUnlocked) "Cafe SOP PDF" else "SOP PDF (Pro)")
+        }
+    }
+}
+
+@Composable
+private fun ShotLogsSection(shots: List<ShotLog>, onDeleteShot: (String) -> Unit) {
+    Text(
+        text = "SHOT LOGS (${shots.size})",
+        style = MaterialTheme.typography.labelMedium,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+    )
+    Spacer(modifier = Modifier.height(8.dp))
+    if (shots.isEmpty()) {
+        Surface(
+            color = MaterialTheme.colorScheme.surfaceContainerLow,
+            shape = RoundedCornerShape(14.dp),
+            modifier = Modifier.fillMaxWidth(),
+        ) {
+            Text(
+                text = "No shots recorded yet. Pull a shot in Timer HUD to log telemetry.",
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(14.dp),
+            )
+        }
+    } else {
+        shots.take(20).forEach { shot ->
+            ShotHistoryRow(shot = shot, onDelete = { onDeleteShot(shot.id) })
+            Spacer(modifier = Modifier.height(6.dp))
+        }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun AiBagScannerCard(uiState: ShotDialUiState, actions: VaultActions) {
     val scanner = uiState.bagScanner
     Surface(
         color = MaterialTheme.colorScheme.primaryContainer,
@@ -287,7 +287,6 @@ private fun AiBagScannerCard(
                 color = MaterialTheme.colorScheme.onPrimaryContainer,
             )
             Spacer(modifier = Modifier.height(10.dp))
-
             if (scanner.isScanning) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     CircularProgressIndicator(strokeWidth = 2.dp)
@@ -300,7 +299,7 @@ private fun AiBagScannerCard(
                     verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     Button(
-                        onClick = { if (uiState.entitlement.isProUnlocked) onLaunchPhotoScan() else onOpenPaywall() },
+                        onClick = { if (uiState.entitlement.isProUnlocked) actions.onLaunchPhotoScan() else actions.onOpenPaywall() },
                         modifier = Modifier.defaultMinSize(minHeight = 48.dp).testTag("btn_ai_photo_scan"),
                     ) {
                         Icon(imageVector = Icons.Outlined.CameraAlt, contentDescription = null)
@@ -308,64 +307,53 @@ private fun AiBagScannerCard(
                         Text("Scan Bag Photo")
                     }
                     FilledTonalButton(
-                        onClick = { if (uiState.entitlement.isProUnlocked) onRunPreviewScan() else onOpenPaywall() },
+                        onClick = { if (uiState.entitlement.isProUnlocked) actions.onRunPreviewScan() else actions.onOpenPaywall() },
                         modifier = Modifier.defaultMinSize(minHeight = 48.dp).testTag("btn_ai_preview_scan"),
                     ) {
                         Text("Load Sample Scan")
                     }
                 }
             }
-
             scanner.errorMessage?.let { err ->
                 Spacer(modifier = Modifier.height(8.dp))
-                Text(
-                    text = err,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.error,
-                )
+                Text(text = err, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
             }
-
             scanner.lastScan?.let { scan ->
                 Spacer(modifier = Modifier.height(10.dp))
-                Surface(
-                    color = MaterialTheme.colorScheme.surface,
-                    shape = RoundedCornerShape(14.dp),
-                    modifier = Modifier.fillMaxWidth().testTag("ai_scan_result_card"),
+                ScannedBagResultCard(scan = scan, onSave = { actions.onSaveScannedBag(scan) }, onDismiss = actions.onDismissScan)
+            }
+        }
+    }
+}
+
+@Composable
+private fun ScannedBagResultCard(
+    scan: BagScanResult,
+    onSave: () -> Unit,
+    onDismiss: () -> Unit,
+) {
+    Surface(
+        color = MaterialTheme.colorScheme.surface,
+        shape = RoundedCornerShape(14.dp),
+        modifier = Modifier.fillMaxWidth().testTag("ai_scan_result_card"),
+    ) {
+        Column(modifier = Modifier.padding(12.dp)) {
+            Text(text = "${scan.roaster} — ${scan.beanName}", style = MaterialTheme.typography.titleMedium)
+            val meta = "${scan.origin} · ${scan.process} · ${scan.altitudeMeters}m · Start ${scan.recommendedMicrons} µm"
+            Text(text = meta, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            if (scan.tastingNotes.isNotBlank()) {
+                Text(text = "Notes: ${scan.tastingNotes}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
+            }
+            Spacer(modifier = Modifier.height(8.dp))
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Button(
+                    onClick = onSave,
+                    modifier = Modifier.defaultMinSize(minHeight = 48.dp).testTag("btn_save_scanned_bean"),
                 ) {
-                    Column(modifier = Modifier.padding(12.dp)) {
-                        Text(
-                            text = "${scan.roaster} — ${scan.beanName}",
-                            style = MaterialTheme.typography.titleMedium,
-                            color = MaterialTheme.colorScheme.onSurface,
-                        )
-                        Text(
-                            text = "${scan.origin} · ${scan.process} · ${scan.altitudeMeters}m · Start ${scan.recommendedMicrons} µm",
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                        if (scan.tastingNotes.isNotBlank()) {
-                            Text(
-                                text = "Notes: ${scan.tastingNotes}",
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.primary,
-                            )
-                        }
-                        Spacer(modifier = Modifier.height(8.dp))
-                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            Button(
-                                onClick = { onSaveScannedBag(scan) },
-                                modifier = Modifier.defaultMinSize(minHeight = 48.dp).testTag("btn_save_scanned_bean"),
-                            ) {
-                                Text("Save Bean to Vault")
-                            }
-                            TextButton(
-                                onClick = onDismissScan,
-                                modifier = Modifier.defaultMinSize(minHeight = 48.dp),
-                            ) {
-                                Text("Dismiss")
-                            }
-                        }
-                    }
+                    Text("Save Bean to Vault")
+                }
+                TextButton(onClick = onDismiss, modifier = Modifier.defaultMinSize(minHeight = 48.dp)) {
+                    Text("Dismiss")
                 }
             }
         }
@@ -380,27 +368,20 @@ private fun BeanVaultCard(
     onDelete: () -> Unit,
 ) {
     val ageDays = (LocalDate.now().toEpochDay() - bean.roastDateEpochDays).toInt().coerceAtLeast(0)
+    val bg = if (bean.isActive) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surfaceContainerLow
+    val border = if (bean.isActive) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.outlineVariant
+
     Surface(
-        color = if (bean.isActive) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surfaceContainerLow,
+        color = bg,
         shape = RoundedCornerShape(16.dp),
-        border = BorderStroke(
-            width = if (bean.isActive) 1.5.dp else 1.dp,
-            color = if (bean.isActive) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.outlineVariant,
-        ),
-        modifier = Modifier
-            .fillMaxWidth()
-            .clickable(onClick = onSelect)
-            .testTag("bean_card_${bean.id}"),
+        border = BorderStroke(width = if (bean.isActive) 1.5.dp else 1.dp, color = border),
+        modifier = Modifier.fillMaxWidth().clickable(onClick = onSelect).testTag("bean_card_${bean.id}"),
     ) {
-        Row(
-            modifier = Modifier.padding(14.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
+        Row(modifier = Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
             Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text = bean.name,
                     style = MaterialTheme.typography.titleMedium,
-                    color = MaterialTheme.colorScheme.onSurface,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -418,10 +399,7 @@ private fun BeanVaultCard(
                 )
             }
             if (canDelete) {
-                IconButton(
-                    onClick = onDelete,
-                    modifier = Modifier.defaultMinSize(minWidth = 48.dp, minHeight = 48.dp),
-                ) {
+                IconButton(onClick = onDelete, modifier = Modifier.defaultMinSize(minWidth = 48.dp, minHeight = 48.dp)) {
                     Icon(
                         imageVector = Icons.Outlined.DeleteOutline,
                         contentDescription = "Delete ${bean.name}",
@@ -461,20 +439,11 @@ private fun ExtractionTrendCard(
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 if (!isProUnlocked) {
-                    TextButton(onClick = onOpenPaywall) {
-                        Text("Unlock Pro")
-                    }
+                    TextButton(onClick = onOpenPaywall) { Text("Unlock Pro") }
                 }
             }
-
             if (isProUnlocked && points.size >= 2) {
-                Canvas(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(84.dp)
-                        .padding(top = 8.dp)
-                        .testTag("ey_trend_chart"),
-                ) {
+                Canvas(modifier = Modifier.fillMaxWidth().height(84.dp).padding(top = 8.dp).testTag("ey_trend_chart")) {
                     val path = Path()
                     val minEy = (points.minOrNull() ?: 16.0).coerceAtMost(17.0)
                     val maxEy = (points.maxOrNull() ?: 23.0).coerceAtLeast(22.0)
@@ -485,11 +454,7 @@ private fun ExtractionTrendCard(
                         if (idx == 0) path.moveTo(x, y) else path.lineTo(x, y)
                         drawCircle(color = secondary, radius = 4.dp.toPx(), center = Offset(x, y))
                     }
-                    drawPath(
-                        path = path,
-                        color = secondary,
-                        style = Stroke(width = 2.5.dp.toPx(), cap = StrokeCap.Round),
-                    )
+                    drawPath(path, color = secondary, style = Stroke(width = 2.5.dp.toPx(), cap = StrokeCap.Round))
                 }
             } else {
                 Text(
@@ -507,10 +472,13 @@ private fun ExtractionTrendCard(
 }
 
 @Composable
-private fun ShotHistoryRow(
-    shot: ShotLog,
-    onDelete: () -> Unit,
-) {
+private fun ShotHistoryRow(shot: ShotLog, onDelete: () -> Unit) {
+    val eyStr = shot.extractionYieldPercent?.let { "EY ${String.format(Locale.US, "%.1f", it)}%" } ?: "EY —"
+    val dose = String.format(Locale.US, "%.1f", shot.doseGrams)
+    val yld = String.format(Locale.US, "%.0f", shot.yieldGrams)
+    val secs = String.format(Locale.US, "%.1f", shot.brewTimeSeconds)
+    val click = String.format(Locale.US, "%.1f", shot.grinderClick)
+
     Surface(
         color = MaterialTheme.colorScheme.surfaceContainerLow,
         shape = RoundedCornerShape(14.dp),
@@ -521,25 +489,14 @@ private fun ShotHistoryRow(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Column(modifier = Modifier.weight(1f)) {
-                val eyStr = shot.extractionYieldPercent?.let {
-                    "EY ${String.format(Locale.US, "%.1f", it)}%"
-                } ?: "EY —"
+                Text(text = "${shot.method.name} · ${dose}g -> ${yld}g · ${secs}s", style = MaterialTheme.typography.labelLarge)
                 Text(
-                    text = "${shot.method.name} · ${String.format(Locale.US, "%.1f", shot.doseGrams)}g -> " +
-                        "${String.format(Locale.US, "%.0f", shot.yieldGrams)}g · ${String.format(Locale.US, "%.1f", shot.brewTimeSeconds)}s",
-                    style = MaterialTheme.typography.labelLarge,
-                    color = MaterialTheme.colorScheme.onSurface,
-                )
-                Text(
-                    text = "${shot.grinderMicrons} µm (${String.format(Locale.US, "%.1f", shot.grinderClick)} clicks) · $eyStr",
+                    text = "${shot.grinderMicrons} µm ($click clicks) · $eyStr",
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
-            IconButton(
-                onClick = onDelete,
-                modifier = Modifier.defaultMinSize(minWidth = 48.dp, minHeight = 48.dp),
-            ) {
+            IconButton(onClick = onDelete, modifier = Modifier.defaultMinSize(minWidth = 48.dp, minHeight = 48.dp)) {
                 Icon(
                     imageVector = Icons.Outlined.DeleteOutline,
                     contentDescription = "Delete shot",
@@ -580,27 +537,9 @@ private fun AddBeanDialog(
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth().testTag("input_bean_name"),
                 )
-                OutlinedTextField(
-                    value = roaster,
-                    onValueChange = { roaster = it },
-                    label = { Text("Roaster") },
-                    singleLine = true,
-                    modifier = Modifier.fillMaxWidth(),
-                )
-                OutlinedTextField(
-                    value = origin,
-                    onValueChange = { origin = it },
-                    label = { Text("Origin") },
-                    singleLine = true,
-                    modifier = Modifier.fillMaxWidth(),
-                )
-                OutlinedTextField(
-                    value = process,
-                    onValueChange = { process = it },
-                    label = { Text("Process") },
-                    singleLine = true,
-                    modifier = Modifier.fillMaxWidth(),
-                )
+                OutlinedTextField(value = roaster, onValueChange = { roaster = it }, label = { Text("Roaster") }, singleLine = true)
+                OutlinedTextField(value = origin, onValueChange = { origin = it }, label = { Text("Origin") }, singleLine = true)
+                OutlinedTextField(value = process, onValueChange = { process = it }, label = { Text("Process") }, singleLine = true)
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     OutlinedTextField(
                         value = daysAgo,
@@ -619,34 +558,16 @@ private fun AddBeanDialog(
                 }
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     RoastLevel.entries.forEach { level ->
-                        FilterChip(
-                            selected = roast == level,
-                            onClick = { roast = level },
-                            label = { Text(level.label) },
-                        )
+                        FilterChip(selected = roast == level, onClick = { roast = level }, label = { Text(level.label) })
                     }
                 }
-                OutlinedTextField(
-                    value = notes,
-                    onValueChange = { notes = it },
-                    label = { Text("Tasting Notes") },
-                    modifier = Modifier.fillMaxWidth(),
-                )
+                OutlinedTextField(value = notes, onValueChange = { notes = it }, label = { Text("Tasting Notes") })
             }
         },
         confirmButton = {
             Button(
                 onClick = {
-                    onSave(
-                        name,
-                        roaster,
-                        origin,
-                        process,
-                        roast,
-                        daysAgo.toIntOrNull() ?: 7,
-                        notes,
-                        microns.toIntOrNull() ?: 270,
-                    )
+                    onSave(name, roaster, origin, process, roast, daysAgo.toIntOrNull() ?: 7, notes, microns.toIntOrNull() ?: 270)
                 },
                 enabled = name.isNotBlank(),
                 modifier = Modifier.testTag("btn_confirm_add_bean"),
@@ -654,10 +575,6 @@ private fun AddBeanDialog(
                 Text("Save")
             }
         },
-        dismissButton = {
-            TextButton(onClick = onDismiss) {
-                Text("Cancel")
-            }
-        },
+        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
     )
 }

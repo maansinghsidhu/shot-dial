@@ -33,7 +33,10 @@ data class DegasCurvePoint(
 
 object GrinderEngine {
 
-    fun defaultCatalog(nowMillis: Long = 0L): List<GrinderProfile> = listOf(
+    fun defaultCatalog(nowMillis: Long = 0L): List<GrinderProfile> =
+        defaultManualBurrs(nowMillis) + defaultElectricBurrs(nowMillis)
+
+    private fun defaultManualBurrs(nowMillis: Long): List<GrinderProfile> = listOf(
         GrinderProfile(
             id = "grinder_1zpresso_j_ultra",
             name = "1Zpresso J-Ultra",
@@ -74,6 +77,22 @@ object GrinderEngine {
             updatedAtMillis = nowMillis,
         ),
         GrinderProfile(
+            id = "grinder_1zpresso_k_ultra",
+            name = "1Zpresso K-Ultra",
+            burrType = "48mm Heptagonal (20 µm/click)",
+            minClick = 0f,
+            maxClick = 100f,
+            micronsPerClick = 20f,
+            zeroOffsetMicrons = 90,
+            currentClick = 28f,
+            isStepless = false,
+            isActive = false,
+            updatedAtMillis = nowMillis,
+        ),
+    )
+
+    private fun defaultElectricBurrs(nowMillis: Long): List<GrinderProfile> = listOf(
+        GrinderProfile(
             id = "grinder_niche_zero",
             name = "Niche Zero",
             burrType = "63mm Mazzer Kony (16 µm/unit)",
@@ -96,19 +115,6 @@ object GrinderEngine {
             zeroOffsetMicrons = 100,
             currentClick = 16.0f,
             isStepless = true,
-            isActive = false,
-            updatedAtMillis = nowMillis,
-        ),
-        GrinderProfile(
-            id = "grinder_1zpresso_k_ultra",
-            name = "1Zpresso K-Ultra",
-            burrType = "48mm Heptagonal (20 µm/click)",
-            minClick = 0f,
-            maxClick = 100f,
-            micronsPerClick = 20f,
-            zeroOffsetMicrons = 90,
-            currentClick = 28f,
-            isStepless = false,
             isActive = false,
             updatedAtMillis = nowMillis,
         ),

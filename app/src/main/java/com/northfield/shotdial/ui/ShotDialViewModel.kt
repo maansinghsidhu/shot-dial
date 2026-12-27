@@ -142,7 +142,10 @@ class ShotDialViewModel(
         cloudSyncRepository.status,
         transient,
     ) { core, entitlement, sync, local ->
-        val (beans, grinders, shots, prefs) = core
+        val beans = core.a
+        val grinders = core.b
+        val shots = core.c
+        val prefs = core.d
         val compareId = local.compareGrinderId ?: grinders.firstOrNull { !it.isActive }?.id ?: grinders.firstOrNull()?.id
         ShotDialUiState(
             station = local.station,

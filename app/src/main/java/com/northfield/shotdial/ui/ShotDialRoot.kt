@@ -1,6 +1,7 @@
 package com.northfield.shotdial.ui
 
 import android.app.Activity
+import android.content.Context
 import android.content.Intent
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -36,6 +37,7 @@ import com.northfield.shotdial.ui.screens.GrinderScreen
 import com.northfield.shotdial.ui.screens.ProStudioSheet
 import com.northfield.shotdial.ui.screens.SettingsSyncSheet
 import com.northfield.shotdial.ui.screens.TimerHudScreen
+import com.northfield.shotdial.ui.screens.VaultActions
 import com.northfield.shotdial.ui.screens.VaultScreen
 import com.northfield.shotdial.ui.theme.ShotDialTheme
 
@@ -65,81 +67,18 @@ fun ShotDialRoot(viewModel: ShotDialViewModel) {
         }
     }
 
-    val photoPicker = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.PickVisualMedia(),
-    ) { uri ->
-        if (uri != null) viewModel.scanBagImage(uri)
-    }
-
-    val csvExporter = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.CreateDocument("text/csv"),
-    ) { uri ->
-        if (uri != null) {
-            runCatching {
-                context.contentResolver.openOutputStream(uri)?.use { out ->
-                    out.write(viewModel.buildCsvExport().toByteArray(Charsets.UTF_8))
-                }
-            }
-        }
-    }
-
-    val jsonExporter = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.CreateDocument("application/json"),
-    ) { uri ->
-        if (uri != null) {
-            runCatching {
-                context.contentResolver.openOutputStream(uri)?.use { out ->
-                    out.write(viewModel.buildBackupJsonExport().toByteArray(Charsets.UTF_8))
-                }
-            }
-        }
-    }
-
-    val jsonImporter = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.OpenDocument(),
-    ) { uri ->
-        if (uri != null) {
-            runCatching {
-                context.contentResolver.openInputStream(uri)?.use { input ->
-                    val limited = input.readNBytes(ShotExportCodec.MAX_IMPORT_BYTES + 1)
-                    if (limited.size > ShotExportCodec.MAX_IMPORT_BYTES) {
-                        viewModel.importBackupJson("")
-                    } else {
-                        viewModel.importBackupJson(limited.toString(Charsets.UTF_8))
-                    }
-                }
-            }
-        }
-    }
-
-    val pdfExporter = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.CreateDocument("application/pdf"),
-    ) { uri ->
-        if (uri != null) {
-            runCatching {
-                context.contentResolver.openOutputStream(uri)?.let { out ->
-                    viewModel.exportSopPdf(out)
-                }
-            }
-        }
-    }
+    val ioLaunchers = rememberIoLaunchers(context = context, viewModel = viewModel)
 
     ShotDialTheme(
         themeMode = uiState.preferences.themeMode,
         useDynamicColor = uiState.preferences.useDynamicColor,
     ) {
         Scaffold(
-            modifier = Modifier
-                .fillMaxSize()
-                .semantics { testTagsAsResourceId = true },
+            modifier = Modifier.fillMaxSize().semantics { testTagsAsResourceId = true },
             contentWindowInsets = WindowInsets.safeDrawing,
             snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
         ) { innerPadding ->
-            Column(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(innerPadding),
-            ) {
+            Column(modifier = Modifier.fillMaxSize().padding(innerPadding)) {
                 TelemetryHudHeader(
                     activeBean = uiState.activeBean,
                     activeGrinder = uiState.activeGrinder,
@@ -150,73 +89,116 @@ fun ShotDialRoot(viewModel: ShotDialViewModel) {
                     onBeanTap = { viewModel.selectStation(HudStation.VAULT) },
                     onGrinderTap = { viewModel.selectStation(HudStation.GRINDER) },
                 )
-
                 Box(modifier = Modifier.weight(1f)) {
                     StationViewport(
                         uiState = uiState,
                         viewModel = viewModel,
-                        onLaunchPhotoScan = {
-                            photoPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
-                        },
-                        onExportCsv = { csvExporter.launch("shotdial-shots.csv") },
-                        onShareMarkdownCard = {
-                            val card = viewModel.buildActiveMarkdownCard()
-                            if (card.isNotBlank()) {
-                                val sendIntent = Intent(Intent.ACTION_SEND).apply {
-                                    type = "text/plain"
-                                    putExtra(Intent.EXTRA_TEXT, card)
-                                }
-                                context.startActivity(Intent.createChooser(sendIntent, "Share ShotDial Recipe Card"))
-                            }
-                        },
-                        onExportJson = { jsonExporter.launch("shotdial-backup.json") },
-                        onImportJson = { jsonImporter.launch(arrayOf("application/json", "text/plain")) },
-                        onExportPdf = { pdfExporter.launch("shotdial-barista-sop.pdf") },
+                        ioLaunchers = ioLaunchers,
+                        context = context,
                     )
                 }
-
-                CircularDialDock(
-                    selectedStation = uiState.station,
-                    onSelectStation = viewModel::selectStation,
-                )
+                CircularDialDock(selectedStation = uiState.station, onSelectStation = viewModel::selectStation)
             }
         }
-
-        if (uiState.showPaywallSheet) {
-            ProStudioSheet(
-                entitlement = uiState.entitlement,
-                onSelectPlan = { plan -> activity?.let { viewModel.launchPurchase(it, plan) } },
-                onRestorePurchases = viewModel::restorePurchases,
-                onTogglePreviewPro = viewModel::setPreviewProEnabled,
-                onDismiss = viewModel::closePaywall,
-            )
-        }
-
-        if (uiState.showSettingsSheet) {
-            SettingsSyncSheet(
-                uiState = uiState,
-                onSetThemeMode = viewModel::setThemeMode,
-                onSetDynamicColor = viewModel::setDynamicColor,
-                onSetAutoHaptics = viewModel::setAutoHaptics,
-                onGoogleSignIn = { activity?.let { viewModel.signInWithGoogle(it) } },
-                onSignOut = viewModel::signOutCloud,
-                onSyncNow = viewModel::syncCloudNow,
-                onDismiss = viewModel::closeSettings,
-            )
-        }
+        SheetOverlays(uiState = uiState, viewModel = viewModel, activity = activity)
     }
 }
+
+@Composable
+private fun SheetOverlays(
+    uiState: ShotDialUiState,
+    viewModel: ShotDialViewModel,
+    activity: Activity?,
+) {
+    if (uiState.showPaywallSheet) {
+        ProStudioSheet(
+            entitlement = uiState.entitlement,
+            onSelectPlan = { plan -> activity?.let { viewModel.launchPurchase(it, plan) } },
+            onRestorePurchases = viewModel::restorePurchases,
+            onTogglePreviewPro = viewModel::setPreviewProEnabled,
+            onDismiss = viewModel::closePaywall,
+        )
+    }
+    if (uiState.showSettingsSheet) {
+        SettingsSyncSheet(
+            uiState = uiState,
+            onSetThemeMode = viewModel::setThemeMode,
+            onSetDynamicColor = viewModel::setDynamicColor,
+            onSetAutoHaptics = viewModel::setAutoHaptics,
+            onGoogleSignIn = { activity?.let { viewModel.signInWithGoogle(it) } },
+            onSignOut = viewModel::signOutCloud,
+            onSyncNow = viewModel::syncCloudNow,
+            onDismiss = viewModel::closeSettings,
+        )
+    }
+}
+
+@Composable
+private fun rememberIoLaunchers(context: Context, viewModel: ShotDialViewModel): IoLaunchers {
+    val photoPicker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
+        if (uri != null) viewModel.scanBagImage(uri)
+    }
+    val csvExporter = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("text/csv")) { uri ->
+        if (uri != null) {
+            runCatching {
+                context.contentResolver.openOutputStream(uri)?.use {
+                    it.write(viewModel.buildCsvExport().toByteArray(Charsets.UTF_8))
+                }
+            }
+        }
+    }
+    val jsonExporter = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
+        if (uri != null) {
+            runCatching {
+                context.contentResolver.openOutputStream(uri)?.use {
+                    it.write(viewModel.buildBackupJsonExport().toByteArray(Charsets.UTF_8))
+                }
+            }
+        }
+    }
+    val jsonImporter = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri != null) {
+            runCatching {
+                context.contentResolver.openInputStream(uri)?.use { input ->
+                    val limited = input.readNBytes(ShotExportCodec.MAX_IMPORT_BYTES + 1)
+                    val payload = if (limited.size > ShotExportCodec.MAX_IMPORT_BYTES) "" else limited.toString(Charsets.UTF_8)
+                    viewModel.importBackupJson(payload)
+                }
+            }
+        }
+    }
+    val pdfExporter = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/pdf")) { uri ->
+        if (uri != null) {
+            runCatching {
+                context.contentResolver.openOutputStream(uri)?.let { viewModel.exportSopPdf(it) }
+            }
+        }
+    }
+    return remember {
+        IoLaunchers(
+            launchPhoto = { photoPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) },
+            launchCsv = { csvExporter.launch("shotdial-shots.csv") },
+            launchJsonExport = { jsonExporter.launch("shotdial-backup.json") },
+            launchJsonImport = { jsonImporter.launch(arrayOf("application/json", "text/plain")) },
+            launchPdf = { pdfExporter.launch("shotdial-barista-sop.pdf") },
+        )
+    }
+}
+
+private data class IoLaunchers(
+    val launchPhoto: () -> Unit,
+    val launchCsv: () -> Unit,
+    val launchJsonExport: () -> Unit,
+    val launchJsonImport: () -> Unit,
+    val launchPdf: () -> Unit,
+)
 
 @Composable
 private fun StationViewport(
     uiState: ShotDialUiState,
     viewModel: ShotDialViewModel,
-    onLaunchPhotoScan: () -> Unit,
-    onExportCsv: () -> Unit,
-    onShareMarkdownCard: () -> Unit,
-    onExportJson: () -> Unit,
-    onImportJson: () -> Unit,
-    onExportPdf: () -> Unit,
+    ioLaunchers: IoLaunchers,
+    context: Context,
 ) {
     Crossfade(targetState = uiState.station, label = "hudStation") { station ->
         when (station) {
@@ -248,21 +230,34 @@ private fun StationViewport(
             )
             HudStation.VAULT -> VaultScreen(
                 uiState = uiState,
-                onSelectBean = viewModel::selectBean,
-                onAddBean = viewModel::saveBean,
-                onDeleteBean = viewModel::deleteBean,
-                onDeleteShot = viewModel::deleteShot,
-                onLaunchPhotoScan = onLaunchPhotoScan,
-                onRunPreviewScan = viewModel::runPreviewBagScan,
-                onSaveScannedBag = viewModel::saveScannedBagToVault,
-                onDismissScan = viewModel::dismissScanResult,
-                onExportCsv = onExportCsv,
-                onShareMarkdownCard = onShareMarkdownCard,
-                onExportJsonBackup = onExportJson,
-                onImportJsonBackup = onImportJson,
-                onExportPdfSop = onExportPdf,
-                onOpenPaywall = viewModel::openPaywall,
+                actions = VaultActions(
+                    onSelectBean = viewModel::selectBean,
+                    onAddBean = viewModel::saveBean,
+                    onDeleteBean = viewModel::deleteBean,
+                    onDeleteShot = viewModel::deleteShot,
+                    onLaunchPhotoScan = ioLaunchers.launchPhoto,
+                    onRunPreviewScan = viewModel::runPreviewBagScan,
+                    onSaveScannedBag = viewModel::saveScannedBagToVault,
+                    onDismissScan = viewModel::dismissScanResult,
+                    onExportCsv = ioLaunchers.launchCsv,
+                    onShareMarkdownCard = { shareRecipeCard(context, viewModel) },
+                    onExportJsonBackup = ioLaunchers.launchJsonExport,
+                    onImportJsonBackup = ioLaunchers.launchJsonImport,
+                    onExportPdfSop = ioLaunchers.launchPdf,
+                    onOpenPaywall = viewModel::openPaywall,
+                ),
             )
         }
+    }
+}
+
+private fun shareRecipeCard(context: Context, viewModel: ShotDialViewModel) {
+    val card = viewModel.buildActiveMarkdownCard()
+    if (card.isNotBlank()) {
+        val sendIntent = Intent(Intent.ACTION_SEND).apply {
+            type = "text/plain"
+            putExtra(Intent.EXTRA_TEXT, card)
+        }
+        context.startActivity(Intent.createChooser(sendIntent, "Share ShotDial Recipe Card"))
     }
 }

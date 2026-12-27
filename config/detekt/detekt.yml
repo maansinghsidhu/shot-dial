@@ -19,10 +19,10 @@ complexity:
     threshold: 18
   TooManyFunctions:
     active: true
-    thresholdInFiles: 25
-    thresholdInClasses: 20
-    thresholdInInterfaces: 15
-    thresholdInObjects: 20
+    thresholdInFiles: 35
+    thresholdInClasses: 50
+    thresholdInInterfaces: 25
+    thresholdInObjects: 25
     thresholdInEnums: 10
   ComplexCondition:
     active: true

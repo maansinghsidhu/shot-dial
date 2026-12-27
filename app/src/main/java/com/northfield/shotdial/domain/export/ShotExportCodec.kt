@@ -23,18 +23,7 @@ object ShotExportCodec {
 
     fun sanitizeCsvCell(raw: String): String {
         val trimmedStart = raw.trimStart { it == ' ' }
-        val neutralized = if (
-            trimmedStart.startsWith("=") ||
-            trimmedStart.startsWith("+") ||
-            trimmedStart.startsWith("-") ||
-            trimmedStart.startsWith("@") ||
-            raw.startsWith("\t") ||
-            raw.startsWith("\r")
-        ) {
-            "'$raw"
-        } else {
-            raw
-        }
+        val neutralized = if (isFormulaTrigger(trimmedStart, raw)) "'$raw" else raw
 
         val needsQuotes = neutralized.contains(',') ||
             neutralized.contains('"') ||
@@ -45,6 +34,12 @@ object ShotExportCodec {
         } else {
             neutralized
         }
+    }
+
+    private fun isFormulaTrigger(trimmedStart: String, raw: String): Boolean {
+        val firstTrimmed = trimmedStart.firstOrNull()
+        val firstRaw = raw.firstOrNull()
+        return firstTrimmed in setOf('=', '+', '-', '@') || firstRaw == '\t' || firstRaw == '\r'
     }
 
     fun exportShotsToCsv(

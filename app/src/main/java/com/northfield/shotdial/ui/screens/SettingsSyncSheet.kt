@@ -33,6 +33,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import com.northfield.shotdial.BuildConfig
 import com.northfield.shotdial.data.prefs.ThemeMode
+import com.northfield.shotdial.data.sync.CloudSyncStatus
 import com.northfield.shotdial.ui.ShotDialUiState
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
@@ -49,7 +50,6 @@ fun SettingsSyncSheet(
 ) {
     val context = LocalContext.current
     val prefs = uiState.preferences
-    val sync = uiState.cloudSync
 
     ModalBottomSheet(onDismissRequest = onDismiss) {
         Column(
@@ -58,76 +58,14 @@ fun SettingsSyncSheet(
                 .verticalScroll(rememberScrollState())
                 .padding(horizontal = 20.dp, vertical = 8.dp),
         ) {
-            Text(
-                text = "Studio Preferences & Cloud Vault",
-                style = MaterialTheme.typography.headlineSmall,
-                color = MaterialTheme.colorScheme.onSurface,
-            )
+            Text(text = "Studio Preferences & Cloud Vault", style = MaterialTheme.typography.headlineSmall)
             Spacer(modifier = Modifier.height(14.dp))
-
-            Text(
-                text = "OPTIONAL CLOUD VAULT SYNC",
-                style = MaterialTheme.typography.labelMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            CloudVaultSyncCard(
+                sync = uiState.cloudSync,
+                onGoogleSignIn = onGoogleSignIn,
+                onSignOut = onSignOut,
+                onSyncNow = onSyncNow,
             )
-            Spacer(modifier = Modifier.height(6.dp))
-
-            Surface(
-                color = MaterialTheme.colorScheme.surfaceContainerLow,
-                shape = RoundedCornerShape(16.dp),
-                modifier = Modifier.fillMaxWidth(),
-            ) {
-                Column(modifier = Modifier.padding(14.dp)) {
-                    Text(
-                        text = sync.signedInEmail?.let { "Signed in: $it" }
-                            ?: "Not signed in (100% offline local mode active)",
-                        style = MaterialTheme.typography.titleSmall,
-                        color = MaterialTheme.colorScheme.onSurface,
-                    )
-                    Text(
-                        text = "Tenant: ${BuildConfig.FIREBASE_TENANT_ID} · DB: ${BuildConfig.FIRESTORE_DATABASE_ID}",
-                        style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                    sync.statusMessage?.let { msg ->
-                        Spacer(modifier = Modifier.height(4.dp))
-                        Text(
-                            text = msg,
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.primary,
-                        )
-                    }
-                    Spacer(modifier = Modifier.height(10.dp))
-                    FlowRow(
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        verticalArrangement = Arrangement.spacedBy(8.dp),
-                    ) {
-                        if (sync.signedInUid == null) {
-                            Button(
-                                onClick = onGoogleSignIn,
-                                modifier = Modifier.defaultMinSize(minHeight = 48.dp).testTag("btn_google_signin"),
-                            ) {
-                                Text("Sign in with Google")
-                            }
-                        } else {
-                            Button(
-                                onClick = onSyncNow,
-                                enabled = !sync.isSyncing,
-                                modifier = Modifier.defaultMinSize(minHeight = 48.dp).testTag("btn_sync_cloud"),
-                            ) {
-                                Text(if (sync.isSyncing) "Syncing..." else "Sync Vault Now")
-                            }
-                            OutlinedButton(
-                                onClick = onSignOut,
-                                modifier = Modifier.defaultMinSize(minHeight = 48.dp),
-                            ) {
-                                Text("Sign Out")
-                            }
-                        }
-                    }
-                }
-            }
-
             Spacer(modifier = Modifier.height(14.dp))
             Text(
                 text = "APPEARANCE",
@@ -135,7 +73,6 @@ fun SettingsSyncSheet(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Spacer(modifier = Modifier.height(6.dp))
-
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 ThemeMode.entries.forEach { mode ->
                     FilterChip(
@@ -146,9 +83,7 @@ fun SettingsSyncSheet(
                     )
                 }
             }
-
             Spacer(modifier = Modifier.height(8.dp))
-
             ToggleSettingRow(
                 title = "Material You Dynamic Color",
                 subtitle = "Override Darkroom Studio palette with wallpaper colors",
@@ -161,22 +96,16 @@ fun SettingsSyncSheet(
                 checked = prefs.autoHapticsEnabled,
                 onCheckedChange = onSetAutoHaptics,
             )
-
             Spacer(modifier = Modifier.height(10.dp))
-
             OutlinedButton(
                 onClick = {
-                    val intent = Intent(
-                        Intent.ACTION_VIEW,
-                        Uri.parse("https://maansinghsidhu.github.io/northfield-software-ltd/privacy-policy.html#shot-dial"),
-                    )
-                    runCatching { context.startActivity(intent) }
+                    val url = "https://maansinghsidhu.github.io/northfield-software-ltd/privacy-policy.html#shot-dial"
+                    runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) }
                 },
                 modifier = Modifier.fillMaxWidth().defaultMinSize(minHeight = 48.dp),
             ) {
                 Text("Privacy Policy (Northfield Software LTD)")
             }
-
             Spacer(modifier = Modifier.height(8.dp))
             TextButton(
                 onClick = onDismiss,
@@ -185,6 +114,68 @@ fun SettingsSyncSheet(
                 Text("Done")
             }
             Spacer(modifier = Modifier.height(16.dp))
+        }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun CloudVaultSyncCard(
+    sync: CloudSyncStatus,
+    onGoogleSignIn: () -> Unit,
+    onSignOut: () -> Unit,
+    onSyncNow: () -> Unit,
+) {
+    Text(
+        text = "OPTIONAL CLOUD VAULT SYNC",
+        style = MaterialTheme.typography.labelMedium,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+    )
+    Spacer(modifier = Modifier.height(6.dp))
+    Surface(
+        color = MaterialTheme.colorScheme.surfaceContainerLow,
+        shape = RoundedCornerShape(16.dp),
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Column(modifier = Modifier.padding(14.dp)) {
+            Text(
+                text = sync.signedInEmail?.let { "Signed in: $it" } ?: "Not signed in (100% offline local mode active)",
+                style = MaterialTheme.typography.titleSmall,
+            )
+            Text(
+                text = "Tenant: ${BuildConfig.FIREBASE_TENANT_ID} · DB: ${BuildConfig.FIRESTORE_DATABASE_ID}",
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            sync.statusMessage?.let { msg ->
+                Spacer(modifier = Modifier.height(4.dp))
+                Text(text = msg, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
+            }
+            Spacer(modifier = Modifier.height(10.dp))
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                if (sync.signedInUid == null) {
+                    Button(
+                        onClick = onGoogleSignIn,
+                        modifier = Modifier.defaultMinSize(minHeight = 48.dp).testTag("btn_google_signin"),
+                    ) {
+                        Text("Sign in with Google")
+                    }
+                } else {
+                    Button(
+                        onClick = onSyncNow,
+                        enabled = !sync.isSyncing,
+                        modifier = Modifier.defaultMinSize(minHeight = 48.dp).testTag("btn_sync_cloud"),
+                    ) {
+                        Text(if (sync.isSyncing) "Syncing..." else "Sync Vault Now")
+                    }
+                    OutlinedButton(onClick = onSignOut, modifier = Modifier.defaultMinSize(minHeight = 48.dp)) {
+                        Text("Sign Out")
+                    }
+                }
+            }
         }
     }
 }
@@ -202,11 +193,7 @@ private fun ToggleSettingRow(
     ) {
         Column(modifier = Modifier.weight(1f)) {
             Text(text = title, style = MaterialTheme.typography.titleSmall)
-            Text(
-                text = subtitle,
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
+            Text(text = subtitle, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         Switch(checked = checked, onCheckedChange = onCheckedChange)
     }

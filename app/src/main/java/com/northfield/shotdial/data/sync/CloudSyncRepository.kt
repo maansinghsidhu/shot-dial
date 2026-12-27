@@ -128,65 +128,9 @@ class CloudSyncRepository(
             val batch = db.batch()
             val userRoot = db.collection("users").document(user.uid)
             val recordsRoot = userRoot.collection("records")
-
-            beans.take(100).forEach { bean ->
-                val ref = recordsRoot.document("coffee_beans").collection("items").document(bean.id)
-                batch.set(
-                    ref,
-                    mapOf(
-                        "id" to bean.id,
-                        "name" to bean.name,
-                        "roaster" to bean.roaster,
-                        "origin" to bean.origin,
-                        "process" to bean.process,
-                        "roastDateEpochDays" to bean.roastDateEpochDays,
-                        "altitudeMeters" to bean.altitudeMeters,
-                        "tastingNotes" to bean.tastingNotes,
-                        "roastLevel" to bean.roastLevel.name,
-                        "recommendedMicrons" to bean.recommendedMicrons,
-                        "updatedAtMillis" to bean.updatedAtMillis,
-                    ),
-                    SetOptions.merge(),
-                )
-            }
-
-            grinders.take(40).forEach { grinder ->
-                val ref = recordsRoot.document("grinder_profiles").collection("items").document(grinder.id)
-                batch.set(
-                    ref,
-                    mapOf(
-                        "id" to grinder.id,
-                        "name" to grinder.name,
-                        "burrType" to grinder.burrType,
-                        "currentClick" to grinder.currentClick,
-                        "micronsPerClick" to grinder.micronsPerClick,
-                        "zeroOffsetMicrons" to grinder.zeroOffsetMicrons,
-                        "updatedAtMillis" to grinder.updatedAtMillis,
-                    ),
-                    SetOptions.merge(),
-                )
-            }
-
-            shots.take(150).forEach { shot ->
-                val ref = recordsRoot.document("extraction_shots").collection("items").document(shot.id)
-                batch.set(
-                    ref,
-                    mapOf(
-                        "id" to shot.id,
-                        "beanId" to shot.beanId,
-                        "grinderId" to shot.grinderId,
-                        "method" to shot.method.name,
-                        "doseGrams" to shot.doseGrams,
-                        "yieldGrams" to shot.yieldGrams,
-                        "brewTimeSeconds" to shot.brewTimeSeconds,
-                        "tdsPercent" to shot.tdsPercent,
-                        "extractionYieldPercent" to shot.extractionYieldPercent,
-                        "grinderMicrons" to shot.grinderMicrons,
-                        "timestampMillis" to shot.timestampMillis,
-                    ),
-                    SetOptions.merge(),
-                )
-            }
+            stageBeans(batch, recordsRoot, beans.take(100))
+            stageGrinders(batch, recordsRoot, grinders.take(40))
+            stageShots(batch, recordsRoot, shots.take(150))
 
             val now = System.currentTimeMillis()
             batch.set(
@@ -207,6 +151,83 @@ class CloudSyncRepository(
             _status.value = _status.value.copy(
                 isSyncing = false,
                 statusMessage = err.message ?: "Cloud sync failed.",
+            )
+        }
+    }
+
+    private fun stageBeans(
+        batch: com.google.firebase.firestore.WriteBatch,
+        recordsRoot: com.google.firebase.firestore.CollectionReference,
+        beans: List<CoffeeBean>,
+    ) {
+        beans.forEach { bean ->
+            val ref = recordsRoot.document("coffee_beans").collection("items").document(bean.id)
+            batch.set(
+                ref,
+                mapOf(
+                    "id" to bean.id,
+                    "name" to bean.name,
+                    "roaster" to bean.roaster,
+                    "origin" to bean.origin,
+                    "process" to bean.process,
+                    "roastDateEpochDays" to bean.roastDateEpochDays,
+                    "altitudeMeters" to bean.altitudeMeters,
+                    "tastingNotes" to bean.tastingNotes,
+                    "roastLevel" to bean.roastLevel.name,
+                    "recommendedMicrons" to bean.recommendedMicrons,
+                    "updatedAtMillis" to bean.updatedAtMillis,
+                ),
+                SetOptions.merge(),
+            )
+        }
+    }
+
+    private fun stageGrinders(
+        batch: com.google.firebase.firestore.WriteBatch,
+        recordsRoot: com.google.firebase.firestore.CollectionReference,
+        grinders: List<GrinderProfile>,
+    ) {
+        grinders.forEach { grinder ->
+            val ref = recordsRoot.document("grinder_profiles").collection("items").document(grinder.id)
+            batch.set(
+                ref,
+                mapOf(
+                    "id" to grinder.id,
+                    "name" to grinder.name,
+                    "burrType" to grinder.burrType,
+                    "currentClick" to grinder.currentClick,
+                    "micronsPerClick" to grinder.micronsPerClick,
+                    "zeroOffsetMicrons" to grinder.zeroOffsetMicrons,
+                    "updatedAtMillis" to grinder.updatedAtMillis,
+                ),
+                SetOptions.merge(),
+            )
+        }
+    }
+
+    private fun stageShots(
+        batch: com.google.firebase.firestore.WriteBatch,
+        recordsRoot: com.google.firebase.firestore.CollectionReference,
+        shots: List<ShotLog>,
+    ) {
+        shots.forEach { shot ->
+            val ref = recordsRoot.document("extraction_shots").collection("items").document(shot.id)
+            batch.set(
+                ref,
+                mapOf(
+                    "id" to shot.id,
+                    "beanId" to shot.beanId,
+                    "grinderId" to shot.grinderId,
+                    "method" to shot.method.name,
+                    "doseGrams" to shot.doseGrams,
+                    "yieldGrams" to shot.yieldGrams,
+                    "brewTimeSeconds" to shot.brewTimeSeconds,
+                    "tdsPercent" to shot.tdsPercent,
+                    "extractionYieldPercent" to shot.extractionYieldPercent,
+                    "grinderMicrons" to shot.grinderMicrons,
+                    "timestampMillis" to shot.timestampMillis,
+                ),
+                SetOptions.merge(),
             )
         }
     }
