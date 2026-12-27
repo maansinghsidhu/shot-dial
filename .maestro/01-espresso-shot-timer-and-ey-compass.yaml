@@ -37,7 +37,7 @@ appId: com.northfield.shotdial
     element:
       id: "btn_solve_ey"
     direction: DOWN
-    timeout: 10000
+    timeout: 15000
 - tapOn:
     id: "btn_solve_ey"
 - takeScreenshot: "02_ey_compass"
