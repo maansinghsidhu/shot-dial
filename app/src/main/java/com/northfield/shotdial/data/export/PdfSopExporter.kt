@@ -29,7 +29,11 @@ class PdfSopExporter(private val context: Context) {
             val page = document.startPage(pageInfo)
             drawSopPage(page.canvas, bean, grinder, shots, daysOffRoast)
             document.finishPage(page)
-            document.use { doc -> doc.writeTo(outputStream) }
+            try {
+                document.writeTo(outputStream)
+            } finally {
+                document.close()
+            }
         }
     }
 

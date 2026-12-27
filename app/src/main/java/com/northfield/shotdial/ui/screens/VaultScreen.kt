@@ -501,7 +501,6 @@ private fun ShotHistoryRow(shot: ShotLog, onDelete: () -> Unit) {
 }
 
 @OptIn(ExperimentalLayoutApi::class)
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun AddBeanDialog(
     onDismiss: () -> Unit,
