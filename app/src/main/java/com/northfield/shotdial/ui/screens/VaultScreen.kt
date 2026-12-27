@@ -237,7 +237,6 @@ private fun ShotLogsSection(shots: List<ShotLog>, onDeleteShot: (String) -> Unit
     }
 }
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun AiBagScannerCard(uiState: ShotDialUiState, actions: VaultActions) {
     val scanner = uiState.bagScanner
@@ -270,45 +269,7 @@ private fun AiBagScannerCard(uiState: ShotDialUiState, actions: VaultActions) {
                 color = MaterialTheme.colorScheme.onPrimaryContainer,
             )
             Spacer(modifier = Modifier.height(10.dp))
-            if (scanner.isScanning) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    CircularProgressIndicator(strokeWidth = 2.dp)
-                    Spacer(modifier = Modifier.width(10.dp))
-                    Text("Scanning label with Gemini 2.5 Flash...")
-                }
-            } else {
-                FlowRow(
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    Button(
-                        onClick = {
-                            if (uiState.entitlement.isProUnlocked) {
-                                actions.onLaunchPhotoScan()
-                            } else {
-                                actions.onOpenPaywall()
-                            }
-                        },
-                        modifier = Modifier.defaultMinSize(minHeight = 48.dp).testTag("btn_ai_photo_scan"),
-                    ) {
-                        Icon(imageVector = Icons.Outlined.CameraAlt, contentDescription = null)
-                        Spacer(modifier = Modifier.width(6.dp))
-                        Text("Scan Bag Photo")
-                    }
-                    FilledTonalButton(
-                        onClick = {
-                            if (uiState.entitlement.isProUnlocked) {
-                                actions.onRunPreviewScan()
-                            } else {
-                                actions.onOpenPaywall()
-                            }
-                        },
-                        modifier = Modifier.defaultMinSize(minHeight = 48.dp).testTag("btn_ai_preview_scan"),
-                    ) {
-                        Text("Load Sample Scan")
-                    }
-                }
-            }
+            AiScannerControls(isScanning = scanner.isScanning, isProUnlocked = uiState.entitlement.isProUnlocked, actions = actions)
             scanner.errorMessage?.let { err ->
                 Spacer(modifier = Modifier.height(8.dp))
                 Text(text = err, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
@@ -317,6 +278,35 @@ private fun AiBagScannerCard(uiState: ShotDialUiState, actions: VaultActions) {
                 Spacer(modifier = Modifier.height(10.dp))
                 ScannedBagResultCard(scan = scan, onSave = { actions.onSaveScannedBag(scan) }, onDismiss = actions.onDismissScan)
             }
+        }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun AiScannerControls(isScanning: Boolean, isProUnlocked: Boolean, actions: VaultActions) {
+    if (isScanning) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            CircularProgressIndicator(strokeWidth = 2.dp)
+            Spacer(modifier = Modifier.width(10.dp))
+            Text("Scanning label with Gemini 2.5 Flash...")
+        }
+        return
+    }
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Button(
+            onClick = { if (isProUnlocked) actions.onLaunchPhotoScan() else actions.onOpenPaywall() },
+            modifier = Modifier.defaultMinSize(minHeight = 48.dp).testTag("btn_ai_photo_scan"),
+        ) {
+            Icon(imageVector = Icons.Outlined.CameraAlt, contentDescription = null)
+            Spacer(modifier = Modifier.width(6.dp))
+            Text("Scan Bag Photo")
+        }
+        FilledTonalButton(
+            onClick = { if (isProUnlocked) actions.onRunPreviewScan() else actions.onOpenPaywall() },
+            modifier = Modifier.defaultMinSize(minHeight = 48.dp).testTag("btn_ai_preview_scan"),
+        ) {
+            Text("Load Sample Scan")
         }
     }
 }
@@ -507,6 +497,7 @@ private fun ShotHistoryRow(shot: ShotLog, onDelete: () -> Unit) {
 }
 
 @OptIn(ExperimentalLayoutApi::class)
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun AddBeanDialog(
     onDismiss: () -> Unit,
@@ -536,37 +527,20 @@ private fun AddBeanDialog(
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth().testTag("input_bean_name"),
                 )
-                OutlinedTextField(
-                    value = roaster,
-                    onValueChange = { roaster = it },
-                    label = { Text("Roaster") },
-                    singleLine = true,
-                )
-                OutlinedTextField(
-                    value = origin,
-                    onValueChange = { origin = it },
-                    label = { Text("Origin") },
-                    singleLine = true,
-                )
-                OutlinedTextField(
-                    value = process,
-                    onValueChange = { process = it },
-                    label = { Text("Process") },
-                    singleLine = true,
-                )
+                OutlinedTextField(value = roaster, onValueChange = { roaster = it }, label = { Text("Roaster") }, singleLine = true)
+                OutlinedTextField(value = origin, onValueChange = { origin = it }, label = { Text("Origin") }, singleLine = true)
+                OutlinedTextField(value = process, onValueChange = { process = it }, label = { Text("Process") }, singleLine = true)
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     OutlinedTextField(
                         value = daysAgo,
                         onValueChange = { daysAgo = it },
-                        label = { Text("Days Roasted") },
-                        singleLine = true,
+                        label = { Text("Days") },
                         modifier = Modifier.weight(1f),
                     )
                     OutlinedTextField(
                         value = microns,
                         onValueChange = { microns = it },
                         label = { Text("Target µm") },
-                        singleLine = true,
                         modifier = Modifier.weight(1f),
                     )
                 }
