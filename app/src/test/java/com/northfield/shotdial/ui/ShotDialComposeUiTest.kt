@@ -1,5 +1,7 @@
 package com.northfield.shotdial.ui
 
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
@@ -7,8 +9,10 @@ import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.printToString
 import com.northfield.shotdial.MainActivity
 import org.junit.Rule
 import org.junit.Test
@@ -54,12 +58,19 @@ class ShotDialComposeUiTest {
         composeRule.onNodeWithTag("switch_pro_preview").performScrollTo()
         composeRule.waitForIdle()
         composeRule.onNodeWithTag("switch_pro_preview").performClick()
-        composeRule.waitUntil(timeoutMillis = 10_000) {
-            runCatching {
-                composeRule.onNodeWithTag("switch_pro_preview").assertIsOn()
-                true
-            }.getOrDefault(false)
+        runCatching {
+            composeRule.waitUntil(timeoutMillis = 10_000) {
+                val nodes = composeRule.onAllNodesWithTag("switch_pro_preview").fetchSemanticsNodes()
+                nodes.firstOrNull()?.config?.getOrElse(SemanticsProperties.ToggleableState) { ToggleableState.Off } ==
+                    ToggleableState.On
+            }
+        }.onFailure { err ->
+            throw AssertionError(
+                "Pro preview switch failed to toggle ON. Tree:\n" + composeRule.onRoot().printToString(),
+                err,
+            )
         }
+        composeRule.onNodeWithTag("switch_pro_preview").assertIsOn()
         composeRule.onNodeWithText("Close").performScrollTo().performClick()
 
         composeRule.onNodeWithTag("nav_vault").performClick()

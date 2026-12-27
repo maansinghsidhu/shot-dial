@@ -74,37 +74,39 @@ fun ShotDialRoot(viewModel: ShotDialViewModel) {
         themeMode = uiState.preferences.themeMode,
         useDynamicColor = uiState.preferences.useDynamicColor,
     ) {
-        Scaffold(
-            modifier = Modifier.fillMaxSize().semantics { testTagsAsResourceId = true },
-            contentWindowInsets = WindowInsets.safeDrawing,
-        ) { innerPadding ->
-            Column(modifier = Modifier.fillMaxSize().padding(innerPadding)) {
-                TelemetryHudHeader(
-                    activeBean = uiState.activeBean,
-                    activeGrinder = uiState.activeGrinder,
-                    activeMicrons = uiState.activeGrinderMicrons,
-                    isProUnlocked = uiState.entitlement.isProUnlocked,
-                    onOpenPaywall = viewModel::openPaywall,
-                    onOpenSettings = viewModel::openSettings,
-                    onBeanTap = { viewModel.selectStation(HudStation.VAULT) },
-                    onGrinderTap = { viewModel.selectStation(HudStation.GRINDER) },
-                )
-                Box(modifier = Modifier.weight(1f)) {
-                    StationViewport(
-                        uiState = uiState,
-                        viewModel = viewModel,
-                        ioLaunchers = ioLaunchers,
-                        context = context,
+        Box(modifier = Modifier.fillMaxSize().semantics { testTagsAsResourceId = true }) {
+            Scaffold(
+                modifier = Modifier.fillMaxSize(),
+                contentWindowInsets = WindowInsets.safeDrawing,
+            ) { innerPadding ->
+                Column(modifier = Modifier.fillMaxSize().padding(innerPadding)) {
+                    TelemetryHudHeader(
+                        activeBean = uiState.activeBean,
+                        activeGrinder = uiState.activeGrinder,
+                        activeMicrons = uiState.activeGrinderMicrons,
+                        isProUnlocked = uiState.entitlement.isProUnlocked,
+                        onOpenPaywall = viewModel::openPaywall,
+                        onOpenSettings = viewModel::openSettings,
+                        onBeanTap = { viewModel.selectStation(HudStation.VAULT) },
+                        onGrinderTap = { viewModel.selectStation(HudStation.GRINDER) },
                     )
-                    SnackbarHost(
-                        hostState = snackbarHostState,
-                        modifier = Modifier.align(Alignment.BottomCenter),
-                    )
+                    Box(modifier = Modifier.weight(1f)) {
+                        StationViewport(
+                            uiState = uiState,
+                            viewModel = viewModel,
+                            ioLaunchers = ioLaunchers,
+                            context = context,
+                        )
+                        SnackbarHost(
+                            hostState = snackbarHostState,
+                            modifier = Modifier.align(Alignment.BottomCenter),
+                        )
+                    }
+                    CircularDialDock(selectedStation = uiState.station, onSelectStation = viewModel::selectStation)
                 }
-                CircularDialDock(selectedStation = uiState.station, onSelectStation = viewModel::selectStation)
             }
+            SheetOverlays(uiState = uiState, viewModel = viewModel, activity = activity)
         }
-        SheetOverlays(uiState = uiState, viewModel = viewModel, activity = activity)
     }
 }
 
