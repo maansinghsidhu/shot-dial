@@ -212,7 +212,7 @@ private fun BoxScope.CompassCardinalOverlay(
         text = stringResource(R.string.compass_strong),
         style = MaterialTheme.typography.labelSmall,
         color = inkMuted,
-        modifier = Modifier.align(Alignment.TopCenter).padding(top = 8.dp),
+        modifier = Modifier.align(Alignment.TopCenter).padding(top = 8.dp, end = if (zoom > 1.05f) 56.dp else 0.dp),
     )
     Text(
         text = stringResource(R.string.compass_weak),

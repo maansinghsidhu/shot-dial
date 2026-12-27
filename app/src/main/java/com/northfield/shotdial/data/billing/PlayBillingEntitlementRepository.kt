@@ -238,15 +238,17 @@ class PlayBillingEntitlementRepository(
 
         client.queryPurchasesAsync(subsParams) { subsResult, subsPurchases ->
             client.queryPurchasesAsync(inAppParams) { inAppResult, inAppPurchases ->
+                val subsOk = subsResult.responseCode == BillingClient.BillingResponseCode.OK
+                val inAppOk = inAppResult.responseCode == BillingClient.BillingResponseCode.OK
                 val allPurchases = buildList {
-                    if (subsResult.responseCode == BillingClient.BillingResponseCode.OK) {
-                        addAll(subsPurchases)
-                    }
-                    if (inAppResult.responseCode == BillingClient.BillingResponseCode.OK) {
-                        addAll(inAppPurchases)
-                    }
+                    if (subsOk) addAll(subsPurchases)
+                    if (inAppOk) addAll(inAppPurchases)
                 }
-                handlePurchasesList(allPurchases, fromRestore = fromRestore)
+                handlePurchasesList(
+                    purchases = allPurchases,
+                    fromRestore = fromRestore,
+                    verifiedEmpty = subsOk && inAppOk,
+                )
             }
         }
     }
@@ -254,6 +256,7 @@ class PlayBillingEntitlementRepository(
     private fun handlePurchasesList(
         purchases: List<Purchase>,
         fromRestore: Boolean,
+        verifiedEmpty: Boolean = true,
     ) {
         val targetIds = BillingPlan.entries.map { it.productId }.toSet()
         val matching = purchases.filter { p -> p.products.any { it in targetIds } }
@@ -274,12 +277,15 @@ class PlayBillingEntitlementRepository(
                 )
             }
         } else {
-            scope.launch {
-                prefsStore.setCachedPurchase(purchased = false, planId = null)
+            if (verifiedEmpty) {
+                scope.launch {
+                    prefsStore.setCachedPurchase(purchased = false, planId = null)
+                }
             }
             val nextMsg = when {
                 pending -> BillingMessage.PENDING_PURCHASE
-                fromRestore -> BillingMessage.NO_PURCHASES_FOUND
+                fromRestore && verifiedEmpty -> BillingMessage.NO_PURCHASES_FOUND
+                fromRestore -> BillingMessage.PLAY_UNAVAILABLE
                 else -> BillingMessage.NONE
             }
             _state.update {

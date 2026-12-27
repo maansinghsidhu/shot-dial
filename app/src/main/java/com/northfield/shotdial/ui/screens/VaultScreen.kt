@@ -44,7 +44,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -71,7 +71,7 @@ fun VaultScreen(
     actions: VaultActions,
     modifier: Modifier = Modifier,
 ) {
-    var showAddBeanDialog by remember { mutableStateOf(false) }
+    var showAddBeanDialog by rememberSaveable { mutableStateOf(false) }
 
     Column(
         modifier = modifier
@@ -258,6 +258,7 @@ private fun AiBagScannerCard(uiState: ShotDialUiState, actions: VaultActions) {
                     text = stringResource(R.string.vault_ai_title),
                     style = MaterialTheme.typography.titleMedium,
                     color = MaterialTheme.colorScheme.onPrimaryContainer,
+                    modifier = Modifier.weight(1f).padding(end = 8.dp),
                 )
                 val badgeRes = if (uiState.entitlement.isProUnlocked) {
                     R.string.vault_ai_pro_active
@@ -443,6 +444,7 @@ private fun ExtractionTrendCard(
                     text = stringResource(R.string.vault_trend_header),
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.weight(1f).padding(end = 8.dp),
                 )
                 if (!isProUnlocked) {
                     TextButton(onClick = onOpenPaywall) { Text(stringResource(R.string.vault_unlock_pro)) }
@@ -516,14 +518,14 @@ private fun AddBeanDialog(
     onDismiss: () -> Unit,
     onSave: (String, String, String, String, RoastLevel, Int, String, Int) -> Unit,
 ) {
-    var name by remember { mutableStateOf("") }
-    var roaster by remember { mutableStateOf("") }
-    var origin by remember { mutableStateOf("") }
-    var process by remember { mutableStateOf("Washed") }
-    var daysAgo by remember { mutableStateOf("7") }
-    var microns by remember { mutableStateOf("270") }
-    var notes by remember { mutableStateOf("") }
-    var roast by remember { mutableStateOf(RoastLevel.MEDIUM_LIGHT) }
+    var name by rememberSaveable { mutableStateOf("") }
+    var roaster by rememberSaveable { mutableStateOf("") }
+    var origin by rememberSaveable { mutableStateOf("") }
+    var process by rememberSaveable { mutableStateOf("Washed") }
+    var daysAgo by rememberSaveable { mutableStateOf("7") }
+    var microns by rememberSaveable { mutableStateOf("270") }
+    var notes by rememberSaveable { mutableStateOf("") }
+    var roast by rememberSaveable { mutableStateOf(RoastLevel.MEDIUM_LIGHT) }
 
     AlertDialog(
         onDismissRequest = onDismiss,

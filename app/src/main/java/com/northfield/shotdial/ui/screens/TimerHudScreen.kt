@@ -202,30 +202,27 @@ private fun TimerParameterSteppers(
     onAdjustYield: (Double) -> Unit,
     onAdjustTemp: (Int) -> Unit,
 ) {
-    Row(
+    Column(
         modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         StepperMetricCard(
             label = stringResource(R.string.timer_label_dose),
             value = "${String.format(Locale.US, "%.1f", timer.doseGrams)}g",
             onMinus = { onAdjustDose(-0.5) },
             onPlus = { onAdjustDose(0.5) },
-            modifier = Modifier.weight(1f),
         )
         StepperMetricCard(
             label = stringResource(R.string.timer_label_target_yield),
             value = "${String.format(Locale.US, "%.0f", timer.targetYieldGrams)}g",
             onMinus = { onAdjustYield(if (method == BrewMethod.ESPRESSO) -2.0 else -10.0) },
             onPlus = { onAdjustYield(if (method == BrewMethod.ESPRESSO) 2.0 else 10.0) },
-            modifier = Modifier.weight(1f),
         )
         StepperMetricCard(
             label = stringResource(R.string.timer_label_temp),
             value = "${timer.waterTempCelsius}°C",
             onMinus = { onAdjustTemp(-1) },
             onPlus = { onAdjustTemp(1) },
-            modifier = Modifier.weight(1f),
         )
     }
 }
@@ -270,35 +267,38 @@ private fun StepperMetricCard(
     Surface(
         color = MaterialTheme.colorScheme.surfaceContainerLow,
         shape = RoundedCornerShape(16.dp),
-        modifier = modifier,
+        modifier = modifier.fillMaxWidth(),
     ) {
-        Column(
-            modifier = Modifier.padding(10.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
+        Row(
+            modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            Text(
-                text = label,
-                style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            Spacer(modifier = Modifier.height(4.dp))
-            Text(text = value, style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onSurface)
-            Spacer(modifier = Modifier.height(6.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                FilledTonalButton(
-                    onClick = onMinus,
-                    modifier = Modifier.defaultMinSize(minWidth = 48.dp, minHeight = 48.dp),
-                    contentPadding = PaddingValues(0.dp),
-                ) {
-                    Text("-")
-                }
-                FilledTonalButton(
-                    onClick = onPlus,
-                    modifier = Modifier.defaultMinSize(minWidth = 48.dp, minHeight = 48.dp),
-                    contentPadding = PaddingValues(0.dp),
-                ) {
-                    Text("+")
-                }
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = label,
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                Text(
+                    text = value,
+                    style = MaterialTheme.typography.titleMedium,
+                    color = MaterialTheme.colorScheme.onSurface,
+                )
+            }
+            FilledTonalButton(
+                onClick = onMinus,
+                modifier = Modifier.defaultMinSize(minWidth = 48.dp, minHeight = 48.dp),
+                contentPadding = PaddingValues(0.dp),
+            ) {
+                Text("-")
+            }
+            FilledTonalButton(
+                onClick = onPlus,
+                modifier = Modifier.defaultMinSize(minWidth = 48.dp, minHeight = 48.dp),
+                contentPadding = PaddingValues(0.dp),
+            ) {
+                Text("+")
             }
         }
     }

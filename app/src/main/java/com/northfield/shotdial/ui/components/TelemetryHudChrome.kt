@@ -308,7 +308,7 @@ private fun DialDockButton(
                 text = item.label,
                 style = MaterialTheme.typography.labelSmall,
                 color = tint,
-                maxLines = 1,
+                maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
             )
         }

@@ -34,6 +34,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.toggleableState
 import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.unit.dp
+import com.northfield.shotdial.BuildConfig
 import com.northfield.shotdial.R
 import com.northfield.shotdial.domain.model.BillingMessage
 import com.northfield.shotdial.domain.model.BillingPlan
@@ -64,11 +65,13 @@ fun ProStudioSheet(
         ) {
             Text(stringResource(R.string.pro_restore_btn))
         }
-        Spacer(modifier = Modifier.height(12.dp))
-        ProPreviewSwitchCard(
-            checked = entitlement.isPreviewProEnabled,
-            onCheckedChange = onTogglePreviewPro,
-        )
+        if (BuildConfig.DEBUG) {
+            Spacer(modifier = Modifier.height(12.dp))
+            ProPreviewSwitchCard(
+                checked = entitlement.isPreviewProEnabled,
+                onCheckedChange = onTogglePreviewPro,
+            )
+        }
         Spacer(modifier = Modifier.height(10.dp))
         TextButton(
             onClick = onDismiss,

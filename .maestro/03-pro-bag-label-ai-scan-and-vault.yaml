@@ -1,0 +1,54 @@
+appId: com.northfield.shotdial
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible:
+      id: "btn_open_pro"
+    timeout: 15000
+- tapOn:
+    id: "btn_open_pro"
+- extendedWaitUntil:
+    visible:
+      id: "btn_restore_purchases"
+    timeout: 10000
+- scrollUntilVisible:
+    element:
+      id: "switch_pro_preview"
+    direction: DOWN
+    timeout: 10000
+- tapOn:
+    id: "switch_pro_preview"
+- takeScreenshot: "04_pro_studio_sheet"
+- scrollUntilVisible:
+    element:
+      id: "btn_close_pro"
+    direction: DOWN
+    timeout: 10000
+- tapOn:
+    id: "btn_close_pro"
+- extendedWaitUntil:
+    visible:
+      id: "nav_vault"
+    timeout: 10000
+- tapOn:
+    id: "nav_vault"
+- extendedWaitUntil:
+    visible:
+      id: "btn_ai_preview_scan"
+    timeout: 10000
+- assertVisible: "PRO ACTIVE"
+- tapOn:
+    id: "btn_ai_preview_scan"
+- extendedWaitUntil:
+    visible:
+      id: "ai_scan_result_card"
+    timeout: 10000
+- scrollUntilVisible:
+    element:
+      id: "btn_save_scanned_bean"
+    direction: DOWN
+    timeout: 10000
+- tapOn:
+    id: "btn_save_scanned_bean"
+- takeScreenshot: "05_vault_ai_scan_saved"

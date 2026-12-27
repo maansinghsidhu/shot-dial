@@ -30,6 +30,7 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
@@ -243,10 +244,16 @@ private fun DialCenterReadout(
             )
         }
         Spacer(modifier = Modifier.height(6.dp))
+        val timerTextStyle = if (LocalDensity.current.fontScale > 1.25f) {
+            MaterialTheme.typography.headlineLarge
+        } else {
+            MaterialTheme.typography.displayLarge
+        }
         Text(
             text = formattedTime,
-            style = MaterialTheme.typography.displayLarge,
+            style = timerTextStyle,
             color = MaterialTheme.colorScheme.onSurface,
+            maxLines = 1,
             modifier = Modifier.testTag("timer_elapsed_text"),
         )
         Spacer(modifier = Modifier.height(4.dp))

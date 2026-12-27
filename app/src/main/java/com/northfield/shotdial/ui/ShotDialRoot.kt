@@ -21,6 +21,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
@@ -41,6 +42,8 @@ import com.northfield.shotdial.ui.screens.TimerHudScreen
 import com.northfield.shotdial.ui.screens.VaultActions
 import com.northfield.shotdial.ui.screens.VaultScreen
 import com.northfield.shotdial.ui.theme.ShotDialTheme
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import java.io.ByteArrayOutputStream
 import java.io.InputStream
 
@@ -149,33 +152,40 @@ private fun MainHudScaffold(
 
 @Composable
 private fun rememberIoLaunchers(context: Context, viewModel: ShotDialViewModel): IoLaunchers {
+    val scope = rememberCoroutineScope()
     val photoPicker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
         if (uri != null) viewModel.scanBagImage(uri)
     }
     val csvExporter = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("text/csv")) { uri ->
         if (uri != null) {
-            runCatching {
-                context.contentResolver.openOutputStream(uri)?.use {
-                    it.write(viewModel.buildCsvExport().toByteArray(Charsets.UTF_8))
+            scope.launch(Dispatchers.IO) {
+                runCatching {
+                    context.contentResolver.openOutputStream(uri)?.use {
+                        it.write(viewModel.buildCsvExport().toByteArray(Charsets.UTF_8))
+                    }
                 }
             }
         }
     }
     val jsonExporter = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
         if (uri != null) {
-            runCatching {
-                context.contentResolver.openOutputStream(uri)?.use {
-                    it.write(viewModel.buildBackupJsonExport().toByteArray(Charsets.UTF_8))
+            scope.launch(Dispatchers.IO) {
+                runCatching {
+                    context.contentResolver.openOutputStream(uri)?.use {
+                        it.write(viewModel.buildBackupJsonExport().toByteArray(Charsets.UTF_8))
+                    }
                 }
             }
         }
     }
     val jsonImporter = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri != null) {
-            runCatching {
-                context.contentResolver.openInputStream(uri)?.use { input ->
-                    val payload = readBoundedUtf8(input, ShotExportCodec.MAX_IMPORT_BYTES)
-                    viewModel.importBackupJson(payload)
+            scope.launch(Dispatchers.IO) {
+                runCatching {
+                    context.contentResolver.openInputStream(uri)?.use { input ->
+                        val payload = readBoundedUtf8(input, ShotExportCodec.MAX_IMPORT_BYTES)
+                        viewModel.importBackupJson(payload)
+                    }
                 }
             }
         }

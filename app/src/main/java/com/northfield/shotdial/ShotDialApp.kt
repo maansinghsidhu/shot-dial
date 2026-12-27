@@ -9,6 +9,10 @@ import com.northfield.shotdial.data.local.ShotDialDatabase
 import com.northfield.shotdial.data.prefs.UserPreferencesStore
 import com.northfield.shotdial.data.repository.ShotDialRepository
 import com.northfield.shotdial.data.sync.CloudSyncRepository
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.launch
 
 class ShotDialApp : Application() {
 
@@ -53,6 +57,8 @@ class ShotDialApp : Application() {
     override fun onCreate() {
         super.onCreate()
         entitlementRepository.start()
-        cloudSyncRepository.refreshAuthState()
+        CoroutineScope(SupervisorJob() + Dispatchers.IO).launch {
+            cloudSyncRepository.refreshAuthState()
+        }
     }
 }
