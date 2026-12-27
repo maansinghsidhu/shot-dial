@@ -41,6 +41,8 @@ import com.northfield.shotdial.ui.screens.TimerHudScreen
 import com.northfield.shotdial.ui.screens.VaultActions
 import com.northfield.shotdial.ui.screens.VaultScreen
 import com.northfield.shotdial.ui.theme.ShotDialTheme
+import java.io.ByteArrayOutputStream
+import java.io.InputStream
 
 @OptIn(ExperimentalComposeUiApi::class)
 @Composable
@@ -172,8 +174,7 @@ private fun rememberIoLaunchers(context: Context, viewModel: ShotDialViewModel):
         if (uri != null) {
             runCatching {
                 context.contentResolver.openInputStream(uri)?.use { input ->
-                    val limited = input.readNBytes(ShotExportCodec.MAX_IMPORT_BYTES + 1)
-                    val payload = if (limited.size > ShotExportCodec.MAX_IMPORT_BYTES) "" else limited.toString(Charsets.UTF_8)
+                    val payload = readBoundedUtf8(input, ShotExportCodec.MAX_IMPORT_BYTES)
                     viewModel.importBackupJson(payload)
                 }
             }
@@ -204,6 +205,20 @@ private data class IoLaunchers(
     val launchJsonImport: () -> Unit,
     val launchPdf: () -> Unit,
 )
+
+private fun readBoundedUtf8(input: InputStream, maxBytes: Int): String {
+    val out = ByteArrayOutputStream()
+    val buf = ByteArray(4096)
+    var total = 0
+    while (total <= maxBytes) {
+        val read = input.read(buf)
+        if (read == -1) break
+        total += read
+        if (total > maxBytes) return ""
+        out.write(buf, 0, read)
+    }
+    return out.toByteArray().toString(Charsets.UTF_8)
+}
 
 @Composable
 private fun StationViewport(

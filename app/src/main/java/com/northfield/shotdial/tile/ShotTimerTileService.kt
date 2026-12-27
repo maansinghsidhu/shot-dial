@@ -1,5 +1,6 @@
 package com.northfield.shotdial.tile
 
+import android.annotation.SuppressLint
 import android.app.PendingIntent
 import android.content.Intent
 import android.os.Build
@@ -37,9 +38,15 @@ class ShotTimerTileService : TileService() {
             )
             startActivityAndCollapse(pendingIntent)
         } else {
-            @Suppress("DEPRECATION")
-            startActivityAndCollapse(intent)
+            // minSdk 26..33 lacks startActivityAndCollapse(PendingIntent) added in API 34
+            launchLegacy(intent)
         }
+    }
+
+    @Suppress("DEPRECATION")
+    @SuppressLint("StartActivityAndCollapseDeprecated")
+    private fun launchLegacy(intent: Intent) {
+        startActivityAndCollapse(intent)
     }
 
     companion object {
