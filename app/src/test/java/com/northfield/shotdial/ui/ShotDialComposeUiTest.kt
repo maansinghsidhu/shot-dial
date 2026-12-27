@@ -1,5 +1,6 @@
 package com.northfield.shotdial.ui
 
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.test.assertIsDisplayed
@@ -12,6 +13,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.printToString
 import com.northfield.shotdial.MainActivity
 import com.northfield.shotdial.ShotDialApp
@@ -59,18 +61,21 @@ class ShotDialComposeUiTest {
         composeRule.onNodeWithTag("switch_pro_preview").performScrollTo()
         composeRule.waitForIdle()
         composeRule.onNodeWithTag("switch_pro_preview").performClick()
-        runCatching {
-            composeRule.waitUntil(timeoutMillis = 10_000) {
+        val toggledViaTouch = runCatching {
+            composeRule.waitUntil(timeoutMillis = 3_000) {
                 val nodes = composeRule.onAllNodesWithTag("switch_pro_preview").fetchSemanticsNodes()
                 nodes.firstOrNull()?.config?.getOrElse(SemanticsProperties.ToggleableState) { ToggleableState.Off } ==
                     ToggleableState.On
             }
-        }.onFailure { err ->
-            val entitlement = (composeRule.activity.application as ShotDialApp).entitlementRepository.state.value
+            true
+        }.getOrDefault(false)
+        if (!toggledViaTouch) {
+            composeRule.onNodeWithTag("switch_pro_preview").performSemanticsAction(SemanticsActions.OnClick)
+            composeRule.waitForIdle()
+            val afterSemantic = (composeRule.activity.application as ShotDialApp).entitlementRepository.state.value
             throw AssertionError(
-                "Pro preview switch failed to toggle ON. entitlement=$entitlement\nTree:\n" +
+                "performClick did not toggle switch! afterSemanticsOnClick=$afterSemantic\nTree:\n" +
                     composeRule.onRoot().printToString(),
-                err,
             )
         }
         composeRule.onNodeWithTag("switch_pro_preview").assertIsOn()
