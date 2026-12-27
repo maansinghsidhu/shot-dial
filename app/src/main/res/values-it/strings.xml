@@ -84,7 +84,7 @@
     <string name="vault_trend_header" formatted="false">TENDENZA STORICA EY%</string>
     <string name="vault_unlock_pro">Sblocca Pro</string>
     <string name="vault_trend_need_two" formatted="false">Registra almeno 2 shot con TDS% per tracciare la curva di tendenza.</string>
-    <string name="vault_trend_pro_upsell" formatted="false">Passa a ShotDial Pro per sbloccare l\\'analisi storica EY% e l\\'archiviazione multi-chicco.</string>
+    <string name="vault_trend_pro_upsell" formatted="false">Passa a ShotDial Pro per sbloccare l\'analisi storica EY% e l\'archiviazione multi-chicco.</string>
     <string name="vault_cd_delete_shot">Elimina shot</string>
     <string name="vault_dialog_add_bean_title">Aggiungi Chicco di Caffè</string>
     <string name="vault_field_bean_name">Nome Chicco / Lotto*</string>
