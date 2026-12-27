@@ -1,0 +1,1 @@
+v1.0.0 Erstveröffentlichung: Präzisions-Shot-Timer, 2D-Extraktionskompass, Mühlen-Mikron-Konverter und Schnellwechseleinstellungen.

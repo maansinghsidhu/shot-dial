@@ -1,0 +1,1 @@
+v1.0.0 rilascio iniziale: Timer di precisione, bussola 2D, convertitore micron e widget Quick Settings.

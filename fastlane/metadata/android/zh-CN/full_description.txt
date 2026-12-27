@@ -1,0 +1,13 @@
+使用 ShotDial 掌控您的咖啡萃取。这款受暗房美学启发的专业咖啡实验室专为意式和手冲爱好者打造。无论是调试浅烘单一产地豆还是萃取经典 Ristretto，ShotDial 都能为您提供专业的遥测数据支持。
+
+核心功能：
+- 精准萃取计时器：多阶段计时与触觉反馈，精准把控预浸泡、第一滴及总萃取时间。
+- 2D 萃取罗盘：基于 Barista Hustle 坐标网格，即时诊断过萃、欠萃及通道效应。
+- 磨豆机微米转换器：精准校准 Comandante C40、1Zpresso、Niche Zero 及 DF64 等经典刀盘。
+- 排气期与新鲜度曲线：追踪烘焙日期，锁定最佳赏味期。
+- 快捷设置卡片与桌面小组件：在主屏幕快速启动计时器或查看活跃豆况。
+- AI 豆袋扫描 Pro：利用 Gemini 2.5 智能提取烘焙商、产地、处理法及初始研磨建议。
+- 云端豆库同步：通过 Firebase Auth 与 Cloud Firestore 在多设备间安全同步您的豆库与记录。
+
+隐私与离线保证：
+ShotDial 100% 离线可用，无需强制注册。隐私政策：https://maansinghsidhu.github.io/northfield-software-ltd/privacy-policy.html#shot-dial

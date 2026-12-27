@@ -1,0 +1,13 @@
+Kuasai ekstraksi kopi Anda dengan ShotDial, lab barista bertema darkroom yang dirancang untuk penggemar espresso dan pour-over presisi. Baik saat mengkalibrasi light roast single-origin maupun menarik ristretto klasik, ShotDial melengkapi Anda dengan telemetri profesional.
+
+FITUR UTAMA:
+- Timer Shot Presisi: Kronograf multi-tahap dengan isyarat haptik untuk pre-infusi, tetesan pertama, ramp, dan total waktu ekstraksi.
+- Kompas Ekstraksi 2D: Diagnosis instan over-ekstraksi, under-ekstraksi, channeling, dan keseimbangan dengan grid Barista Hustle.
+- Konverter Mikron Grinder: Kalibrasi klik ke langkah mikron persis pada burr legendaris seperti Comandante C40, 1Zpresso, Niche Zero, dan DF64.
+- Kurva Degassing & Kesegaran: Lacak tanggal sangrai untuk jendela ekstraksi yang optimal.
+- Widget Quick Settings & Glance: Mulai timer shot atau lihat biji aktif langsung dari layar beranda.
+- Pemindai Kantong AI Pro: Pindai label kemasan kopi menggunakan Gemini 2.5 untuk mengekstrak asal, profil, dan rekomendasi gilingan.
+- Sinkronisasi Cloud Vault: Sinkronkan brankas biji dan catatan Anda dengan aman melalui Firebase Auth dan Cloud Firestore.
+
+GARANSI PRIVASI & OFFLINE:
+ShotDial bekerja 100% offline tanpa wajib registrasi akun. Kebijakan privasi: https://maansinghsidhu.github.io/northfield-software-ltd/privacy-policy.html#shot-dial

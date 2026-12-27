@@ -1,0 +1,13 @@
+Perfektioniere deine Kaffeeextraktion mit ShotDial, dem von Dunkelkammern inspirierten Barista-Labor für Präzisions-Espresso und Pour-Over. Egal ob hell gerösteter Single-Origin oder klassischer Ristretto – ShotDial liefert professionelle Telemetrie.
+
+HAUPTMERKMALE:
+- Präzisions-Shot-Timer: Mehrstufiger Chronograph mit haptischem Feedback für Präinfusion, ersten Tropfen, Rampe und Gesamtdauer.
+- 2D-Extraktionskompass: Diagnostiziere Unterextraktion, Überextraktion und Channeling sofort im Barista-Hustle-Gitter.
+- Mühlen-Mikron-Konverter: Kalibriere Klicks auf exakte Mikron-Schritte für legendäre Mahlscheiben wie Comandante C40, 1Zpresso, Niche Zero und DF64.
+- Entgasungskurve & Frische: Verfolge Röstdaten und Reifekurven für perfekte Extraktionsfenster.
+- Quick Settings Kachel & Glance Widget: Starte Timer oder sehe aktive Bohnen direkt auf dem Startbildschirm.
+- KI-Bohnenbeutel-Scanner Pro: Scanne Beutel mit Firebase AI Logic (Gemini 2.5) zur automatischen Erkennung von Herkunft und Mahlgrad.
+- Cloud Vault Synchronisation: Synchronisiere deinen Bohnentresor sicher über Firebase Auth und Cloud Firestore.
+
+DATENSCHUTZ- & OFFLINE-GARANTIE:
+ShotDial arbeitet zu 100% offline ohne Zwangsanmeldung. Datenschutzrichtlinie: https://maansinghsidhu.github.io/northfield-software-ltd/privacy-policy.html#shot-dial

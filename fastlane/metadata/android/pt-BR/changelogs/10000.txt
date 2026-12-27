@@ -1,0 +1,1 @@
+v1.0.0 lançamento inicial: Timer de shot de precisão, bússola de extração 2D, conversor de micras de moedor e widget de Configurações Rápidas.

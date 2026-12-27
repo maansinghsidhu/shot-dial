@@ -1,0 +1,1 @@
+v1.0.0 lanzamiento inicial: Temporizador de shot de precisión, brújula de extracción 2D, conversor de micras de molinillo y widget de Configuración Rápida.

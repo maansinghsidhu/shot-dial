@@ -1,0 +1,13 @@
+Maîtrisez l'extraction de votre café avec ShotDial, le laboratoire de barista inspiré des chambres noires conçu pour les passionnés d'espresso et de méthodes douces de précision. Que vous régliez un single-origin à torréfaction claire ou un ristretto classique, ShotDial vous offre une télémétrie professionnelle.
+
+FONCTIONNALITÉS CLÉS :
+- Minuteur de Shot de Précision : Chronographe multi-étapes avec retours haptiques pour la pré-infusion, la première goutte, la rampe et le temps total.
+- Boussole d'Extraction 2D : Diagnostiquez instantanément la sur-extraction, la sous-extraction et la canalisation via la grille Barista Hustle.
+- Convertisseur de Microns : Calibrez les clics en microns exacts pour les meules légendaires telles que Comandante C40, 1Zpresso, Niche Zero et DF64.
+- Courbe de Dégazage & Fraîcheur : Suivez les dates de torréfaction pour une extraction optimale.
+- Widget Quick Settings & Glance : Lancez des minuteurs ou consultez le grain actif directement depuis votre écran d'accueil.
+- Scanner IA Pro : Scannez les paquets de café via Firebase AI Logic (Gemini 2.5) pour extraire l'origine, le profil et la mouture.
+- Synchro Cloud Vault : Synchronisez votre coffre à grains et vos notes en toute sécurité via Firebase Auth et Cloud Firestore.
+
+GARANTIE HORS-LIGNE ET CONFIDENTIALITÉ :
+ShotDial fonctionne 100% hors-ligne sans inscription obligatoire. Politique de confidentialité : https://maansinghsidhu.github.io/northfield-software-ltd/privacy-policy.html#shot-dial

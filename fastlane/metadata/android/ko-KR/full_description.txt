@@ -1,0 +1,13 @@
+암실 감성의 바리스타 연구소 ShotDial로 커피 추출의 완성도를 높이세요. 약배전 싱글 오리진부터 클래식 리스트레토까지 완벽한 추출을 위한 프로페셔널 텔레메트리를 제공합니다.
+
+주요 기능:
+- 정밀 샷 타이머: 사전 인퓨전, 첫 방울, 추출 단계별 햅틱 피드백을 제공하는 다중 스테이지 크로노그래프.
+- 2D 추출 컴퍼스: Barista Hustle 그리드를 통해 과소/과다 추출 및 채널링을 즉시 진단.
+- 그라인더 미크론 컨버터: Comandante C40, 1Zpresso, Niche Zero, DF64 등 명품 버(Burr) 미크론 교정.
+- CO2 디개싱 & 신선도 추적: 최적의 추출 시기를 관리.
+- 퀵 설정 타일 및 글랜스 위젯: 홈 화면에서 즉시 타이머 실행 및 활성 원두 확인.
+- AI 원두 백 스캐너 Pro: Gemini 2.5를 활용해 로스터, 산지 및 초기 분쇄도 자동 추출.
+- 클라우드 볼트 동기화: Firebase Auth 및 Firestore를 통한 안전한 멀티 디바이스 백업.
+
+프라이버시 및 오프라인 보장:
+ShotDial은 강제 가입 없이 100% 오프라인으로 작동합니다. 개인정보 처리방침: https://maansinghsidhu.github.io/northfield-software-ltd/privacy-policy.html#shot-dial

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="instant_timer"
+        android:enabled="true"
+        android:icon="@drawable/ic_tile_espresso"
+        android:shortcutShortLabel="@string/shortcut_timer_short"
+        android:shortcutLongLabel="@string/shortcut_timer_long">
+        <intent
+            android:action="com.northfield.shotdial.INSTANT_TIMER"
+            android:targetPackage="com.northfield.shotdial"
+            android:targetClass="com.northfield.shotdial.MainActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="open_compass"
+        android:enabled="true"
+        android:icon="@drawable/ic_tile_espresso"
+        android:shortcutShortLabel="@string/shortcut_compass_short"
+        android:shortcutLongLabel="@string/shortcut_compass_long">
+        <intent
+            android:action="com.northfield.shotdial.OPEN_COMPASS"
+            android:targetPackage="com.northfield.shotdial"
+            android:targetClass="com.northfield.shotdial.MainActivity" />
+    </shortcut>
+</shortcuts>

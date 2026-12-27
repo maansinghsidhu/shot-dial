@@ -1,0 +1,13 @@
+Hassas espresso ve pour-over tutkunları için tasarlanan koyu oda (darkroom) esintili barista laboratuvarı ShotDial ile kahve ekstraksiyonunuzda ustalaşın. İster açık kavrum tek menşei kalibre edin ister klasik ristretto çekin, ShotDial sizi profesyonel telemetriyle donatır.
+
+TEMEL ÖZELLİKLER:
+- Hassas Shot Zamanlayıcı: Ön demleme, ilk damla ve toplam süre için dokunsal geri bildirimli çok aşamalı kronometre.
+- 2D Ekstraksiyon Pusulası: Barista Hustle kılavuzuyla aşırı ekstraksiyon, yetersiz ekstraksiyon ve kanallaşmayı anında teşhis edin.
+- Öğütücü Mikron Dönüştürücü: Comandante C40, 1Zpresso, Niche Zero ve DF64 gibi efsanevi bıçaklarda tıklamaları tam mikrona kalibre edin.
+- Gaz Atım Eğrisi & Tazelik: Optimum ekstraksiyon pencereleri için kavurma tarihlerini takip edin.
+- Quick Settings Kutucuğu & Glance Widget: Ana ekranınızdan anında zamanlayıcı başlatın.
+- Yapay Zeka Paket Tarayıcı Pro: Kavurucu, menşe ve başlangıç öğütme önerilerini çıkarmak için Gemini 2.5 kullanın.
+- Bulut Kasa Senkronizasyonu: Çekirdek arşivinizi Firebase Auth & Cloud Firestore ile güvenle senkronize edin.
+
+GİZLİLİK VE ÇEVRİMDIŞI GARANTİSİ:
+ShotDial, zorunlu kayıt olmaksızın %100 çevrimdışı çalışır. Gizlilik politikası: https://maansinghsidhu.github.io/northfield-software-ltd/privacy-policy.html#shot-dial

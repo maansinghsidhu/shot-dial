@@ -1,0 +1,1 @@
+v1.0.0 première version : Minuteur de shot de précision, boussole d'extraction 2D, convertisseur de microns et widget de paramètres rapides.

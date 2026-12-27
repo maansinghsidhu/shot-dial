@@ -1,0 +1,1 @@
+v1.0.0 ilk sürüm: Hassas shot zamanlayıcı, 2D ekstraksiyon pusulası, öğütücü mikron dönüştürücü ve Hızlı Ayarlar widget'ı.
