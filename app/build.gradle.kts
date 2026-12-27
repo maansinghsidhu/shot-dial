@@ -160,6 +160,7 @@ spotless {
                 "ktlint_standard_multiline-expression-wrapping" to "disabled",
                 "ktlint_standard_string-template-indent" to "disabled",
                 "ktlint_standard_chain-method-continuation" to "disabled",
+                "ktlint_standard_function-expression-body" to "disabled",
                 "max_line_length" to "130",
             ),
         )

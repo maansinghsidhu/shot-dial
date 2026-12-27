@@ -1,6 +1,7 @@
 package com.northfield.shotdial.ui
 
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onAllNodesWithText
@@ -50,6 +51,12 @@ class ShotDialComposeUiTest {
             composeRule.onAllNodesWithTag("switch_pro_preview").fetchSemanticsNodes().isNotEmpty()
         }
         composeRule.onNodeWithTag("switch_pro_preview").performScrollTo().performClick()
+        composeRule.waitUntil(timeoutMillis = 10_000) {
+            runCatching {
+                composeRule.onNodeWithTag("switch_pro_preview").assertIsOn()
+                true
+            }.getOrDefault(false)
+        }
         composeRule.onNodeWithText("Close").performScrollTo().performClick()
 
         composeRule.onNodeWithTag("nav_vault").performClick()

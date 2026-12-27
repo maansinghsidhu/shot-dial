@@ -2,6 +2,7 @@ package com.northfield.shotdial.data.prefs
 
 import android.content.Context
 import androidx.datastore.core.DataStore
+import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
@@ -9,15 +10,13 @@ import androidx.datastore.preferences.core.floatPreferencesKey
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
-import androidx.datastore.preferences.preferencesDataStore
+import androidx.datastore.preferences.preferencesDataStoreFile
 import com.northfield.shotdial.domain.model.BrewMethod
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
-
-private val Context.shotDialDataStore: DataStore<Preferences> by preferencesDataStore(name = "shotdial_prefs")
 
 enum class ThemeMode {
     SYSTEM,
@@ -45,7 +44,9 @@ data class WidgetSnapshot(
     val microns: Int = 272,
 )
 
-class UserPreferencesStore(private val context: Context) {
+class UserPreferencesStore(context: Context) {
+
+    private val dataStore: DataStore<Preferences> = getSharedStore(context)
 
     private object Keys {
         val THEME_MODE = stringPreferencesKey("theme_mode")
@@ -65,7 +66,7 @@ class UserPreferencesStore(private val context: Context) {
         val WIDGET_MICRONS = intPreferencesKey("widget_microns")
     }
 
-    val preferencesFlow: Flow<UserPreferences> = context.shotDialDataStore.data.map { prefs ->
+    val preferencesFlow: Flow<UserPreferences> = dataStore.data.map { prefs ->
         UserPreferences(
             themeMode = ThemeMode.entries.firstOrNull { it.name == prefs[Keys.THEME_MODE] } ?: ThemeMode.DARK,
             useDynamicColor = prefs[Keys.DYNAMIC_COLOR] ?: false,
@@ -83,7 +84,7 @@ class UserPreferencesStore(private val context: Context) {
     }
 
     suspend fun getWidgetSnapshot(): WidgetSnapshot = withContext(Dispatchers.IO) {
-        val prefs = context.shotDialDataStore.data.first()
+        val prefs = dataStore.data.first()
         WidgetSnapshot(
             beanName = prefs[Keys.WIDGET_BEAN_NAME] ?: "Ethiopia Guji Natural",
             roaster = prefs[Keys.WIDGET_ROASTER] ?: "Darkroom Roasters",
@@ -96,7 +97,7 @@ class UserPreferencesStore(private val context: Context) {
 
     suspend fun updateWidgetSnapshot(snapshot: WidgetSnapshot) {
         withContext(Dispatchers.IO) {
-            context.shotDialDataStore.edit { prefs ->
+            dataStore.edit { prefs ->
                 prefs[Keys.WIDGET_BEAN_NAME] = snapshot.beanName
                 prefs[Keys.WIDGET_ROASTER] = snapshot.roaster
                 prefs[Keys.WIDGET_DAYS_OFF_ROAST] = snapshot.daysOffRoast
@@ -109,37 +110,37 @@ class UserPreferencesStore(private val context: Context) {
 
     suspend fun setThemeMode(mode: ThemeMode) {
         withContext(Dispatchers.IO) {
-            context.shotDialDataStore.edit { it[Keys.THEME_MODE] = mode.name }
+            dataStore.edit { it[Keys.THEME_MODE] = mode.name }
         }
     }
 
     suspend fun setDynamicColor(enabled: Boolean) {
         withContext(Dispatchers.IO) {
-            context.shotDialDataStore.edit { it[Keys.DYNAMIC_COLOR] = enabled }
+            dataStore.edit { it[Keys.DYNAMIC_COLOR] = enabled }
         }
     }
 
     suspend fun setAutoHaptics(enabled: Boolean) {
         withContext(Dispatchers.IO) {
-            context.shotDialDataStore.edit { it[Keys.AUTO_HAPTICS] = enabled }
+            dataStore.edit { it[Keys.AUTO_HAPTICS] = enabled }
         }
     }
 
     suspend fun setActiveMethod(method: BrewMethod) {
         withContext(Dispatchers.IO) {
-            context.shotDialDataStore.edit { it[Keys.ACTIVE_METHOD] = method.name }
+            dataStore.edit { it[Keys.ACTIVE_METHOD] = method.name }
         }
     }
 
     suspend fun setProPreviewOverride(enabled: Boolean) {
         withContext(Dispatchers.IO) {
-            context.shotDialDataStore.edit { it[Keys.PRO_PREVIEW] = enabled }
+            dataStore.edit { it[Keys.PRO_PREVIEW] = enabled }
         }
     }
 
     suspend fun setCachedPurchase(purchased: Boolean, planId: String?) {
         withContext(Dispatchers.IO) {
-            context.shotDialDataStore.edit { prefs ->
+            dataStore.edit { prefs ->
                 prefs[Keys.CACHED_PRO] = purchased
                 prefs[Keys.ACTIVE_PLAN_ID] = planId.orEmpty()
             }
@@ -148,7 +149,19 @@ class UserPreferencesStore(private val context: Context) {
 
     suspend fun setLastSyncMillis(timestampMillis: Long) {
         withContext(Dispatchers.IO) {
-            context.shotDialDataStore.edit { it[Keys.LAST_SYNC_MILLIS] = timestampMillis }
+            dataStore.edit { it[Keys.LAST_SYNC_MILLIS] = timestampMillis }
         }
+    }
+
+    companion object {
+        @Volatile
+        private var sharedStore: DataStore<Preferences>? = null
+
+        private fun getSharedStore(context: Context): DataStore<Preferences> =
+            sharedStore ?: synchronized(this) {
+                sharedStore ?: PreferenceDataStoreFactory.create(
+                    produceFile = { context.applicationContext.preferencesDataStoreFile("shotdial_prefs") },
+                ).also { sharedStore = it }
+            }
     }
 }

@@ -21,14 +21,13 @@ abstract class ShotDialDatabase : RoomDatabase() {
         @Volatile
         private var instance: ShotDialDatabase? = null
 
-        fun getInstance(context: Context): ShotDialDatabase {
-            return instance ?: synchronized(this) {
+        fun getInstance(context: Context): ShotDialDatabase =
+            instance ?: synchronized(this) {
                 instance ?: Room.databaseBuilder(
                     context.applicationContext,
                     ShotDialDatabase::class.java,
                     "shotdial.db",
                 ).build().also { instance = it }
             }
-        }
     }
 }

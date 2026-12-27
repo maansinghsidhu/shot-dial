@@ -19,10 +19,14 @@ import com.northfield.shotdial.domain.model.BillingMessage
 import com.northfield.shotdial.domain.model.BillingPlan
 import com.northfield.shotdial.domain.model.BrewMethod
 import com.northfield.shotdial.domain.model.EntitlementState
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.test.resetMain
+import kotlinx.coroutines.test.setMain
 import kotlinx.coroutines.withTimeout
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -34,6 +38,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 
+@OptIn(ExperimentalCoroutinesApi::class)
 @RunWith(RobolectricTestRunner::class)
 class ShotDialViewModelAndRepoTest {
 
@@ -45,6 +50,7 @@ class ShotDialViewModelAndRepoTest {
 
     @Before
     fun setup() {
+        Dispatchers.setMain(Dispatchers.Unconfined)
         context = ApplicationProvider.getApplicationContext()
         db = Room.inMemoryDatabaseBuilder(context, ShotDialDatabase::class.java)
             .allowMainThreadQueries()
@@ -77,6 +83,7 @@ class ShotDialViewModelAndRepoTest {
     fun tearDown() {
         viewModelStore.clear()
         db.close()
+        Dispatchers.resetMain()
     }
 
     @Test
