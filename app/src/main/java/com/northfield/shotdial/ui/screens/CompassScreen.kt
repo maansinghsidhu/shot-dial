@@ -137,7 +137,7 @@ private fun CompassAdviceCard(
                     Icon(imageVector = Icons.Outlined.Tune, contentDescription = null)
                     Spacer(modifier = Modifier.width(6.dp))
                     val sign = if (compass.advice.suggestedMicronDelta > 0) "+" else ""
-                    Text("Apply ${sign}${compass.advice.suggestedMicronDelta} µm to Active Grinder")
+                    Text("Apply $sign${compass.advice.suggestedMicronDelta} µm to Active Grinder")
                 }
             }
         }

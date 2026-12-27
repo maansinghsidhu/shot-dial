@@ -390,7 +390,7 @@ class ShotDialViewModel(
                     brewRatio = ratio,
                     advice = advice,
                 ),
-                statusBanner = "Logged ${String.format(java.util.Locale.US, "%.1f", timeSec)}s shot · EY ${ey}%",
+                statusBanner = "Logged ${String.format(java.util.Locale.US, "%.1f", timeSec)}s shot · EY $ey%",
             )
         }
     }

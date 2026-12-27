@@ -158,7 +158,7 @@ private fun DegasStatusCard(
                         .testTag("btn_apply_degas_shift"),
                 ) {
                     val sign = if (degasStatus.recommendedMicronShift > 0) "+" else ""
-                    Text("Compensate ${sign}${degasStatus.recommendedMicronShift} µm for Roast Age")
+                    Text("Compensate $sign${degasStatus.recommendedMicronShift} µm for Roast Age")
                 }
             }
         }
