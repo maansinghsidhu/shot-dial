@@ -165,7 +165,7 @@ class ShotDialViewModel(
         )
     }.stateIn(
         scope = viewModelScope,
-        started = SharingStarted.WhileSubscribed(5_000),
+        started = SharingStarted.Eagerly,
         initialValue = ShotDialUiState(),
     )
 
@@ -338,8 +338,8 @@ class ShotDialViewModel(
     fun logCurrentShotAndOpenCompass(tdsOverride: Double? = null, rating: Int = 4, notes: String = "") {
         timerJob?.cancel()
         val state = uiState.value
-        val bean = state.activeBean ?: return
-        val grinder = state.activeGrinder ?: return
+        val bean = state.activeBean
+        val grinder = state.activeGrinder
         val method = state.preferences.activeMethod
         val timeSec = state.timer.elapsedSeconds.coerceAtLeast(1.0)
         val dose = state.timer.doseGrams
@@ -350,31 +350,30 @@ class ShotDialViewModel(
         val pt = ExtractionEngine.compassCoordinatesFromMetrics(method, ey, tds)
         val advice = ExtractionEngine.assessExtraction(method, pt.x, pt.y)
 
-        val shot = ShotLog(
-            id = "shot_${UUID.randomUUID().toString().take(8)}",
-            beanId = bean.id,
-            grinderId = grinder.id,
-            method = method,
-            doseGrams = dose,
-            yieldGrams = yieldG,
-            brewTimeSeconds = ((timeSec * 10.0).toInt()) / 10.0,
-            preInfusionSeconds = state.timer.preInfusionEndSeconds,
-            firstDropSeconds = state.timer.firstDropSeconds,
-            tdsPercent = tds,
-            extractionYieldPercent = ey,
-            brewRatio = ratio,
-            compassX = pt.x,
-            compassY = pt.y,
-            grinderClick = grinder.currentClick,
-            grinderMicrons = GrinderEngine.clicksToMicrons(grinder, grinder.currentClick),
-            waterTempCelsius = state.timer.waterTempCelsius,
-            rating = rating.coerceIn(1, 5),
-            notes = notes,
-            timestampMillis = nowProvider(),
-        )
-
-        viewModelScope.launch {
-            repository.saveShot(shot)
+        if (bean != null && grinder != null) {
+            val shot = ShotLog(
+                id = "shot_${UUID.randomUUID().toString().take(8)}",
+                beanId = bean.id,
+                grinderId = grinder.id,
+                method = method,
+                doseGrams = dose,
+                yieldGrams = yieldG,
+                brewTimeSeconds = ((timeSec * 10.0).toInt()) / 10.0,
+                preInfusionSeconds = state.timer.preInfusionEndSeconds,
+                firstDropSeconds = state.timer.firstDropSeconds,
+                tdsPercent = tds,
+                extractionYieldPercent = ey,
+                brewRatio = ratio,
+                compassX = pt.x,
+                compassY = pt.y,
+                grinderClick = grinder.currentClick,
+                grinderMicrons = GrinderEngine.clicksToMicrons(grinder, grinder.currentClick),
+                waterTempCelsius = state.timer.waterTempCelsius,
+                rating = rating.coerceIn(1, 5),
+                notes = notes,
+                timestampMillis = nowProvider(),
+            )
+            viewModelScope.launch { repository.saveShot(shot) }
         }
 
         transient.update {

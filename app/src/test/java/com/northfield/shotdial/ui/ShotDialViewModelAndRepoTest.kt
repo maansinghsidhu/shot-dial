@@ -21,11 +21,11 @@ import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.test.StandardTestDispatcher
-import kotlinx.coroutines.test.advanceUntilIdle
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
+import kotlinx.coroutines.withTimeout
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -40,7 +40,7 @@ import org.robolectric.RobolectricTestRunner
 @RunWith(RobolectricTestRunner::class)
 class ShotDialViewModelAndRepoTest {
 
-    private val testDispatcher = StandardTestDispatcher()
+    private val testDispatcher = UnconfinedTestDispatcher()
     private lateinit var context: Context
     private lateinit var db: ShotDialDatabase
     private lateinit var entitlementRepo: FakeEntitlementRepository
@@ -77,36 +77,39 @@ class ShotDialViewModelAndRepoTest {
     }
 
     @Test
-    fun `seed data populates beans and grinders and logging shot transitions to compass`() = runTest {
-        advanceUntilIdle()
-        val initial = viewModel.uiState.first { it.beans.isNotEmpty() && it.grinders.isNotEmpty() }
+    fun `seed data populates beans and grinders and logging shot transitions to compass`() = runTest(testDispatcher) {
+        val initial = withTimeout(5_000) {
+            viewModel.uiState.first { it.beans.size == 3 && it.grinders.size == 6 }
+        }
         assertEquals(3, initial.beans.size)
         assertEquals(6, initial.grinders.size)
 
         viewModel.setBrewMethod(BrewMethod.POUR_OVER)
-        advanceUntilIdle()
-        assertEquals(BrewMethod.POUR_OVER, viewModel.uiState.value.preferences.activeMethod)
+        val afterMethod = withTimeout(5_000) {
+            viewModel.uiState.first { it.preferences.activeMethod == BrewMethod.POUR_OVER }
+        }
+        assertEquals(BrewMethod.POUR_OVER, afterMethod.preferences.activeMethod)
 
         viewModel.logCurrentShotAndOpenCompass(tdsOverride = 1.40, rating = 5, notes = "Crisp floral")
-        advanceUntilIdle()
-
-        val afterLog = viewModel.uiState.value
+        val afterLog = withTimeout(5_000) {
+            viewModel.uiState.first { it.station == HudStation.COMPASS && it.shots.size == 3 }
+        }
         assertEquals(HudStation.COMPASS, afterLog.station)
         assertEquals(3, afterLog.shots.size)
         assertTrue(afterLog.compass.eyPercent > 20.0)
     }
 
     @Test
-    fun `pro gate blocks preview bag scan until pro preview enabled`() = runTest {
-        advanceUntilIdle()
-        viewModel.uiState.first { it.beans.isNotEmpty() }
+    fun `pro gate blocks preview bag scan until pro preview enabled`() = runTest(testDispatcher) {
+        withTimeout(5_000) {
+            viewModel.uiState.first { it.beans.isNotEmpty() }
+        }
 
         viewModel.runPreviewBagScan()
         assertTrue(viewModel.uiState.value.showPaywallSheet)
 
         viewModel.closePaywall()
         viewModel.setPreviewProEnabled(true)
-        advanceUntilIdle()
         assertTrue(viewModel.uiState.value.entitlement.isProUnlocked)
 
         viewModel.runPreviewBagScan()
@@ -115,8 +118,10 @@ class ShotDialViewModelAndRepoTest {
         assertTrue(scanned!!.isOfflineFallback)
 
         viewModel.saveScannedBagToVault(scanned)
-        advanceUntilIdle()
-        assertEquals(4, viewModel.uiState.value.beans.size)
+        val afterSave = withTimeout(5_000) {
+            viewModel.uiState.first { it.beans.size == 4 }
+        }
+        assertEquals(4, afterSave.beans.size)
     }
 
     @Test
