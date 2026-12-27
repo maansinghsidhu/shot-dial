@@ -75,67 +75,73 @@ fun ShotDialRoot(viewModel: ShotDialViewModel) {
         useDynamicColor = uiState.preferences.useDynamicColor,
     ) {
         Box(modifier = Modifier.fillMaxSize().semantics { testTagsAsResourceId = true }) {
-            Scaffold(
-                modifier = Modifier.fillMaxSize(),
-                contentWindowInsets = WindowInsets.safeDrawing,
-            ) { innerPadding ->
-                Column(modifier = Modifier.fillMaxSize().padding(innerPadding)) {
-                    TelemetryHudHeader(
-                        activeBean = uiState.activeBean,
-                        activeGrinder = uiState.activeGrinder,
-                        activeMicrons = uiState.activeGrinderMicrons,
-                        isProUnlocked = uiState.entitlement.isProUnlocked,
-                        onOpenPaywall = viewModel::openPaywall,
-                        onOpenSettings = viewModel::openSettings,
-                        onBeanTap = { viewModel.selectStation(HudStation.VAULT) },
-                        onGrinderTap = { viewModel.selectStation(HudStation.GRINDER) },
-                    )
-                    Box(modifier = Modifier.weight(1f)) {
-                        StationViewport(
-                            uiState = uiState,
-                            viewModel = viewModel,
-                            ioLaunchers = ioLaunchers,
-                            context = context,
-                        )
-                        SnackbarHost(
-                            hostState = snackbarHostState,
-                            modifier = Modifier.align(Alignment.BottomCenter),
-                        )
-                    }
-                    CircularDialDock(selectedStation = uiState.station, onSelectStation = viewModel::selectStation)
-                }
+            when {
+                uiState.showPaywallSheet -> ProStudioSheet(
+                    entitlement = uiState.entitlement,
+                    onSelectPlan = { plan -> activity?.let { viewModel.launchPurchase(it, plan) } },
+                    onRestorePurchases = viewModel::restorePurchases,
+                    onTogglePreviewPro = viewModel::setPreviewProEnabled,
+                    onDismiss = viewModel::closePaywall,
+                )
+                uiState.showSettingsSheet -> SettingsSyncSheet(
+                    uiState = uiState,
+                    onSetThemeMode = viewModel::setThemeMode,
+                    onSetDynamicColor = viewModel::setDynamicColor,
+                    onSetAutoHaptics = viewModel::setAutoHaptics,
+                    onGoogleSignIn = { activity?.let { viewModel.signInWithGoogle(it) } },
+                    onSignOut = viewModel::signOutCloud,
+                    onSyncNow = viewModel::syncCloudNow,
+                    onDismiss = viewModel::closeSettings,
+                )
+                else -> MainHudScaffold(
+                    uiState = uiState,
+                    viewModel = viewModel,
+                    snackbarHostState = snackbarHostState,
+                    ioLaunchers = ioLaunchers,
+                    context = context,
+                )
             }
-            SheetOverlays(uiState = uiState, viewModel = viewModel, activity = activity)
         }
     }
 }
 
 @Composable
-private fun SheetOverlays(
+private fun MainHudScaffold(
     uiState: ShotDialUiState,
     viewModel: ShotDialViewModel,
-    activity: Activity?,
+    snackbarHostState: SnackbarHostState,
+    ioLaunchers: IoLaunchers,
+    context: Context,
 ) {
-    if (uiState.showPaywallSheet) {
-        ProStudioSheet(
-            entitlement = uiState.entitlement,
-            onSelectPlan = { plan -> activity?.let { viewModel.launchPurchase(it, plan) } },
-            onRestorePurchases = viewModel::restorePurchases,
-            onTogglePreviewPro = viewModel::setPreviewProEnabled,
-            onDismiss = viewModel::closePaywall,
-        )
-    }
-    if (uiState.showSettingsSheet) {
-        SettingsSyncSheet(
-            uiState = uiState,
-            onSetThemeMode = viewModel::setThemeMode,
-            onSetDynamicColor = viewModel::setDynamicColor,
-            onSetAutoHaptics = viewModel::setAutoHaptics,
-            onGoogleSignIn = { activity?.let { viewModel.signInWithGoogle(it) } },
-            onSignOut = viewModel::signOutCloud,
-            onSyncNow = viewModel::syncCloudNow,
-            onDismiss = viewModel::closeSettings,
-        )
+    Scaffold(
+        modifier = Modifier.fillMaxSize(),
+        contentWindowInsets = WindowInsets.safeDrawing,
+    ) { innerPadding ->
+        Column(modifier = Modifier.fillMaxSize().padding(innerPadding)) {
+            TelemetryHudHeader(
+                activeBean = uiState.activeBean,
+                activeGrinder = uiState.activeGrinder,
+                activeMicrons = uiState.activeGrinderMicrons,
+                isProUnlocked = uiState.entitlement.isProUnlocked,
+                onOpenPaywall = viewModel::openPaywall,
+                onOpenSettings = viewModel::openSettings,
+                onBeanTap = { viewModel.selectStation(HudStation.VAULT) },
+                onGrinderTap = { viewModel.selectStation(HudStation.GRINDER) },
+            )
+            Box(modifier = Modifier.weight(1f)) {
+                StationViewport(
+                    uiState = uiState,
+                    viewModel = viewModel,
+                    ioLaunchers = ioLaunchers,
+                    context = context,
+                )
+                SnackbarHost(
+                    hostState = snackbarHostState,
+                    modifier = Modifier.align(Alignment.BottomCenter),
+                )
+            }
+            CircularDialDock(selectedStation = uiState.station, onSelectStation = viewModel::selectStation)
+        }
     }
 }
 

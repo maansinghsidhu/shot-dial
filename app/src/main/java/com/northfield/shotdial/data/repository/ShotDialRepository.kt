@@ -1,6 +1,7 @@
 package com.northfield.shotdial.data.repository
 
 import android.content.Context
+import androidx.glance.appwidget.GlanceAppWidgetManager
 import androidx.glance.appwidget.updateAll
 import com.northfield.shotdial.data.local.ShotDialDao
 import com.northfield.shotdial.data.local.toDomain
@@ -216,7 +217,10 @@ class ShotDialRepository(
                 ),
             )
             runCatching {
-                ActiveBeanGlanceWidget().updateAll(context)
+                val ids = GlanceAppWidgetManager(context).getGlanceIds(ActiveBeanGlanceWidget::class.java)
+                if (ids.isNotEmpty()) {
+                    ActiveBeanGlanceWidget().updateAll(context)
+                }
             }
         }
     }
