@@ -12,20 +12,15 @@ import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -36,8 +31,9 @@ import com.northfield.shotdial.BuildConfig
 import com.northfield.shotdial.data.prefs.ThemeMode
 import com.northfield.shotdial.data.sync.CloudSyncStatus
 import com.northfield.shotdial.ui.ShotDialUiState
+import com.northfield.shotdial.ui.components.StudioOverlaySheet
 
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun SettingsSyncSheet(
     uiState: ShotDialUiState,
@@ -52,71 +48,63 @@ fun SettingsSyncSheet(
     val context = LocalContext.current
     val prefs = uiState.preferences
 
-    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
-    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheetState) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .verticalScroll(rememberScrollState())
-                .padding(horizontal = 20.dp, vertical = 8.dp),
-        ) {
-            Text(text = "Studio Preferences & Cloud Vault", style = MaterialTheme.typography.headlineSmall)
-            Spacer(modifier = Modifier.height(14.dp))
-            CloudVaultSyncCard(
-                sync = uiState.cloudSync,
-                onGoogleSignIn = onGoogleSignIn,
-                onSignOut = onSignOut,
-                onSyncNow = onSyncNow,
-            )
-            Spacer(modifier = Modifier.height(14.dp))
-            Text(
-                text = "APPEARANCE",
-                style = MaterialTheme.typography.labelMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            Spacer(modifier = Modifier.height(6.dp))
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                ThemeMode.entries.forEach { mode ->
-                    FilterChip(
-                        selected = prefs.themeMode == mode,
-                        onClick = { onSetThemeMode(mode) },
-                        label = { Text(mode.name.lowercase().replaceFirstChar { it.uppercase() }) },
-                        modifier = Modifier.defaultMinSize(minHeight = 48.dp),
-                    )
-                }
+    StudioOverlaySheet(onDismiss = onDismiss) {
+        Text(text = "Studio Preferences & Cloud Vault", style = MaterialTheme.typography.headlineSmall)
+        Spacer(modifier = Modifier.height(14.dp))
+        CloudVaultSyncCard(
+            sync = uiState.cloudSync,
+            onGoogleSignIn = onGoogleSignIn,
+            onSignOut = onSignOut,
+            onSyncNow = onSyncNow,
+        )
+        Spacer(modifier = Modifier.height(14.dp))
+        Text(
+            text = "APPEARANCE",
+            style = MaterialTheme.typography.labelMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        Spacer(modifier = Modifier.height(6.dp))
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            ThemeMode.entries.forEach { mode ->
+                FilterChip(
+                    selected = prefs.themeMode == mode,
+                    onClick = { onSetThemeMode(mode) },
+                    label = { Text(mode.name.lowercase().replaceFirstChar { it.uppercase() }) },
+                    modifier = Modifier.defaultMinSize(minHeight = 48.dp),
+                )
             }
-            Spacer(modifier = Modifier.height(8.dp))
-            ToggleSettingRow(
-                title = "Material You Dynamic Color",
-                subtitle = "Override Darkroom Studio palette with wallpaper colors",
-                checked = prefs.useDynamicColor,
-                onCheckedChange = onSetDynamicColor,
-            )
-            ToggleSettingRow(
-                title = "Stage Transition Haptics",
-                subtitle = "Tactile pulse at bloom, first drop & extraction phases",
-                checked = prefs.autoHapticsEnabled,
-                onCheckedChange = onSetAutoHaptics,
-            )
-            Spacer(modifier = Modifier.height(10.dp))
-            OutlinedButton(
-                onClick = {
-                    val url = "https://maansinghsidhu.github.io/northfield-software-ltd/privacy-policy.html#shot-dial"
-                    runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) }
-                },
-                modifier = Modifier.fillMaxWidth().defaultMinSize(minHeight = 48.dp),
-            ) {
-                Text("Privacy Policy (Northfield Software LTD)")
-            }
-            Spacer(modifier = Modifier.height(8.dp))
-            TextButton(
-                onClick = onDismiss,
-                modifier = Modifier.align(Alignment.End).defaultMinSize(minHeight = 48.dp),
-            ) {
-                Text("Done")
-            }
-            Spacer(modifier = Modifier.height(16.dp))
         }
+        Spacer(modifier = Modifier.height(8.dp))
+        ToggleSettingRow(
+            title = "Material You Dynamic Color",
+            subtitle = "Override Darkroom Studio palette with wallpaper colors",
+            checked = prefs.useDynamicColor,
+            onCheckedChange = onSetDynamicColor,
+        )
+        ToggleSettingRow(
+            title = "Stage Transition Haptics",
+            subtitle = "Tactile pulse at bloom, first drop & extraction phases",
+            checked = prefs.autoHapticsEnabled,
+            onCheckedChange = onSetAutoHaptics,
+        )
+        Spacer(modifier = Modifier.height(10.dp))
+        OutlinedButton(
+            onClick = {
+                val url = "https://maansinghsidhu.github.io/northfield-software-ltd/privacy-policy.html#shot-dial"
+                runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) }
+            },
+            modifier = Modifier.fillMaxWidth().defaultMinSize(minHeight = 48.dp),
+        ) {
+            Text("Privacy Policy (Northfield Software LTD)")
+        }
+        Spacer(modifier = Modifier.height(8.dp))
+        TextButton(
+            onClick = onDismiss,
+            modifier = Modifier.align(Alignment.End).defaultMinSize(minHeight = 48.dp),
+        ) {
+            Text("Done")
+        }
+        Spacer(modifier = Modifier.height(16.dp))
     }
 }
 

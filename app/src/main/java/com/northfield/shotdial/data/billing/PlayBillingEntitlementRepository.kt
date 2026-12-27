@@ -154,6 +154,13 @@ class PlayBillingEntitlementRepository(
     }
 
     override suspend fun setPreviewProEnabled(enabled: Boolean) {
+        _state.update { current ->
+            val unlocked = current.hasPurchasedPro || enabled
+            current.copy(
+                tier = if (unlocked) AppTier.PRO else AppTier.FREE,
+                isPreviewProEnabled = enabled,
+            )
+        }
         prefsStore.setProPreviewOverride(enabled)
     }
 
