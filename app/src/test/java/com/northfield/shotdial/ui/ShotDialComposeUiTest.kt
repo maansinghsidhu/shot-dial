@@ -14,6 +14,7 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.printToString
 import com.northfield.shotdial.MainActivity
+import com.northfield.shotdial.ShotDialApp
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -65,8 +66,10 @@ class ShotDialComposeUiTest {
                     ToggleableState.On
             }
         }.onFailure { err ->
+            val entitlement = (composeRule.activity.application as ShotDialApp).entitlementRepository.state.value
             throw AssertionError(
-                "Pro preview switch failed to toggle ON. Tree:\n" + composeRule.onRoot().printToString(),
+                "Pro preview switch failed to toggle ON. entitlement=$entitlement\nTree:\n" +
+                    composeRule.onRoot().printToString(),
                 err,
             )
         }
