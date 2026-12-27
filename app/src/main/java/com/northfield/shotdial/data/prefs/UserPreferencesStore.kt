@@ -12,6 +12,7 @@ import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStoreFile
 import com.northfield.shotdial.domain.model.BrewMethod
+import java.util.concurrent.ConcurrentHashMap
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
@@ -154,14 +155,13 @@ class UserPreferencesStore(context: Context) {
     }
 
     companion object {
-        @Volatile
-        private var sharedStore: DataStore<Preferences>? = null
+        private val stores = ConcurrentHashMap<String, DataStore<Preferences>>()
 
-        private fun getSharedStore(context: Context): DataStore<Preferences> =
-            sharedStore ?: synchronized(this) {
-                sharedStore ?: PreferenceDataStoreFactory.create(
-                    produceFile = { context.applicationContext.preferencesDataStoreFile("shotdial_prefs") },
-                ).also { sharedStore = it }
+        private fun getSharedStore(context: Context): DataStore<Preferences> {
+            val file = context.applicationContext.preferencesDataStoreFile("shotdial_prefs")
+            return stores.getOrPut(file.absolutePath) {
+                PreferenceDataStoreFactory.create(produceFile = { file })
             }
+        }
     }
 }

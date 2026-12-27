@@ -50,7 +50,10 @@ class ShotDialComposeUiTest {
         composeRule.waitUntil(timeoutMillis = 10_000) {
             composeRule.onAllNodesWithTag("switch_pro_preview").fetchSemanticsNodes().isNotEmpty()
         }
-        composeRule.onNodeWithTag("switch_pro_preview").performScrollTo().performClick()
+        composeRule.waitForIdle()
+        composeRule.onNodeWithTag("switch_pro_preview").performScrollTo()
+        composeRule.waitForIdle()
+        composeRule.onNodeWithTag("switch_pro_preview").performClick()
         composeRule.waitUntil(timeoutMillis = 10_000) {
             runCatching {
                 composeRule.onNodeWithTag("switch_pro_preview").assertIsOn()
