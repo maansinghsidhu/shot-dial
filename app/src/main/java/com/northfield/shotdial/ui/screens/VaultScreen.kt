@@ -63,23 +63,6 @@ import com.northfield.shotdial.ui.ShotDialUiState
 import java.time.LocalDate
 import java.util.Locale
 
-data class VaultActions(
-    val onSelectBean: (String) -> Unit,
-    val onAddBean: (String, String, String, String, RoastLevel, Int, Int, String, Int) -> Unit,
-    val onDeleteBean: (String) -> Unit,
-    val onDeleteShot: (String) -> Unit,
-    val onLaunchPhotoScan: () -> Unit,
-    val onRunPreviewScan: () -> Unit,
-    val onSaveScannedBag: (BagScanResult) -> Unit,
-    val onDismissScan: () -> Unit,
-    val onExportCsv: () -> Unit,
-    val onShareMarkdownCard: () -> Unit,
-    val onExportJsonBackup: () -> Unit,
-    val onImportJsonBackup: () -> Unit,
-    val onExportPdfSop: () -> Unit,
-    val onOpenPaywall: () -> Unit,
-)
-
 @Composable
 fun VaultScreen(
     uiState: ShotDialUiState,
@@ -299,7 +282,13 @@ private fun AiBagScannerCard(uiState: ShotDialUiState, actions: VaultActions) {
                     verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     Button(
-                        onClick = { if (uiState.entitlement.isProUnlocked) actions.onLaunchPhotoScan() else actions.onOpenPaywall() },
+                        onClick = {
+                            if (uiState.entitlement.isProUnlocked) {
+                                actions.onLaunchPhotoScan()
+                            } else {
+                                actions.onOpenPaywall()
+                            }
+                        },
                         modifier = Modifier.defaultMinSize(minHeight = 48.dp).testTag("btn_ai_photo_scan"),
                     ) {
                         Icon(imageVector = Icons.Outlined.CameraAlt, contentDescription = null)
@@ -307,7 +296,13 @@ private fun AiBagScannerCard(uiState: ShotDialUiState, actions: VaultActions) {
                         Text("Scan Bag Photo")
                     }
                     FilledTonalButton(
-                        onClick = { if (uiState.entitlement.isProUnlocked) actions.onRunPreviewScan() else actions.onOpenPaywall() },
+                        onClick = {
+                            if (uiState.entitlement.isProUnlocked) {
+                                actions.onRunPreviewScan()
+                            } else {
+                                actions.onOpenPaywall()
+                            }
+                        },
                         modifier = Modifier.defaultMinSize(minHeight = 48.dp).testTag("btn_ai_preview_scan"),
                     ) {
                         Text("Load Sample Scan")
@@ -342,7 +337,11 @@ private fun ScannedBagResultCard(
             val meta = "${scan.origin} · ${scan.process} · ${scan.altitudeMeters}m · Start ${scan.recommendedMicrons} µm"
             Text(text = meta, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             if (scan.tastingNotes.isNotBlank()) {
-                Text(text = "Notes: ${scan.tastingNotes}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
+                Text(
+                    text = "Notes: ${scan.tastingNotes}",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.primary,
+                )
             }
             Spacer(modifier = Modifier.height(8.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -537,9 +536,24 @@ private fun AddBeanDialog(
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth().testTag("input_bean_name"),
                 )
-                OutlinedTextField(value = roaster, onValueChange = { roaster = it }, label = { Text("Roaster") }, singleLine = true)
-                OutlinedTextField(value = origin, onValueChange = { origin = it }, label = { Text("Origin") }, singleLine = true)
-                OutlinedTextField(value = process, onValueChange = { process = it }, label = { Text("Process") }, singleLine = true)
+                OutlinedTextField(
+                    value = roaster,
+                    onValueChange = { roaster = it },
+                    label = { Text("Roaster") },
+                    singleLine = true,
+                )
+                OutlinedTextField(
+                    value = origin,
+                    onValueChange = { origin = it },
+                    label = { Text("Origin") },
+                    singleLine = true,
+                )
+                OutlinedTextField(
+                    value = process,
+                    onValueChange = { process = it },
+                    label = { Text("Process") },
+                    singleLine = true,
+                )
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     OutlinedTextField(
                         value = daysAgo,

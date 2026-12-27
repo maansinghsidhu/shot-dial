@@ -1,11 +1,11 @@
-<?xml version="1.5" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">ShotDial</string>
     <string name="hud_subtitle">Darkroom Extração &amp; Laboratório de Micras</string>
     <string name="qs_tile_label">Cronômetro ShotDial</string>
     <string name="qs_tile_subtitle">Cronógrafo de Espresso</string>
     <string name="widget_label">Grão Ativo ShotDial</string>
-    <string name="widget_description">Mostra seu café ativo, idade da torcha e alvo de mícron calibrado.</string>
+    <string name="widget_description">Mostra seu café ativo, idade da torra e alvo de mícron calibrado.</string>
     <string name="shortcut_timer_short">Cronômetro</string>
     <string name="shortcut_timer_long">Iniciar Cronômetro de Espresso</string>
     <string name="shortcut_compass_short">Bússola EY</string>

@@ -106,7 +106,8 @@ class PdfSopExporter(private val context: Context) {
             val yld = String.format(Locale.US, "%.1f", shot.yieldGrams)
             val ratio = String.format(Locale.US, "%.2f", shot.brewRatio)
             val secs = String.format(Locale.US, "%.1f", shot.brewTimeSeconds)
-            val line = "${idx + 1}. [${shot.method.name}] ${dose}g -> ${yld}g (1:$ratio) in ${secs}s · $eyText · ${shot.grinderMicrons}µm"
+            val line = "${idx + 1}. [${shot.method.name}] ${dose}g -> ${yld}g " +
+                "(1:$ratio) in ${secs}s · $eyText · ${shot.grinderMicrons}µm"
             canvas.drawText(line, 36f, y, paints.body)
             y += 15f
             val advice = ExtractionEngine.assessExtraction(shot.method, shot.compassX, shot.compassY)
