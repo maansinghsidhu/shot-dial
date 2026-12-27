@@ -1,13 +1,13 @@
-Master your coffee extraction with ShotDial, the ultimate darkroom-inspired baristalaboratory designed for precision espresso and pour-over enthusiasts. Whether dialing in a light roast single-origin or pulling classic ristrettos, ShotDial equips you with professional telemetry.
+Padroneggia l'estrazione del caffè con ShotDial, il laboratorio da barista ispirato alla camera oscura progettato per gli appassionati di espresso e pour-over di precisione. Che tu stia tarando un'origine singola a torrefazione chiara o un ristretto classico, ShotDial ti offre telemetria professionale.
 
-KEY FEATURES:
-- Precision Shot Timer: Multi-stage chronograph with haptic cues for pre-infusion, first drop, ramp, and total extraction time.
-- 2D Extraction Compass: Instantly diagnose over-extraction, under-extraction, channeling, and balance with the Barista Hustle extraction coordinate grid.
-- Grinder Micron Converter: Calibrate clicks to exact micron steps across legendary burrs including Comandante C40, 1Zpresso, Niche Zero, and DF64.
-- Degassing Curve & Freshness: Track roast dates and bean maturity curves for optimal extraction windows.
-- Quick Settings Tile & Glance Widget: Launch instant shot timers or view active bean data straight from your home screen.
-- Pro AI Bag Scanner: Scan coffee bag labels using Firebase AI Logic (Gemini 2.5) to instantly extract origin, roast profile, and starting grind recommendations.
-- Cloud Vault Sync: Securely sync your bean archive and extraction notes across devices via Firebase Auth and Cloud Firestore.
+CARATTERISTICHE PRINCIPALI:
+- Timer Shot di Precisione: Cronografo multi-stadio con feedback aptico per pre-infusione, prima goccia e tempo totale.
+- Bussola d'Estrazione 2D: Diagnostica istantaneamente sovra-estrazione, sotto-estrazione e channeling con la griglia Barista Hustle.
+- Convertitore Micron per Macinino: Calibra i clic in micron esatti su macine leggendarie come Comandante C40, 1Zpresso, Niche Zero e DF64.
+- Curva di Degasaggio & Freschezza: Monitora le date di torrefazione per finestre di estrazione ottimali.
+- Widget Quick Settings e Glance: Avvia timer o visualizza il chicco attivo direttamente dalla schermata iniziale.
+- Scanner IA per Pacchetti Pro: Scansiona le etichette con Firebase AI Logic (Gemini 2.5) per estrarre origine, profilo e macinatura.
+- Sincronizzazione Cloud Vault: Sincronizza in modo sicuro il tuo caveau di chicchi tramite Firebase Auth e Cloud Firestore.
 
-PRIVACY & OFFLINE GUARANTEE:
-ShotDial works 100% offline with zero mandatory sign-up walls. Privacy policy: https://maansinghsidhu.github.io/northfield-software-ltd/privacy-policy.html#shot-dial
+GARANZIA DI PRIVACY E OFFLINE:
+ShotDial funziona al 100% offline senza registrazioni obbligatorie. Informativa sulla privacy: https://maansinghsidhu.github.io/northfield-software-ltd/privacy-policy.html#shot-dial

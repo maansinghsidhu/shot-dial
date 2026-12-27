@@ -1,13 +1,13 @@
-Master your coffee extraction with ShotDial, the ultimate darkroom-inspired baristalaboratory designed for precision espresso and pour-over enthusiasts. Whether dialing in a light roast single-origin or pulling classic ristrettos, ShotDial equips you with professional telemetry.
+Hassas espresso ve pour-over tutkunları için tasarlanan koyu oda (darkroom) esintili barista laboratuvarı ShotDial ile kahve ekstraksiyonunuzda ustalaşın. İster açık kavrum tek menşei kalibre edin ister klasik ristretto çekin, ShotDial sizi profesyonel telemetriyle donatır.
 
-KEY FEATURES:
-- Precision Shot Timer: Multi-stage chronograph with haptic cues for pre-infusion, first drop, ramp, and total extraction time.
-- 2D Extraction Compass: Instantly diagnose over-extraction, under-extraction, channeling, and balance with the Barista Hustle extraction coordinate grid.
-- Grinder Micron Converter: Calibrate clicks to exact micron steps across legendary burrs including Comandante C40, 1Zpresso, Niche Zero, and DF64.
-- Degassing Curve & Freshness: Track roast dates and bean maturity curves for optimal extraction windows.
-- Quick Settings Tile & Glance Widget: Launch instant shot timers or view active bean data straight from your home screen.
-- Pro AI Bag Scanner: Scan coffee bag labels using Firebase AI Logic (Gemini 2.5) to instantly extract origin, roast profile, and starting grind recommendations.
-- Cloud Vault Sync: Securely sync your bean archive and extraction notes across devices via Firebase Auth and Cloud Firestore.
+TEMEL ÖZELLİKLER:
+- Hassas Shot Zamanlayıcı: Ön demleme, ilk damla ve toplam süre için dokunsal geri bildirimli çok aşamalı kronometre.
+- 2D Ekstraksiyon Pusulası: Barista Hustle kılavuzuyla aşırı ekstraksiyon, yetersiz ekstraksiyon ve kanallaşmayı anında teşhis edin.
+- Öğütücü Mikron Dönüştürücü: Comandante C40, 1Zpresso, Niche Zero ve DF64 gibi efsanevi bıçaklarda tıklamaları tam mikrona kalibre edin.
+- Gaz Atım Eğrisi & Tazelik: Optimum ekstraksiyon pencereleri için kavurma tarihlerini takip edin.
+- Quick Settings Kutucuğu & Glance Widget: Ana ekranınızdan anında zamanlayıcı başlatın.
+- Yapay Zeka Paket Tarayıcı Pro: Kavurucu, menşe ve başlangıç öğütme önerilerini çıkarmak için Gemini 2.5 kullanın.
+- Bulut Kasa Senkronizasyonu: Çekirdek arşivinizi Firebase Auth & Cloud Firestore ile güvenle senkronize edin.
 
-PRIVACY & OFFLINE GUARANTEE:
-ShotDial works 100% offline with zero mandatory sign-up walls. Privacy policy: https://maansinghsidhu.github.io/northfield-software-ltd/privacy-policy.html#shot-dial
+GİZLİLİK VE ÇEVRİMDIŞI GARANTİSİ:
+ShotDial, zorunlu kayıt olmaksızın %100 çevrimdışı çalışır. Gizlilik politikası: https://maansinghsidhu.github.io/northfield-software-ltd/privacy-policy.html#shot-dial

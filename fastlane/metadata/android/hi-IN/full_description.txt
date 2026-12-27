@@ -1,13 +1,13 @@
-Master your coffee extraction with ShotDial, the ultimate darkroom-inspired baristalaboratory designed for precision espresso and pour-over enthusiasts. Whether dialing in a light roast single-origin or pulling classic ristrettos, ShotDial equips you with professional telemetry.
+ShotDial के साथ अपनी कॉफी निष्कर्षण में महारत हासिल करें, जो सटीक एस्प्रेसो और पोर-ओवर प्रेमियों के लिए डिज़ाइन की गई डार्करूम-प्रेरित barista लैब है। चाहे लाइट रोस्ट सिंगल-ओरिजिन कैलिब्रेट करना हो या क्लासिक रिस्ट्रेंटो, ShotDial आपको पेशेवर टेलीमेट्री प्रदान करता है।
 
-KEY FEATURES:
-- Precision Shot Timer: Multi-stage chronograph with haptic cues for pre-infusion, first drop, ramp, and total extraction time.
-- 2D Extraction Compass: Instantly diagnose over-extraction, under-extraction, channeling, and balance with the Barista Hustle extraction coordinate grid.
-- Grinder Micron Converter: Calibrate clicks to exact micron steps across legendary burrs including Comandante C40, 1Zpresso, Niche Zero, and DF64.
-- Degassing Curve & Freshness: Track roast dates and bean maturity curves for optimal extraction windows.
-- Quick Settings Tile & Glance Widget: Launch instant shot timers or view active bean data straight from your home screen.
-- Pro AI Bag Scanner: Scan coffee bag labels using Firebase AI Logic (Gemini 2.5) to instantly extract origin, roast profile, and starting grind recommendations.
-- Cloud Vault Sync: Securely sync your bean archive and extraction notes across devices via Firebase Auth and Cloud Firestore.
+मुख्य विशेषताएं:
+- सटीक शॉट टाइमर: प्री-इन्फ्यूजन, पहली बूंद और कुल समय के लिए हैप्टिक संकेतों के साथ मल्टी-स्टेज क्रोनograph।
+- 2D निष्कर्षण कम्पास: बारिस्ता हसल ग्रिड के साथ ओवर-एक्सट्रक्शन, अंडर-एक्सट्रक्शन और चैनलिंग का तुरंत निदान करें।
+- ग्राइंडर माइक्रोन कनवर्टर: Comandante C40, 1Zpresso, Niche Zero और DF64 जैसे बुर पर क्लिक को सटीक माइक्रोन चरणों में कैलिब्रेट करें।
+- डीगासिंग वक्र और ताजगी: इष्टतम निष्कर्षण विंडो के लिए रोस्ट तिथियों को ट्रैक करें।
+- क्विक सेटिंग्स टाइल और विजيت: होम स्क्रीन से सीधे शॉट टाइमर लॉन्च करें।
+- AI बीन बैग स्कैनर प्रो: रोस्टर, मूल और ग्राइंड अनुशंसाएं निकालने के लिए Gemini 2.5 का उपयोग करें।
+- क्लाउड वॉल्ट सिंक: Firebase Auth और Cloud Firestore के माध्यम से सुरक्षित रूप से सिंक करें।
 
-PRIVACY & OFFLINE GUARANTEE:
-ShotDial works 100% offline with zero mandatory sign-up walls. Privacy policy: https://maansinghsidhu.github.io/northfield-software-ltd/privacy-policy.html#shot-dial
+गोपनीयता और ऑफ़लाइन गारंटी:
+ShotDial शून्य जबरन पंजीकरण के साथ 100% ऑफ़लाइन काम करता है। गोपनीयता नीति: https://maansinghsidhu.github.io/northfield-software-ltd/privacy-policy.html#shot-dial

@@ -207,21 +207,21 @@ private fun TimerParameterSteppers(
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         StepperMetricCard(
-            label = "DOSE",
+            label = stringResource(R.string.timer_label_dose),
             value = "${String.format(Locale.US, "%.1f", timer.doseGrams)}g",
             onMinus = { onAdjustDose(-0.5) },
             onPlus = { onAdjustDose(0.5) },
             modifier = Modifier.weight(1f),
         )
         StepperMetricCard(
-            label = "TARGET YIELD",
+            label = stringResource(R.string.timer_label_target_yield),
             value = "${String.format(Locale.US, "%.0f", timer.targetYieldGrams)}g",
             onMinus = { onAdjustYield(if (method == BrewMethod.ESPRESSO) -2.0 else -10.0) },
             onPlus = { onAdjustYield(if (method == BrewMethod.ESPRESSO) 2.0 else 10.0) },
             modifier = Modifier.weight(1f),
         )
         StepperMetricCard(
-            label = "TEMP",
+            label = stringResource(R.string.timer_label_temp),
             value = "${timer.waterTempCelsius}°C",
             onMinus = { onAdjustTemp(-1) },
             onPlus = { onAdjustTemp(1) },
@@ -242,13 +242,15 @@ private fun StageSplitBanner(timer: TimerState) {
             modifier = Modifier.padding(12.dp).fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween,
         ) {
+            val preInfusionStr = String.format(Locale.US, "%.1fs", timer.preInfusionEndSeconds)
+            val firstDropStr = String.format(Locale.US, "%.1fs", timer.firstDropSeconds)
             Text(
-                text = "Pre-infusion: ${String.format(Locale.US, "%.1fs", timer.preInfusionEndSeconds)}",
+                text = stringResource(R.string.timer_pre_infusion_fmt, preInfusionStr),
                 style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Text(
-                text = "First drop: ${String.format(Locale.US, "%.1fs", timer.firstDropSeconds)}",
+                text = stringResource(R.string.timer_first_drop_fmt, firstDropStr),
                 style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.secondary,
             )

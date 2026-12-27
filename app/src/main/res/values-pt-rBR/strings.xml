@@ -1,32 +1,138 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">ShotDial</string>
-    <string name="hud_subtitle">Darkroom Extração &amp; Laboratório de Micras</string>
-    <string name="qs_tile_label">Cronômetro ShotDial</string>
-    <string name="qs_tile_subtitle">Cronógrafo de Espresso</string>
+    <string name="hud_subtitle">Laboratório de Extração Darkroom &amp; Mícrons</string>
+    <string name="qs_tile_label">Temporizador ShotDial</string>
+    <string name="qs_tile_subtitle">Cronógrafo Espresso</string>
     <string name="widget_label">Grão Ativo ShotDial</string>
-    <string name="widget_description">Mostra seu café ativo, idade da torra e alvo de mícron calibrado.</string>
+    <string name="widget_description">Exibe seu grão ativo, idade da torra e alvo calibrado de moagem em cliques/mícrons.</string>
     <string name="shortcut_timer_short">Cronômetro</string>
-    <string name="shortcut_timer_long">Iniciar Cronômetro de Espresso</string>
+    <string name="shortcut_timer_long">Iniciar cronômetro de espresso instantâneo</string>
     <string name="shortcut_compass_short">Bússola EY</string>
     <string name="shortcut_compass_long">Abrir Bússola de Extração 2D</string>
-
     <string name="nav_timer">Cronômetro</string>
     <string name="nav_compass">Bússola</string>
     <string name="nav_grinder">Moedor</string>
     <string name="nav_vault">Cofre</string>
-
     <string name="method_espresso">Espresso</string>
-    <string name="method_pourover">Coado</string>
-
+    <string name="method_pourover">Pour-Over</string>
     <string name="btn_start_shot">Iniciar Extração</string>
     <string name="btn_stop_shot">Parar</string>
     <string name="btn_resume_shot">Retomar</string>
-    <string name="btn_mark_first_drop">1ª Gota</string>
-    <string name="btn_next_pour">Próx. Despejo</string>
+    <string name="btn_mark_first_drop">Primeira Gota</string>
+    <string name="btn_next_pour">Próximo Despejo</string>
     <string name="btn_reset">Redefinir</string>
-    <string name="btn_log_shot_and_compass">Salvar &amp; Abrir Bússola</string>
-
-    <string name="cd_pro_status">Status Pro ShotDial</string>
-    <string name="cd_open_settings">Abrir Preferências</string>
+    <string name="btn_log_shot_and_compass">Registrar Shot &amp; Abrir Bússola</string>
+    <string name="cd_pro_status">Status ShotDial Pro</string>
+    <string name="cd_open_settings">Abrir Preferências do Studio</string>
+    <string name="badge_pro_active">PRO</string>
+    <string name="badge_go_pro">SEJA PRO</string>
+    <string name="timer_label_dose">DOSE</string>
+    <string name="timer_label_target_yield">RENDIMENTO ALVO</string>
+    <string name="timer_label_temp">TEMP</string>
+    <string name="timer_pre_infusion_fmt">Pré-infusão: %1$s</string>
+    <string name="timer_first_drop_fmt">Primeira gota: %1$s</string>
+    <string name="compass_strong">FORTE</string>
+    <string name="compass_weak">FRACO</string>
+    <string name="compass_sour">ÁCIDO</string>
+    <string name="compass_bitter">AMARGO</string>
+    <string name="compass_label_ey">RENDIMENTO DE EXTRAÇÃO</string>
+    <string name="compass_label_ratio">PROPORÇÃO DE EXTRAÇÃO</string>
+    <string name="compass_label_tds">FORÇA TDS</string>
+    <string name="compass_apply_micron_fmt">Aplicar %1$s µm ao Moedor Ativo</string>
+    <string name="compass_formula" formatted="false">EY = (TDS% × Bebida) / Dose</string>
+    <string name="compass_input_dose">Dose (g)</string>
+    <string name="compass_input_yield">Rendimento (g)</string>
+    <string name="compass_input_tds" formatted="false">TDS %</string>
+    <string name="compass_solve_btn">Resolver EY &amp; Plotar Bússola</string>
+    <string name="grinder_active_section">PERFIL DE MÓS ATIVO</string>
+    <string name="grinder_degas_co2_fmt">%1$s · %2$d%% CO2</string>
+    <string name="grinder_compensate_degas_fmt">Compensar %1$s µm pela Idade da Torra</string>
+    <string name="grinder_clicks_fmt">%1$s cliques</string>
+    <string name="grinder_particle_target_fmt">Alvo de partículas de %1$d µm</string>
+    <string name="grinder_translator_title">TRADUTOR DE PASSOS DE MÓS</string>
+    <string name="grinder_translator_badge">1:1 Grátis · Matriz Pro</string>
+    <string name="grinder_translator_row_fmt">%1$s cliques (%2$d µm)</string>
+    <string name="grinder_equivalent_fmt">Equivalente %1$s: %2$s cliques (%3$d µm)</string>
+    <string name="grinder_unlock_matrix_btn">Desbloquear Matriz Completa de 6 Moedores (Pro)</string>
+    <string name="degas_header">DESGÁS CO2 &amp; JANELA IDEAL</string>
+    <string name="degas_day_fmt">Dia %1$d (%2$s)</string>
+    <string name="degas_peak_fmt">Pico %1$s-%2$dd</string>
+    <string name="vault_beans_header_fmt">COFRE DE GRÃOS (%1$d)</string>
+    <string name="vault_add_bean_btn">Adicionar Grão</string>
+    <string name="vault_export_header">EXPORTAÇÃO &amp; STUDIO SOP</string>
+    <string name="vault_export_csv">Shots CSV</string>
+    <string name="vault_share_card">Cartão de Receita</string>
+    <string name="vault_export_json">Backup JSON</string>
+    <string name="vault_import_json">Importar JSON</string>
+    <string name="vault_export_pdf_pro">PDF SOP Cafeteria</string>
+    <string name="vault_export_pdf_locked">PDF SOP (Pro)</string>
+    <string name="vault_logs_header_fmt">REGISTROS DE SHOTS (%1$d)</string>
+    <string name="vault_no_shots_empty">Nenhum shot registrado ainda. Extraia um shot no Cronógrafo para registrar telemetria.</string>
+    <string name="vault_ai_title">Scanner IA de Rótulos (Gemini 2.5)</string>
+    <string name="vault_ai_pro_active">PRO ATIVO</string>
+    <string name="vault_ai_pro_badge">PRO</string>
+    <string name="vault_ai_subtitle">Extraia torrefador, origem, processo, data de torra e mícrons iniciais de qualquer foto.</string>
+    <string name="vault_ai_scanning">Analisando rótulo com Gemini 2.5 Flash...</string>
+    <string name="vault_ai_scan_photo">Escanear Foto do Pacote</string>
+    <string name="vault_ai_sample_scan">Carregar Exemplo de Escaneamento</string>
+    <string name="vault_ai_notes_fmt">Notas: %1$s</string>
+    <string name="vault_ai_save_bean">Salvar Grão no Cofre</string>
+    <string name="vault_ai_dismiss">Dispensar</string>
+    <string name="vault_bean_meta_fmt">%1$dd da torra · %2$s · Alvo %3$d µm</string>
+    <string name="vault_cd_delete_bean_fmt">Excluir %1$s</string>
+    <string name="vault_trend_header" formatted="false">TENDÊNCIA HISTÓRICA DE EY%</string>
+    <string name="vault_unlock_pro">Desbloquear Pro</string>
+    <string name="vault_trend_need_two" formatted="false">Registre pelo menos 2 shots com TDS% para traçar sua curva de tendência de extração.</string>
+    <string name="vault_trend_pro_upsell" formatted="false">Atualize para o ShotDial Pro para desbloquear análises históricas de EY% e arquivo multi-grãos.</string>
+    <string name="vault_cd_delete_shot">Excluir shot</string>
+    <string name="vault_dialog_add_bean_title">Adicionar Grão de Café</string>
+    <string name="vault_field_bean_name">Nome do Grão / Lote*</string>
+    <string name="vault_field_roaster">Torrefador</string>
+    <string name="vault_field_origin">Origem</string>
+    <string name="vault_field_process">Processo</string>
+    <string name="vault_field_days">Dias</string>
+    <string name="vault_field_target_microns">Mícrons Alvo</string>
+    <string name="vault_field_notes">Notas de Prova</string>
+    <string name="vault_dialog_save">Salvar</string>
+    <string name="vault_dialog_cancel">Cancelar</string>
+    <string name="pro_sheet_title">ShotDial Pro Studio</string>
+    <string name="pro_sheet_subtitle">Desbloqueie scanner IA (Gemini 2.5), sincronização em nuvem, PDFs SOP e matriz de 6 moedores.</string>
+    <string name="pro_highlight_ocr">OCR de Rótulo IA &amp; Extractor de Origem/Moagem</string>
+    <string name="pro_highlight_cloud">Cofre Cloud Multi-Dispositivo via Tenant Auth &amp; Firestore</string>
+    <string name="pro_highlight_pdf">Fichas SOP de Extração Compartilháveis para Cafeterias</string>
+    <string name="pro_highlight_analytics" formatted="false">Arquivo ilimitado de grãos &amp; gráficos de tendência EY%</string>
+    <string name="pro_pending_notice">Sua compra do Google Play está pendente. O Pro será desbloqueado ao confirmar.</string>
+    <string name="pro_msg_play_unavailable">O Google Play Billing não está disponível neste dispositivo/build.</string>
+    <string name="pro_msg_canceled">Compra cancelada.</string>
+    <string name="pro_msg_restored">Vantagens Pro restauradas.</string>
+    <string name="pro_msg_none_found">Nenhuma compra ativa do ShotDial Pro encontrada.</string>
+    <string name="pro_msg_error">Não foi possível processar a solicitação do Google Play Billing.</string>
+    <string name="pro_plan_monthly">Studio Mensal</string>
+    <string name="pro_plan_yearly">Studio Anual · MELHOR VALOR</string>
+    <string name="pro_plan_lifetime">Desbloqueio Vitalício do Torrefador</string>
+    <string name="pro_btn_active">Ativo</string>
+    <string name="pro_btn_select">Selecionar</string>
+    <string name="pro_restore_btn">Restaurar Compras do Google Play</string>
+    <string name="pro_preview_title">Modo Pré-visualização Pro Offline</string>
+    <string name="pro_preview_subtitle">Teste ferramentas Pro localmente sem conexão</string>
+    <string name="pro_close_btn">Fechar</string>
+    <string name="settings_title">Preferências do Studio &amp; Cofre Cloud</string>
+    <string name="settings_cloud_header">SINCRONIZAÇÃO CLOUD OPCIONAL</string>
+    <string name="settings_signed_in_fmt">Conectado: %1$s</string>
+    <string name="settings_offline_mode" formatted="false">Não conectado (modo local 100% offline ativo)</string>
+    <string name="settings_sign_in_google">Entrar com Google</string>
+    <string name="settings_syncing">Sincronizando...</string>
+    <string name="settings_sync_now">Sincronizar Cofre Agora</string>
+    <string name="settings_sign_out">Sair</string>
+    <string name="settings_appearance_header">APARÊNCIA</string>
+    <string name="settings_dynamic_title">Cor Dinâmica Material You</string>
+    <string name="settings_dynamic_subtitle">Substituir paleta Darkroom Studio pelas cores do papel de parede</string>
+    <string name="settings_haptics_title">Hápticos de Transição de Fase</string>
+    <string name="settings_haptics_subtitle">Pulso tátil na infusão, primeira gota &amp; extração</string>
+    <string name="settings_privacy_policy">Política de Privacidade (Northfield Software LTD)</string>
+    <string name="settings_done_btn">Concluído</string>
+    <string name="widget_header">SHOTDIAL // GRÃO ATIVO</string>
+    <string name="widget_roast_days_fmt">TORRA %1$dd</string>
+    <string name="widget_microns_fmt">%1$s µm</string>
 </resources>

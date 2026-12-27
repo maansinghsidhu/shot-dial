@@ -1,1 +1,1 @@
-Cronômetro pro, ajuste de mícron, bússola de extração 2D e offline.
+Timer pro de espresso, bússola de extração 2D e conversor de micras offline.

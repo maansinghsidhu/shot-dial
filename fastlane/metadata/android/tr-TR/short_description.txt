@@ -1,1 +1,1 @@
-Pro espresso zamanlayıcı, mikron ayarı, 2D ekstraksiyon pusulası.
+Pro espresso zamanlayıcı, 2D ekstraksiyon pusulası & mikron dönüştürücü.

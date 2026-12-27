@@ -29,4 +29,121 @@
 
     <string name="cd_pro_status">ShotDial Pro Status</string>
     <string name="cd_open_settings">Open Studio Preferences</string>
+    <string name="badge_pro_active">PRO</string>
+    <string name="badge_go_pro">GO PRO</string>
+
+    <string name="timer_label_dose">DOSE</string>
+    <string name="timer_label_target_yield">TARGET YIELD</string>
+    <string name="timer_label_temp">TEMP</string>
+    <string name="timer_pre_infusion_fmt">Pre-infusion: %1$s</string>
+    <string name="timer_first_drop_fmt">First drop: %1$s</string>
+
+    <string name="compass_strong">STRONG</string>
+    <string name="compass_weak">WEAK</string>
+    <string name="compass_sour">SOUR</string>
+    <string name="compass_bitter">BITTER</string>
+    <string name="compass_label_ey">EXTRACTION YIELD</string>
+    <string name="compass_label_ratio">BREW RATIO</string>
+    <string name="compass_label_tds">STRENGTH TDS</string>
+    <string name="compass_apply_micron_fmt">Apply %1$s µm to Active Grinder</string>
+    <string name="compass_formula" formatted="false">EY = (TDS% × Beverage) / Dose</string>
+    <string name="compass_input_dose">Dose (g)</string>
+    <string name="compass_input_yield">Yield (g)</string>
+    <string name="compass_input_tds" formatted="false">TDS %</string>
+    <string name="compass_solve_btn">Solve EY &amp; Plot Compass</string>
+
+    <string name="grinder_active_section">ACTIVE BURR PROFILE</string>
+    <string name="grinder_degas_co2_fmt">%1$s · %2$d%% CO2</string>
+    <string name="grinder_compensate_degas_fmt">Compensate %1$s µm for Roast Age</string>
+    <string name="grinder_clicks_fmt">%1$s clicks</string>
+    <string name="grinder_particle_target_fmt">%1$d µm particle target</string>
+    <string name="grinder_translator_title">BURR STEP TRANSLATOR</string>
+    <string name="grinder_translator_badge">1:1 Free · Matrix Pro</string>
+    <string name="grinder_translator_row_fmt">%1$s clicks (%2$d µm)</string>
+    <string name="grinder_equivalent_fmt">%1$s equivalent: %2$s clicks (%3$d µm)</string>
+    <string name="grinder_unlock_matrix_btn">Unlock Full 6-Grinder Matrix (Pro)</string>
+    <string name="degas_header">CO2 DEGASSING &amp; PEAK WINDOW</string>
+    <string name="degas_day_fmt">Day %1$d (%2$s)</string>
+    <string name="degas_peak_fmt">Peak %1$d-%2$dd</string>
+
+    <string name="vault_beans_header_fmt">BEAN VAULT (%1$d)</string>
+    <string name="vault_add_bean_btn">Add Bean</string>
+    <string name="vault_export_header">EXPORT &amp; SOP STUDIO</string>
+    <string name="vault_export_csv">CSV Shots</string>
+    <string name="vault_share_card">Recipe Card</string>
+    <string name="vault_export_json">Backup JSON</string>
+    <string name="vault_import_json">Import JSON</string>
+    <string name="vault_export_pdf_pro">Cafe SOP PDF</string>
+    <string name="vault_export_pdf_locked">SOP PDF (Pro)</string>
+    <string name="vault_logs_header_fmt">SHOT LOGS (%1$d)</string>
+    <string name="vault_no_shots_empty">No shots recorded yet. Pull a shot in Timer HUD to log telemetry.</string>
+    <string name="vault_ai_title">AI Bag Label Scanner (Gemini 2.5)</string>
+    <string name="vault_ai_pro_active">PRO ACTIVE</string>
+    <string name="vault_ai_pro_badge">PRO</string>
+    <string name="vault_ai_subtitle">Extract roaster, origin, process, roast date &amp; starting grind microns from any bag photo.</string>
+    <string name="vault_ai_scanning">Scanning label with Gemini 2.5 Flash...</string>
+    <string name="vault_ai_scan_photo">Scan Bag Photo</string>
+    <string name="vault_ai_sample_scan">Load Sample Scan</string>
+    <string name="vault_ai_notes_fmt">Notes: %1$s</string>
+    <string name="vault_ai_save_bean">Save Bean to Vault</string>
+    <string name="vault_ai_dismiss">Dismiss</string>
+    <string name="vault_bean_meta_fmt">%1$dd off roast · %2$s · Target %3$d µm</string>
+    <string name="vault_cd_delete_bean_fmt">Delete %1$s</string>
+    <string name="vault_trend_header" formatted="false">HISTORICAL EY% TREND</string>
+    <string name="vault_unlock_pro">Unlock Pro</string>
+    <string name="vault_trend_need_two" formatted="false">Log at least 2 shots with TDS% to plot your extraction trend curve.</string>
+    <string name="vault_trend_pro_upsell" formatted="false">Upgrade to ShotDial Pro to unlock historical EY% trend analytics &amp; multi-bean archiving.</string>
+    <string name="vault_cd_delete_shot">Delete shot</string>
+    <string name="vault_dialog_add_bean_title">Add Coffee Bean</string>
+    <string name="vault_field_bean_name">Bean / Lot Name*</string>
+    <string name="vault_field_roaster">Roaster</string>
+    <string name="vault_field_origin">Origin</string>
+    <string name="vault_field_process">Process</string>
+    <string name="vault_field_days">Days</string>
+    <string name="vault_field_target_microns">Target µm</string>
+    <string name="vault_field_notes">Tasting Notes</string>
+    <string name="vault_dialog_save">Save</string>
+    <string name="vault_dialog_cancel">Cancel</string>
+
+    <string name="pro_sheet_title">ShotDial Pro Studio</string>
+    <string name="pro_sheet_subtitle">Unlock AI Bag Label Scanning (Gemini 2.5), Cloud Vault Sync, Cafe SOP PDFs, and the 6-Grinder Matrix.</string>
+    <string name="pro_highlight_ocr">AI Coffee-Bag Label OCR &amp; Origin/Grind Extractor</string>
+    <string name="pro_highlight_cloud">Multi-Device Cloud Vault via Tenant Auth &amp; Firestore</string>
+    <string name="pro_highlight_pdf">Shareable Cafe-Grade PDF Dial-In SOP Sheets</string>
+    <string name="pro_highlight_analytics" formatted="false">Unlimited Bean Archive &amp; Historical EY% Trend Charts</string>
+    <string name="pro_pending_notice">Your Google Play purchase is pending confirmation. Pro unlocks automatically once confirmed.</string>
+    <string name="pro_msg_play_unavailable">Google Play Billing is unavailable on this device/build.</string>
+    <string name="pro_msg_canceled">Purchase canceled.</string>
+    <string name="pro_msg_restored">Pro entitlement restored.</string>
+    <string name="pro_msg_none_found">No active ShotDial Pro purchases found.</string>
+    <string name="pro_msg_error">Unable to process Play Billing request.</string>
+    <string name="pro_plan_monthly">Monthly Studio</string>
+    <string name="pro_plan_yearly">Annual Studio · BEST VALUE</string>
+    <string name="pro_plan_lifetime">Lifetime Roaster Unlock</string>
+    <string name="pro_btn_active">Active</string>
+    <string name="pro_btn_select">Select</string>
+    <string name="pro_restore_btn">Restore Google Play Purchases</string>
+    <string name="pro_preview_title">Offline Pro Preview Mode</string>
+    <string name="pro_preview_subtitle">Preview Pro tools locally when offline or testing</string>
+    <string name="pro_close_btn">Close</string>
+
+    <string name="settings_title">Studio Preferences &amp; Cloud Vault</string>
+    <string name="settings_cloud_header">OPTIONAL CLOUD VAULT SYNC</string>
+    <string name="settings_signed_in_fmt">Signed in: %1$s</string>
+    <string name="settings_offline_mode" formatted="false">Not signed in (100% offline local mode active)</string>
+    <string name="settings_sign_in_google">Sign in with Google</string>
+    <string name="settings_syncing">Syncing...</string>
+    <string name="settings_sync_now">Sync Vault Now</string>
+    <string name="settings_sign_out">Sign Out</string>
+    <string name="settings_appearance_header">APPEARANCE</string>
+    <string name="settings_dynamic_title">Material You Dynamic Color</string>
+    <string name="settings_dynamic_subtitle">Override Darkroom Studio palette with wallpaper colors</string>
+    <string name="settings_haptics_title">Stage Transition Haptics</string>
+    <string name="settings_haptics_subtitle">Tactile pulse at bloom, first drop &amp; extraction phases</string>
+    <string name="settings_privacy_policy">Privacy Policy (Northfield Software LTD)</string>
+    <string name="settings_done_btn">Done</string>
+
+    <string name="widget_header">SHOTDIAL // ACTIVE BEAN</string>
+    <string name="widget_roast_days_fmt">%1$dd ROAST</string>
+    <string name="widget_microns_fmt">%1$d µm</string>
 </resources>

@@ -26,8 +26,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.northfield.shotdial.BuildConfig
+import com.northfield.shotdial.R
 import com.northfield.shotdial.data.prefs.ThemeMode
 import com.northfield.shotdial.data.sync.CloudSyncStatus
 import com.northfield.shotdial.ui.ShotDialUiState
@@ -49,7 +51,7 @@ fun SettingsSyncSheet(
     val prefs = uiState.preferences
 
     StudioOverlaySheet(onDismiss = onDismiss) {
-        Text(text = "Studio Preferences & Cloud Vault", style = MaterialTheme.typography.headlineSmall)
+        Text(text = stringResource(R.string.settings_title), style = MaterialTheme.typography.headlineSmall)
         Spacer(modifier = Modifier.height(14.dp))
         CloudVaultSyncCard(
             sync = uiState.cloudSync,
@@ -59,7 +61,7 @@ fun SettingsSyncSheet(
         )
         Spacer(modifier = Modifier.height(14.dp))
         Text(
-            text = "APPEARANCE",
+            text = stringResource(R.string.settings_appearance_header),
             style = MaterialTheme.typography.labelMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -76,14 +78,14 @@ fun SettingsSyncSheet(
         }
         Spacer(modifier = Modifier.height(8.dp))
         ToggleSettingRow(
-            title = "Material You Dynamic Color",
-            subtitle = "Override Darkroom Studio palette with wallpaper colors",
+            title = stringResource(R.string.settings_dynamic_title),
+            subtitle = stringResource(R.string.settings_dynamic_subtitle),
             checked = prefs.useDynamicColor,
             onCheckedChange = onSetDynamicColor,
         )
         ToggleSettingRow(
-            title = "Stage Transition Haptics",
-            subtitle = "Tactile pulse at bloom, first drop & extraction phases",
+            title = stringResource(R.string.settings_haptics_title),
+            subtitle = stringResource(R.string.settings_haptics_subtitle),
             checked = prefs.autoHapticsEnabled,
             onCheckedChange = onSetAutoHaptics,
         )
@@ -95,14 +97,14 @@ fun SettingsSyncSheet(
             },
             modifier = Modifier.fillMaxWidth().defaultMinSize(minHeight = 48.dp),
         ) {
-            Text("Privacy Policy (Northfield Software LTD)")
+            Text(stringResource(R.string.settings_privacy_policy))
         }
         Spacer(modifier = Modifier.height(8.dp))
         TextButton(
             onClick = onDismiss,
             modifier = Modifier.align(Alignment.End).defaultMinSize(minHeight = 48.dp),
         ) {
-            Text("Done")
+            Text(stringResource(R.string.settings_done_btn))
         }
         Spacer(modifier = Modifier.height(16.dp))
     }
@@ -117,7 +119,7 @@ private fun CloudVaultSyncCard(
     onSyncNow: () -> Unit,
 ) {
     Text(
-        text = "OPTIONAL CLOUD VAULT SYNC",
+        text = stringResource(R.string.settings_cloud_header),
         style = MaterialTheme.typography.labelMedium,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
     )
@@ -129,7 +131,8 @@ private fun CloudVaultSyncCard(
     ) {
         Column(modifier = Modifier.padding(14.dp)) {
             Text(
-                text = sync.signedInEmail?.let { "Signed in: $it" } ?: "Not signed in (100% offline local mode active)",
+                text = sync.signedInEmail?.let { stringResource(R.string.settings_signed_in_fmt, it) }
+                    ?: stringResource(R.string.settings_offline_mode),
                 style = MaterialTheme.typography.titleSmall,
             )
             Text(
@@ -151,7 +154,7 @@ private fun CloudVaultSyncCard(
                         onClick = onGoogleSignIn,
                         modifier = Modifier.defaultMinSize(minHeight = 48.dp).testTag("btn_google_signin"),
                     ) {
-                        Text("Sign in with Google")
+                        Text(stringResource(R.string.settings_sign_in_google))
                     }
                 } else {
                     Button(
@@ -159,10 +162,11 @@ private fun CloudVaultSyncCard(
                         enabled = !sync.isSyncing,
                         modifier = Modifier.defaultMinSize(minHeight = 48.dp).testTag("btn_sync_cloud"),
                     ) {
-                        Text(if (sync.isSyncing) "Syncing..." else "Sync Vault Now")
+                        val syncRes = if (sync.isSyncing) R.string.settings_syncing else R.string.settings_sync_now
+                        Text(stringResource(syncRes))
                     }
                     OutlinedButton(onClick = onSignOut, modifier = Modifier.defaultMinSize(minHeight = 48.dp)) {
-                        Text("Sign Out")
+                        Text(stringResource(R.string.settings_sign_out))
                     }
                 }
             }

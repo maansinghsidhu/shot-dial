@@ -1,1 +1,1 @@
-v1.0.0 initial release: Precision shot timer, 2D extraction compass, grinder micron converter, and Quick Settings tile.
+v1.0.0 rilis awal: Timer shot presisi, kompas ekstraksi 2D, konverter mikron grinder, dan ubin Quick Settings.

@@ -31,8 +31,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.northfield.shotdial.R
 import com.northfield.shotdial.domain.engine.DegasStatus
 import com.northfield.shotdial.domain.engine.GrinderEngine
 import com.northfield.shotdial.domain.model.GrinderProfile
@@ -102,7 +104,7 @@ private fun GrinderSelectorChips(
     onSelectGrinder: (String) -> Unit,
 ) {
     Text(
-        text = "ACTIVE BURR PROFILE",
+        text = stringResource(R.string.grinder_active_section),
         style = MaterialTheme.typography.labelMedium,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
     )
@@ -138,7 +140,11 @@ private fun DegasStatusCard(
     ) {
         Column(modifier = Modifier.padding(14.dp)) {
             Text(
-                text = "${degasStatus.readiness.label} · ${degasStatus.co2RetentionPercent}% CO2",
+                text = stringResource(
+                    R.string.grinder_degas_co2_fmt,
+                    degasStatus.readiness.label,
+                    degasStatus.co2RetentionPercent,
+                ),
                 style = MaterialTheme.typography.titleSmall,
                 color = MaterialTheme.colorScheme.primary,
             )
@@ -158,7 +164,7 @@ private fun DegasStatusCard(
                         .testTag("btn_apply_degas_shift"),
                 ) {
                     val sign = if (degasStatus.recommendedMicronShift > 0) "+" else ""
-                    Text("Compensate $sign${degasStatus.recommendedMicronShift} µm for Roast Age")
+                    Text(stringResource(R.string.grinder_compensate_degas_fmt, "$sign${degasStatus.recommendedMicronShift}"))
                 }
             }
         }
@@ -192,13 +198,14 @@ private fun GrinderDialCard(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Column {
+                    val clicksText = String.format(Locale.US, "%.1f", grinder.currentClick)
                     Text(
-                        text = String.format(Locale.US, "%.1f clicks", grinder.currentClick),
+                        text = stringResource(R.string.grinder_clicks_fmt, clicksText),
                         style = MaterialTheme.typography.headlineSmall,
                         modifier = Modifier.testTag("grinder_click_text"),
                     )
                     Text(
-                        text = "$activeMicrons µm particle target",
+                        text = stringResource(R.string.grinder_particle_target_fmt, activeMicrons),
                         style = MaterialTheme.typography.titleSmall,
                         color = MaterialTheme.colorScheme.primary,
                         modifier = Modifier.testTag("grinder_microns_text"),
@@ -253,13 +260,13 @@ private fun CrossGrinderTranslatorCard(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
-                    text = "BURR STEP TRANSLATOR",
+                    text = stringResource(R.string.grinder_translator_title),
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 if (!uiState.entitlement.isProUnlocked) {
                     Text(
-                        text = "1:1 Free · Matrix Pro",
+                        text = stringResource(R.string.grinder_translator_badge),
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.primary,
                     )
@@ -298,7 +305,7 @@ private fun ProGrinderMatrixRows(active: GrinderProfile, others: List<GrinderPro
                 overflow = TextOverflow.Ellipsis,
             )
             Text(
-                text = "$clickFormatted clicks (${tr.targetMicrons} µm)",
+                text = stringResource(R.string.grinder_translator_row_fmt, clickFormatted, tr.targetMicrons),
                 style = MaterialTheme.typography.labelLarge,
                 color = MaterialTheme.colorScheme.secondary,
             )
@@ -332,7 +339,7 @@ private fun FreeGrinderCompareSection(
     val tr = GrinderEngine.translateGrindAcrossGrinders(active, active.currentClick, selectedCompare)
     val clickFormatted = String.format(Locale.US, "%.1f", tr.targetClick)
     Text(
-        text = "${selectedCompare.name} equivalent: $clickFormatted clicks (${tr.targetMicrons} µm)",
+        text = stringResource(R.string.grinder_equivalent_fmt, selectedCompare.name, clickFormatted, tr.targetMicrons),
         style = MaterialTheme.typography.titleSmall,
         color = MaterialTheme.colorScheme.secondary,
         modifier = Modifier.testTag("translator_result_text"),
@@ -344,6 +351,6 @@ private fun FreeGrinderCompareSection(
     ) {
         Icon(imageVector = Icons.Outlined.LockOpen, contentDescription = null)
         Spacer(modifier = Modifier.width(6.dp))
-        Text("Unlock Full 6-Grinder Matrix (Pro)")
+        Text(stringResource(R.string.grinder_unlock_matrix_btn))
     }
 }

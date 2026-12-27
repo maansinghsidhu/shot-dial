@@ -19,7 +19,9 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.northfield.shotdial.R
 import com.northfield.shotdial.domain.engine.DegasCurvePoint
 import com.northfield.shotdial.domain.engine.GrinderEngine
 import com.northfield.shotdial.domain.model.RoastLevel
@@ -47,12 +49,12 @@ fun DegassingCurveCanvas(
                 horizontalArrangement = Arrangement.SpaceBetween,
             ) {
                 Text(
-                    text = "CO2 DEGASSING & PEAK WINDOW",
+                    text = stringResource(R.string.degas_header),
                     style = MaterialTheme.typography.labelMedium,
                     color = muted,
                 )
                 Text(
-                    text = "Day $daysOffRoast (${roastLevel.label})",
+                    text = stringResource(R.string.degas_day_fmt, daysOffRoast, roastLevel.label),
                     style = MaterialTheme.typography.labelMedium,
                     color = primary,
                 )
@@ -71,7 +73,7 @@ fun DegassingCurveCanvas(
             ) {
                 Text("0d", style = MaterialTheme.typography.labelSmall, color = muted)
                 Text(
-                    text = "Peak ${roastLevel.peakStartDay}-${roastLevel.peakEndDay}d",
+                    text = stringResource(R.string.degas_peak_fmt, roastLevel.peakStartDay, roastLevel.peakEndDay),
                     style = MaterialTheme.typography.labelSmall,
                     color = secondary,
                 )

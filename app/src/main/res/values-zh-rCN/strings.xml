@@ -1,32 +1,138 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">ShotDial</string>
-    <string name="hud_subtitle">暗室萃取与微米实验室</string>
+    <string name="hud_subtitle">暗房萃取 &amp; 微米实验室</string>
     <string name="qs_tile_label">ShotDial 计时器</string>
-    <string name="qs_tile_subtitle">意式浓缩秒表</string>
-    <string name="widget_label">ShotDial 激活咖啡豆</string>
-    <string name="widget_description">显示您当前使用的咖啡豆、烘焙天数及磨豆机微米刻度目标。</string>
-    <string name="shortcut_timer_short">计时器</string>
-    <string name="shortcut_timer_long">启动意式浓缩计时器</string>
-    <string name="shortcut_compass_short">EY 指南针</string>
-    <string name="shortcut_compass_long">打开 2D 萃取指南针</string>
-
+    <string name="qs_tile_subtitle">意式浓缩计时器</string>
+    <string name="widget_label">ShotDial 活跃咖啡豆</string>
+    <string name="widget_description">显示您的当前咖啡豆、烘焙天数以及校准后的研磨微米目标。</string>
+    <string name="shortcut_timer_short">萃取计时</string>
+    <string name="shortcut_timer_long">快速启动意式浓缩计时器</string>
+    <string name="shortcut_compass_short">EY 罗盘</string>
+    <string name="shortcut_compass_long">打开 2D 萃取罗盘</string>
     <string name="nav_timer">计时器</string>
-    <string name="nav_compass">指南针</string>
+    <string name="nav_compass">罗盘</string>
     <string name="nav_grinder">磨豆机</string>
-    <string name="nav_vault">豆仓</string>
-
+    <string name="nav_vault">豆库</string>
     <string name="method_espresso">意式浓缩</string>
     <string name="method_pourover">手冲咖啡</string>
-
     <string name="btn_start_shot">开始萃取</string>
     <string name="btn_stop_shot">停止</string>
     <string name="btn_resume_shot">恢复</string>
     <string name="btn_mark_first_drop">第一滴</string>
-    <string name="btn_next_pour">下一步</string>
+    <string name="btn_next_pour">下一次注水</string>
     <string name="btn_reset">重置</string>
-    <string name="btn_log_shot_and_compass">保存并打开指南针</string>
-
+    <string name="btn_log_shot_and_compass">记录 Shot &amp; 打开罗盘</string>
     <string name="cd_pro_status">ShotDial Pro 状态</string>
-    <string name="cd_open_settings">打开设置</string>
+    <string name="cd_open_settings">打开工作室偏好设置</string>
+    <string name="badge_pro_active">PRO</string>
+    <string name="badge_go_pro">升级 PRO</string>
+    <string name="timer_label_dose">粉量</string>
+    <string name="timer_label_target_yield">目标萃取量</string>
+    <string name="timer_label_temp">水温</string>
+    <string name="timer_pre_infusion_fmt">预浸泡: %1$s</string>
+    <string name="timer_first_drop_fmt">第一滴: %1$s</string>
+    <string name="compass_strong">过浓</string>
+    <string name="compass_weak">过淡</string>
+    <string name="compass_sour">偏酸</string>
+    <string name="compass_bitter">偏苦</string>
+    <string name="compass_label_ey">萃取率 (EY)</string>
+    <string name="compass_label_ratio">粉水比</string>
+    <string name="compass_label_tds">浓度 (TDS)</string>
+    <string name="compass_apply_micron_fmt">应用 %1$s µm 到当前磨豆机</string>
+    <string name="compass_formula" formatted="false">EY = (TDS% × 萃取液重) / 粉量</string>
+    <string name="compass_input_dose">粉量 (g)</string>
+    <string name="compass_input_yield">萃取量 (g)</string>
+    <string name="compass_input_tds" formatted="false">TDS %</string>
+    <string name="compass_solve_btn">计算 EY &amp; 绘制罗盘</string>
+    <string name="grinder_active_section">当前刀盘配置</string>
+    <string name="grinder_degas_co2_fmt">%1$s · %2$d%% CO2</string>
+    <string name="grinder_compensate_degas_fmt">根据烘焙天数补偿 %1$s µm</string>
+    <string name="grinder_clicks_fmt">%1$s 格</string>
+    <string name="grinder_particle_target_fmt">目标粒径 %1$d µm</string>
+    <string name="grinder_translator_title">磨豆机刻度转换器</string>
+    <string name="grinder_translator_badge">1:1 免费 · 矩阵 Pro</string>
+    <string name="grinder_translator_row_fmt">%1$s 格 (%2$d µm)</string>
+    <string name="grinder_equivalent_fmt">%1$s 相当: %2$s 格 (%3$d µm)</string>
+    <string name="grinder_unlock_matrix_btn">解锁完整 6 款磨豆机矩阵 (Pro)</string>
+    <string name="degas_header">CO2 排气期 &amp; 最佳萃取窗口</string>
+    <string name="degas_day_fmt">第 %1$d 天 (%2$s)</string>
+    <string name="degas_peak_fmt">峰值期 %1$s-%2$d天</string>
+    <string name="vault_beans_header_fmt">咖啡豆库 (%1$d)</string>
+    <string name="vault_add_bean_btn">添加咖啡豆</string>
+    <string name="vault_export_header">导出 &amp; SOP 工作室</string>
+    <string name="vault_export_csv">CSV 记录</string>
+    <string name="vault_share_card">配方卡片</string>
+    <string name="vault_export_json">JSON 备份</string>
+    <string name="vault_import_json">导入 JSON</string>
+    <string name="vault_export_pdf_pro">咖啡馆 SOP PDF</string>
+    <string name="vault_export_pdf_locked">SOP PDF (Pro)</string>
+    <string name="vault_logs_header_fmt">萃取记录 (%1$d)</string>
+    <string name="vault_no_shots_empty">暂无萃取记录。在计时器中拉取一杯意式浓缩来记录遥测数据。</string>
+    <string name="vault_ai_title">AI 豆袋标签扫描仪 (Gemini 2.5)</string>
+    <string name="vault_ai_pro_active">PRO 已激活</string>
+    <string name="vault_ai_pro_badge">PRO</string>
+    <string name="vault_ai_subtitle">从任意豆袋照片中智能提取烘焙商、产地、处理法、烘焙日期及初始研磨微米建议。</string>
+    <string name="vault_ai_scanning">正在使用 Gemini 2.5 Flash 扫描标签...</string>
+    <string name="vault_ai_scan_photo">扫描豆袋照片</string>
+    <string name="vault_ai_sample_scan">加载示例扫描</string>
+    <string name="vault_ai_notes_fmt">备注: %1$s</string>
+    <string name="vault_ai_save_bean">保存咖啡豆到豆库</string>
+    <string name="vault_ai_dismiss">忽略</string>
+    <string name="vault_bean_meta_fmt">烘焙后 %1$dd · %2$s · 目标 %3$d µm</string>
+    <string name="vault_cd_delete_bean_fmt">删除 %1$s</string>
+    <string name="vault_trend_header" formatted="false">历史 EY% 趋势</string>
+    <string name="vault_unlock_pro">解锁 Pro</string>
+    <string name="vault_trend_need_two" formatted="false">记录至少 2 个带 TDS% 的萃取以绘制您的萃取趋势曲线。</string>
+    <string name="vault_trend_pro_upsell" formatted="false">升级至 ShotDial Pro 以解锁历史 EY% 趋势分析和多豆库归档。</string>
+    <string name="vault_cd_delete_shot">删除记录</string>
+    <string name="vault_dialog_add_bean_title">添加咖啡豆</string>
+    <string name="vault_field_bean_name">咖啡豆 / 批次名称*</string>
+    <string name="vault_field_roaster">烘焙商</string>
+    <string name="vault_field_origin">产地</string>
+    <string name="vault_field_process">处理法</string>
+    <string name="vault_field_days">天数</string>
+    <string name="vault_field_target_microns">目标微米</string>
+    <string name="vault_field_notes">风味描述</string>
+    <string name="vault_dialog_save">保存</string>
+    <string name="vault_dialog_cancel">取消</string>
+    <string name="pro_sheet_title">ShotDial Pro 工作室</string>
+    <string name="pro_sheet_subtitle">解锁 AI 豆袋标签扫描 (Gemini 2.5)、云端豆库同步、咖啡馆 SOP PDF 及 6 款磨豆机矩阵。</string>
+    <string name="pro_highlight_ocr">AI 咖啡豆袋 OCR &amp; 产地/研磨度提取</string>
+    <string name="pro_highlight_cloud">基于 Tenant Auth &amp; Firestore 的多设备云端同步</string>
+    <string name="pro_highlight_pdf">可分享的咖啡馆级 PDF 萃取 SOP 报表</string>
+    <string name="pro_highlight_analytics" formatted="false">无限豆库归档 &amp; 历史 EY% 趋势图表</string>
+    <string name="pro_pending_notice">您的 Google Play 购买正在等待确认。确认后 Pro 将自动解锁。</string>
+    <string name="pro_msg_play_unavailable">当前设备/构建版本不可使用 Google Play 计费。</string>
+    <string name="pro_msg_canceled">购买已取消。</string>
+    <string name="pro_msg_restored">Pro 权益已恢复。</string>
+    <string name="pro_msg_none_found">未找到有效的 ShotDial Pro 购买记录。</string>
+    <string name="pro_msg_error">无法处理 Google Play 计费请求。</string>
+    <string name="pro_plan_monthly">月度工作室</string>
+    <string name="pro_plan_yearly">年度工作室 · 超值首选</string>
+    <string name="pro_plan_lifetime">永久烘焙师解锁</string>
+    <string name="pro_btn_active">已激活</string>
+    <string name="pro_btn_select">选择</string>
+    <string name="pro_restore_btn">恢复 Google Play 购买</string>
+    <string name="pro_preview_title">离线 Pro 预览模式</string>
+    <string name="pro_preview_subtitle">在离线或测试时本地预览 Pro 工具</string>
+    <string name="pro_close_btn">关闭</string>
+    <string name="settings_title">工作室偏好设置 &amp; 云端豆库</string>
+    <string name="settings_cloud_header">可选的云端豆库同步</string>
+    <string name="settings_signed_in_fmt">已登录: %1$s</string>
+    <string name="settings_offline_mode" formatted="false">未登录 (100% 离线本地模式运行中)</string>
+    <string name="settings_sign_in_google">使用 Google 登录</string>
+    <string name="settings_syncing">同步中...</string>
+    <string name="settings_sync_now">立即同步豆库</string>
+    <string name="settings_sign_out">退出登录</string>
+    <string name="settings_appearance_header">外观</string>
+    <string name="settings_dynamic_title">Material You 动态取色</string>
+    <string name="settings_dynamic_subtitle">使用壁纸颜色覆盖暗房工作室调色板</string>
+    <string name="settings_haptics_title">阶段过渡触觉反馈</string>
+    <string name="settings_haptics_subtitle">在预浸泡、第一滴及萃取阶段提供触觉脉冲</string>
+    <string name="settings_privacy_policy">隐私政策 (Northfield Software LTD)</string>
+    <string name="settings_done_btn">完成</string>
+    <string name="widget_header">SHOTDIAL // 活跃咖啡豆</string>
+    <string name="widget_roast_days_fmt">烘焙 %1$d天</string>
+    <string name="widget_microns_fmt">%1$s µm</string>
 </resources>

@@ -1,1 +1,1 @@
-v1.0.0 initial release: Precision shot timer, 2D extraction compass, grinder micron converter, and Quick Settings tile.
+v1.0.0 初始版本发布：精准萃取计时器、2D 萃取罗盘、磨豆机微米转换器及快捷设置小组件。

@@ -1,1 +1,1 @@
-Chronomètre pro, réglage microns, boussole d'extraction 2D & hors-ligne.
+Minuteur pro espresso, boussole d'extraction 2D et convertisseur de microns.

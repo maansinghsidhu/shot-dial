@@ -53,8 +53,10 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.northfield.shotdial.R
 import com.northfield.shotdial.domain.model.BagScanResult
 import com.northfield.shotdial.domain.model.CoffeeBean
 import com.northfield.shotdial.domain.model.RoastLevel
@@ -122,7 +124,7 @@ private fun BeanVaultSection(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
-            text = "BEAN VAULT (${beans.size})",
+            text = stringResource(R.string.vault_beans_header_fmt, beans.size),
             style = MaterialTheme.typography.labelMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -132,7 +134,7 @@ private fun BeanVaultSection(
         ) {
             Icon(imageVector = Icons.Outlined.Add, contentDescription = null)
             Spacer(modifier = Modifier.width(4.dp))
-            Text("Add Bean")
+            Text(stringResource(R.string.vault_add_bean_btn))
         }
     }
     Spacer(modifier = Modifier.height(8.dp))
@@ -151,7 +153,7 @@ private fun BeanVaultSection(
 @Composable
 private fun ExportStudioSection(isProUnlocked: Boolean, actions: VaultActions) {
     Text(
-        text = "EXPORT & SOP STUDIO",
+        text = stringResource(R.string.vault_export_header),
         style = MaterialTheme.typography.labelMedium,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
     )
@@ -167,7 +169,7 @@ private fun ExportStudioSection(isProUnlocked: Boolean, actions: VaultActions) {
         ) {
             Icon(imageVector = Icons.Outlined.Download, contentDescription = null)
             Spacer(modifier = Modifier.width(6.dp))
-            Text("CSV Shots")
+            Text(stringResource(R.string.vault_export_csv))
         }
         OutlinedButton(
             onClick = actions.onShareMarkdownCard,
@@ -175,7 +177,7 @@ private fun ExportStudioSection(isProUnlocked: Boolean, actions: VaultActions) {
         ) {
             Icon(imageVector = Icons.Outlined.Share, contentDescription = null)
             Spacer(modifier = Modifier.width(6.dp))
-            Text("Recipe Card")
+            Text(stringResource(R.string.vault_share_card))
         }
         OutlinedButton(
             onClick = actions.onExportJsonBackup,
@@ -183,7 +185,7 @@ private fun ExportStudioSection(isProUnlocked: Boolean, actions: VaultActions) {
         ) {
             Icon(imageVector = Icons.Outlined.Description, contentDescription = null)
             Spacer(modifier = Modifier.width(6.dp))
-            Text("Backup JSON")
+            Text(stringResource(R.string.vault_export_json))
         }
         OutlinedButton(
             onClick = actions.onImportJsonBackup,
@@ -191,7 +193,7 @@ private fun ExportStudioSection(isProUnlocked: Boolean, actions: VaultActions) {
         ) {
             Icon(imageVector = Icons.Outlined.Upload, contentDescription = null)
             Spacer(modifier = Modifier.width(6.dp))
-            Text("Import JSON")
+            Text(stringResource(R.string.vault_import_json))
         }
         Button(
             onClick = { if (isProUnlocked) actions.onExportPdfSop() else actions.onOpenPaywall() },
@@ -203,7 +205,8 @@ private fun ExportStudioSection(isProUnlocked: Boolean, actions: VaultActions) {
         ) {
             Icon(imageVector = Icons.Outlined.PictureAsPdf, contentDescription = null)
             Spacer(modifier = Modifier.width(6.dp))
-            Text(if (isProUnlocked) "Cafe SOP PDF" else "SOP PDF (Pro)")
+            val pdfRes = if (isProUnlocked) R.string.vault_export_pdf_pro else R.string.vault_export_pdf_locked
+            Text(stringResource(pdfRes))
         }
     }
 }
@@ -211,7 +214,7 @@ private fun ExportStudioSection(isProUnlocked: Boolean, actions: VaultActions) {
 @Composable
 private fun ShotLogsSection(shots: List<ShotLog>, onDeleteShot: (String) -> Unit) {
     Text(
-        text = "SHOT LOGS (${shots.size})",
+        text = stringResource(R.string.vault_logs_header_fmt, shots.size),
         style = MaterialTheme.typography.labelMedium,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
     )
@@ -223,7 +226,7 @@ private fun ShotLogsSection(shots: List<ShotLog>, onDeleteShot: (String) -> Unit
             modifier = Modifier.fillMaxWidth(),
         ) {
             Text(
-                text = "No shots recorded yet. Pull a shot in Timer HUD to log telemetry.",
+                text = stringResource(R.string.vault_no_shots_empty),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(14.dp),
@@ -252,19 +255,24 @@ private fun AiBagScannerCard(uiState: ShotDialUiState, actions: VaultActions) {
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
-                    text = "AI Bag Label Scanner (Gemini 2.5)",
+                    text = stringResource(R.string.vault_ai_title),
                     style = MaterialTheme.typography.titleMedium,
                     color = MaterialTheme.colorScheme.onPrimaryContainer,
                 )
+                val badgeRes = if (uiState.entitlement.isProUnlocked) {
+                    R.string.vault_ai_pro_active
+                } else {
+                    R.string.vault_ai_pro_badge
+                }
                 Text(
-                    text = if (uiState.entitlement.isProUnlocked) "PRO ACTIVE" else "PRO",
+                    text = stringResource(badgeRes),
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onPrimaryContainer,
                 )
             }
             Spacer(modifier = Modifier.height(4.dp))
             Text(
-                text = "Extract roaster, origin, process, roast date & starting grind microns from any bag photo.",
+                text = stringResource(R.string.vault_ai_subtitle),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onPrimaryContainer,
             )
@@ -293,7 +301,7 @@ private fun AiScannerControls(isScanning: Boolean, isProUnlocked: Boolean, actio
         Row(verticalAlignment = Alignment.CenterVertically) {
             CircularProgressIndicator(strokeWidth = 2.dp)
             Spacer(modifier = Modifier.width(10.dp))
-            Text("Scanning label with Gemini 2.5 Flash...")
+            Text(stringResource(R.string.vault_ai_scanning))
         }
         return
     }
@@ -304,13 +312,13 @@ private fun AiScannerControls(isScanning: Boolean, isProUnlocked: Boolean, actio
         ) {
             Icon(imageVector = Icons.Outlined.CameraAlt, contentDescription = null)
             Spacer(modifier = Modifier.width(6.dp))
-            Text("Scan Bag Photo")
+            Text(stringResource(R.string.vault_ai_scan_photo))
         }
         FilledTonalButton(
             onClick = { if (isProUnlocked) actions.onRunPreviewScan() else actions.onOpenPaywall() },
             modifier = Modifier.defaultMinSize(minHeight = 48.dp).testTag("btn_ai_preview_scan"),
         ) {
-            Text("Load Sample Scan")
+            Text(stringResource(R.string.vault_ai_sample_scan))
         }
     }
 }
@@ -332,7 +340,7 @@ private fun ScannedBagResultCard(
             Text(text = meta, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             if (scan.tastingNotes.isNotBlank()) {
                 Text(
-                    text = "Notes: ${scan.tastingNotes}",
+                    text = stringResource(R.string.vault_ai_notes_fmt, scan.tastingNotes),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.primary,
                 )
@@ -343,10 +351,10 @@ private fun ScannedBagResultCard(
                     onClick = onSave,
                     modifier = Modifier.defaultMinSize(minHeight = 48.dp).testTag("btn_save_scanned_bean"),
                 ) {
-                    Text("Save Bean to Vault")
+                    Text(stringResource(R.string.vault_ai_save_bean))
                 }
                 TextButton(onClick = onDismiss, modifier = Modifier.defaultMinSize(minHeight = 48.dp)) {
-                    Text("Dismiss")
+                    Text(stringResource(R.string.vault_ai_dismiss))
                 }
             }
         }
@@ -386,7 +394,12 @@ private fun BeanVaultCard(
                     overflow = TextOverflow.Ellipsis,
                 )
                 Text(
-                    text = "${ageDays}d off roast · ${bean.roastLevel.label} · Target ${bean.recommendedMicrons} µm",
+                    text = stringResource(
+                        R.string.vault_bean_meta_fmt,
+                        ageDays,
+                        bean.roastLevel.label,
+                        bean.recommendedMicrons,
+                    ),
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.primary,
                 )
@@ -395,7 +408,7 @@ private fun BeanVaultCard(
                 IconButton(onClick = onDelete, modifier = Modifier.defaultMinSize(minWidth = 48.dp, minHeight = 48.dp)) {
                     Icon(
                         imageVector = Icons.Outlined.DeleteOutline,
-                        contentDescription = "Delete ${bean.name}",
+                        contentDescription = stringResource(R.string.vault_cd_delete_bean_fmt, bean.name),
                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
@@ -427,12 +440,12 @@ private fun ExtractionTrendCard(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
-                    text = "HISTORICAL EY% TREND",
+                    text = stringResource(R.string.vault_trend_header),
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 if (!isProUnlocked) {
-                    TextButton(onClick = onOpenPaywall) { Text("Unlock Pro") }
+                    TextButton(onClick = onOpenPaywall) { Text(stringResource(R.string.vault_unlock_pro)) }
                 }
             }
             if (isProUnlocked && points.size >= 2) {
@@ -450,12 +463,9 @@ private fun ExtractionTrendCard(
                     drawPath(path, color = secondary, style = Stroke(width = 2.5.dp.toPx(), cap = StrokeCap.Round))
                 }
             } else {
+                val msgRes = if (isProUnlocked) R.string.vault_trend_need_two else R.string.vault_trend_pro_upsell
                 Text(
-                    text = if (isProUnlocked) {
-                        "Log at least 2 shots with TDS% to plot your extraction trend curve."
-                    } else {
-                        "Upgrade to ShotDial Pro to unlock historical EY% trend analytics & multi-bean archiving."
-                    },
+                    text = stringResource(msgRes),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -492,7 +502,7 @@ private fun ShotHistoryRow(shot: ShotLog, onDelete: () -> Unit) {
             IconButton(onClick = onDelete, modifier = Modifier.defaultMinSize(minWidth = 48.dp, minHeight = 48.dp)) {
                 Icon(
                     imageVector = Icons.Outlined.DeleteOutline,
-                    contentDescription = "Delete shot",
+                    contentDescription = stringResource(R.string.vault_cd_delete_shot),
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
@@ -517,7 +527,7 @@ private fun AddBeanDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Add Coffee Bean") },
+        title = { Text(stringResource(R.string.vault_dialog_add_bean_title)) },
         text = {
             Column(
                 modifier = Modifier.verticalScroll(rememberScrollState()),
@@ -526,24 +536,36 @@ private fun AddBeanDialog(
                 OutlinedTextField(
                     value = name,
                     onValueChange = { name = it },
-                    label = { Text("Bean / Lot Name*") },
+                    label = { Text(stringResource(R.string.vault_field_bean_name)) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth().testTag("input_bean_name"),
                 )
-                OutlinedTextField(value = roaster, onValueChange = { roaster = it }, label = { Text("Roaster") })
-                OutlinedTextField(value = origin, onValueChange = { origin = it }, label = { Text("Origin") })
-                OutlinedTextField(value = process, onValueChange = { process = it }, label = { Text("Process") })
+                OutlinedTextField(
+                    value = roaster,
+                    onValueChange = { roaster = it },
+                    label = { Text(stringResource(R.string.vault_field_roaster)) },
+                )
+                OutlinedTextField(
+                    value = origin,
+                    onValueChange = { origin = it },
+                    label = { Text(stringResource(R.string.vault_field_origin)) },
+                )
+                OutlinedTextField(
+                    value = process,
+                    onValueChange = { process = it },
+                    label = { Text(stringResource(R.string.vault_field_process)) },
+                )
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     OutlinedTextField(
                         value = daysAgo,
                         onValueChange = { daysAgo = it },
-                        label = { Text("Days") },
+                        label = { Text(stringResource(R.string.vault_field_days)) },
                         modifier = Modifier.weight(1f),
                     )
                     OutlinedTextField(
                         value = microns,
                         onValueChange = { microns = it },
-                        label = { Text("Target µm") },
+                        label = { Text(stringResource(R.string.vault_field_target_microns)) },
                         modifier = Modifier.weight(1f),
                     )
                 }
@@ -552,7 +574,11 @@ private fun AddBeanDialog(
                         FilterChip(selected = roast == level, onClick = { roast = level }, label = { Text(level.label) })
                     }
                 }
-                OutlinedTextField(value = notes, onValueChange = { notes = it }, label = { Text("Tasting Notes") })
+                OutlinedTextField(
+                    value = notes,
+                    onValueChange = { notes = it },
+                    label = { Text(stringResource(R.string.vault_field_notes)) },
+                )
             }
         },
         confirmButton = {
@@ -563,9 +589,9 @@ private fun AddBeanDialog(
                 enabled = name.isNotBlank(),
                 modifier = Modifier.testTag("btn_confirm_add_bean"),
             ) {
-                Text("Save")
+                Text(stringResource(R.string.vault_dialog_save))
             }
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.vault_dialog_cancel)) } },
     )
 }

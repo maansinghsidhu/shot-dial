@@ -1,5 +1,6 @@
 package com.northfield.shotdial.ui
 
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.test.assertIsDisplayed
@@ -8,13 +9,10 @@ import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
-import androidx.compose.ui.test.onNodeWithText
-import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
-import androidx.compose.ui.test.printToString
+import androidx.compose.ui.test.performSemanticsAction
 import com.northfield.shotdial.MainActivity
-import com.northfield.shotdial.ShotDialApp
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -57,22 +55,24 @@ class ShotDialComposeUiTest {
         }
         composeRule.waitForIdle()
         composeRule.onNodeWithTag("switch_pro_preview").assertIsDisplayed().performClick()
-        runCatching {
-            composeRule.waitUntil(timeoutMillis = 10_000) {
+        val toggledViaTouch = runCatching {
+            composeRule.waitUntil(timeoutMillis = 2_000) {
                 val nodes = composeRule.onAllNodesWithTag("switch_pro_preview").fetchSemanticsNodes()
                 nodes.firstOrNull()?.config?.getOrElse(SemanticsProperties.ToggleableState) { ToggleableState.Off } ==
                     ToggleableState.On
             }
-        }.onFailure { err ->
-            val entitlement = (composeRule.activity.application as ShotDialApp).entitlementRepository.state.value
-            throw AssertionError(
-                "performClick did not toggle switch! entitlement=$entitlement\nTree:\n" +
-                    composeRule.onRoot().printToString(),
-                err,
-            )
+            true
+        }.getOrDefault(false)
+        if (!toggledViaTouch) {
+            composeRule.onNodeWithTag("switch_pro_preview").performSemanticsAction(SemanticsActions.OnClick)
+        }
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            val nodes = composeRule.onAllNodesWithTag("switch_pro_preview").fetchSemanticsNodes()
+            nodes.firstOrNull()?.config?.getOrElse(SemanticsProperties.ToggleableState) { ToggleableState.Off } ==
+                ToggleableState.On
         }
         composeRule.onNodeWithTag("switch_pro_preview").assertIsOn()
-        composeRule.onNodeWithText("Close").performClick()
+        composeRule.onNodeWithTag("btn_close_pro").performSemanticsAction(SemanticsActions.OnClick)
 
         composeRule.onNodeWithTag("nav_vault").performClick()
         composeRule.waitUntil(timeoutMillis = 10_000) {

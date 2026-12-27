@@ -1,1 +1,1 @@
-v1.0.0 initial release: Precision shot timer, 2D extraction compass, grinder micron converter, and Quick Settings tile.
+v1.0.0 최초 출시: 정밀 샷 타이머, 2D 추출 컴퍼스, 그라인더 미크론 컨버터 및 퀵 설정 위젯 포함.

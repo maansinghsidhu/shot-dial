@@ -1,1 +1,1 @@
-Timer pro, micron macinino, bussola estrazione 2D e offline.
+Timer espresso pro, bussola d'estrazione 2D e convertitore micron offline.

@@ -192,7 +192,7 @@ private fun ProPillButton(isProUnlocked: Boolean, onClick: () -> Unit) {
             )
             Spacer(modifier = Modifier.width(6.dp))
             Text(
-                text = if (isProUnlocked) "PRO" else "GO PRO",
+                text = stringResource(if (isProUnlocked) R.string.badge_pro_active else R.string.badge_go_pro),
                 style = MaterialTheme.typography.labelMedium,
                 color = content,
             )

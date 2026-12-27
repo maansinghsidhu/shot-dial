@@ -1,13 +1,13 @@
-Master your coffee extraction with ShotDial, the ultimate darkroom-inspired baristalaboratory designed for precision espresso and pour-over enthusiasts. Whether dialing in a light roast single-origin or pulling classic ristrettos, ShotDial equips you with professional telemetry.
+Maîtrisez l'extraction de votre café avec ShotDial, le laboratoire de barista inspiré des chambres noires conçu pour les passionnés d'espresso et de méthodes douces de précision. Que vous régliez un single-origin à torréfaction claire ou un ristretto classique, ShotDial vous offre une télémétrie professionnelle.
 
-KEY FEATURES:
-- Precision Shot Timer: Multi-stage chronograph with haptic cues for pre-infusion, first drop, ramp, and total extraction time.
-- 2D Extraction Compass: Instantly diagnose over-extraction, under-extraction, channeling, and balance with the Barista Hustle extraction coordinate grid.
-- Grinder Micron Converter: Calibrate clicks to exact micron steps across legendary burrs including Comandante C40, 1Zpresso, Niche Zero, and DF64.
-- Degassing Curve & Freshness: Track roast dates and bean maturity curves for optimal extraction windows.
-- Quick Settings Tile & Glance Widget: Launch instant shot timers or view active bean data straight from your home screen.
-- Pro AI Bag Scanner: Scan coffee bag labels using Firebase AI Logic (Gemini 2.5) to instantly extract origin, roast profile, and starting grind recommendations.
-- Cloud Vault Sync: Securely sync your bean archive and extraction notes across devices via Firebase Auth and Cloud Firestore.
+FONCTIONNALITÉS CLÉS :
+- Minuteur de Shot de Précision : Chronographe multi-étapes avec retours haptiques pour la pré-infusion, la première goutte, la rampe et le temps total.
+- Boussole d'Extraction 2D : Diagnostiquez instantanément la sur-extraction, la sous-extraction et la canalisation via la grille Barista Hustle.
+- Convertisseur de Microns : Calibrez les clics en microns exacts pour les meules légendaires telles que Comandante C40, 1Zpresso, Niche Zero et DF64.
+- Courbe de Dégazage & Fraîcheur : Suivez les dates de torréfaction pour une extraction optimale.
+- Widget Quick Settings & Glance : Lancez des minuteurs ou consultez le grain actif directement depuis votre écran d'accueil.
+- Scanner IA Pro : Scannez les paquets de café via Firebase AI Logic (Gemini 2.5) pour extraire l'origine, le profil et la mouture.
+- Synchro Cloud Vault : Synchronisez votre coffre à grains et vos notes en toute sécurité via Firebase Auth et Cloud Firestore.
 
-PRIVACY & OFFLINE GUARANTEE:
-ShotDial works 100% offline with zero mandatory sign-up walls. Privacy policy: https://maansinghsidhu.github.io/northfield-software-ltd/privacy-policy.html#shot-dial
+GARANTIE HORS-LIGNE ET CONFIDENTIALITÉ :
+ShotDial fonctionne 100% hors-ligne sans inscription obligatoire. Politique de confidentialité : https://maansinghsidhu.github.io/northfield-software-ltd/privacy-policy.html#shot-dial

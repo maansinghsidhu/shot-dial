@@ -1,32 +1,138 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">ShotDial</string>
-    <string name="hud_subtitle">Estrazione Camera Chiara &amp; Lab Micron</string>
+    <string name="hud_subtitle">Laboratorio di Estrazione Darkroom &amp; Micron</string>
     <string name="qs_tile_label">Timer ShotDial</string>
     <string name="qs_tile_subtitle">Cronografo Espresso</string>
     <string name="widget_label">Caffè Attivo ShotDial</string>
-    <string name="widget_description">Mostra il caffè attivo, l\'età di torrefazione e l\'obiettivo in micron.</string>
-    <string name="shortcut_timer_short">Timer</string>
-    <string name="shortcut_timer_long">Avvia Timer Espresso</string>
+    <string name="widget_description">Mostra il tuo chicco attivo, età di torrefazione e target di macinatura calibrato in clic/micron.</string>
+    <string name="shortcut_timer_short">Timer Shot</string>
+    <string name="shortcut_timer_long">Avvia timer espresso istantaneo</string>
     <string name="shortcut_compass_short">Bussola EY</string>
-    <string name="shortcut_compass_long">Apri Bussola Estrazione 2D</string>
-
+    <string name="shortcut_compass_long">Apri Bussola di Estrazione 2D</string>
     <string name="nav_timer">Timer</string>
     <string name="nav_compass">Bussola</string>
-    <string name="nav_grinder">Macinino</string>
+    <string name="nav_grinder">Macinacaffè</string>
     <string name="nav_vault">Caveau</string>
-
     <string name="method_espresso">Espresso</string>
     <string name="method_pourover">Pour-Over</string>
-
-    <string name="btn_start_shot">Avvia</string>
+    <string name="btn_start_shot">Avvia Estrazione</string>
     <string name="btn_stop_shot">Ferma</string>
     <string name="btn_resume_shot">Riprendi</string>
-    <string name="btn_mark_first_drop">1° Goccia</string>
-    <string name="btn_next_pour">Prossima</string>
-    <string name="btn_reset">Reset</string>
-    <string name="btn_log_shot_and_compass">Salva &amp; Apri Bussola</string>
-
-    <string name="cd_pro_status">Stato Pro ShotDial</string>
-    <string name="cd_open_settings">Apri Impostazioni</string>
+    <string name="btn_mark_first_drop">Prima Goccia</string>
+    <string name="btn_next_pour">Prossimo Versamento</string>
+    <string name="btn_reset">Ripristina</string>
+    <string name="btn_log_shot_and_compass">Registra Shot &amp; Apri Bussola</string>
+    <string name="cd_pro_status">Stato ShotDial Pro</string>
+    <string name="cd_open_settings">Apri Preferenze Studio</string>
+    <string name="badge_pro_active">PRO</string>
+    <string name="badge_go_pro">PASSA A PRO</string>
+    <string name="timer_label_dose">DOSE</string>
+    <string name="timer_label_target_yield">RESA OBIETTIVO</string>
+    <string name="timer_label_temp">TEMP</string>
+    <string name="timer_pre_infusion_fmt">Pre-infusione: %1$s</string>
+    <string name="timer_first_drop_fmt">Prima goccia: %1$s</string>
+    <string name="compass_strong">FORTE</string>
+    <string name="compass_weak">DEBOLE</string>
+    <string name="compass_sour">ACIDO</string>
+    <string name="compass_bitter">AMARO</string>
+    <string name="compass_label_ey">RESA DI ESTRAZIONE</string>
+    <string name="compass_label_ratio">RAPPORTO DI ESTRAZIONE</string>
+    <string name="compass_label_tds">FORZA TDS</string>
+    <string name="compass_apply_micron_fmt">Applica %1$s µm al macinino attivo</string>
+    <string name="compass_formula" formatted="false">EY = (TDS% × Bevanda) / Dose</string>
+    <string name="compass_input_dose">Dose (g)</string>
+    <string name="compass_input_yield">Resa (g)</string>
+    <string name="compass_input_tds" formatted="false">TDS %</string>
+    <string name="compass_solve_btn">Calcola EY &amp; Traccia Bussola</string>
+    <string name="grinder_active_section">PROFILO MACINE ATTIVO</string>
+    <string name="grinder_degas_co2_fmt">%1$s · %2$d%% CO2</string>
+    <string name="grinder_compensate_degas_fmt">Compensa %1$s µm per età torrefazione</string>
+    <string name="grinder_clicks_fmt">%1$s clic</string>
+    <string name="grinder_particle_target_fmt">Target particelle %1$d µm</string>
+    <string name="grinder_translator_title">TRADUTTORE SCATTI MACINE</string>
+    <string name="grinder_translator_badge">1:1 Gratis · Matrice Pro</string>
+    <string name="grinder_translator_row_fmt">%1$s clic (%2$d µm)</string>
+    <string name="grinder_equivalent_fmt">Equivalente %1$s: %2$s clic (%3$d µm)</string>
+    <string name="grinder_unlock_matrix_btn">Sblocca Matrice Completa 6 Macinini (Pro)</string>
+    <string name="degas_header">DEGASSAMENTO CO2 &amp; FINESTRA OTTIMALE</string>
+    <string name="degas_day_fmt">Giorno %1$d (%2$s)</string>
+    <string name="degas_peak_fmt">Picco %1$s-%2$dd</string>
+    <string name="vault_beans_header_fmt">CAVEAU CAFFÈ (%1$d)</string>
+    <string name="vault_add_bean_btn">Aggiungi Chicco</string>
+    <string name="vault_export_header">ESPORTAZIONE &amp; STUDIO SOP</string>
+    <string name="vault_export_csv">Shots CSV</string>
+    <string name="vault_share_card">Scheda Ricetta</string>
+    <string name="vault_export_json">Backup JSON</string>
+    <string name="vault_import_json">Importa JSON</string>
+    <string name="vault_export_pdf_pro">PDF SOP Caffetteria</string>
+    <string name="vault_export_pdf_locked">PDF SOP (Pro)</string>
+    <string name="vault_logs_header_fmt">REGISTRO SHOT (%1$d)</string>
+    <string name="vault_no_shots_empty">Nessuno shot registrato. Estrai uno shot nel Timer per registrare la telemetria.</string>
+    <string name="vault_ai_title">Scanner IA Etichette (Gemini 2.5)</string>
+    <string name="vault_ai_pro_active">PRO ATTIVO</string>
+    <string name="vault_ai_pro_badge">PRO</string>
+    <string name="vault_ai_subtitle">Estrai torrefattore, origine, processo, data torrefazione e micron iniziali da qualsiasi foto.</string>
+    <string name="vault_ai_scanning">Scansione etichetta con Gemini 2.5 Flash...</string>
+    <string name="vault_ai_scan_photo">Scansiona Foto Pacchetto</string>
+    <string name="vault_ai_sample_scan">Carica Scansione di Esempio</string>
+    <string name="vault_ai_notes_fmt">Note: %1$s</string>
+    <string name="vault_ai_save_bean">Salva Chicco nel Caveau</string>
+    <string name="vault_ai_dismiss">Ignora</string>
+    <string name="vault_bean_meta_fmt">%1$dd dalla torrefazione · %2$s · Target %3$d µm</string>
+    <string name="vault_cd_delete_bean_fmt">Elimina %1$s</string>
+    <string name="vault_trend_header" formatted="false">TENDENZA STORICA EY%</string>
+    <string name="vault_unlock_pro">Sblocca Pro</string>
+    <string name="vault_trend_need_two" formatted="false">Registra almeno 2 shot con TDS% per tracciare la curva di tendenza.</string>
+    <string name="vault_trend_pro_upsell" formatted="false">Passa a ShotDial Pro per sbloccare l'analisi storica EY% e l'archiviazione multi-chicco.</string>
+    <string name="vault_cd_delete_shot">Elimina shot</string>
+    <string name="vault_dialog_add_bean_title">Aggiungi Chicco di Caffè</string>
+    <string name="vault_field_bean_name">Nome Chicco / Lotto*</string>
+    <string name="vault_field_roaster">Torrefattore</string>
+    <string name="vault_field_origin">Origine</string>
+    <string name="vault_field_process">Processo</string>
+    <string name="vault_field_days">Giorni</string>
+    <string name="vault_field_target_microns">Micron Target</string>
+    <string name="vault_field_notes">Note di Degustazione</string>
+    <string name="vault_dialog_save">Salva</string>
+    <string name="vault_dialog_cancel">Annulla</string>
+    <string name="pro_sheet_title">ShotDial Pro Studio</string>
+    <string name="pro_sheet_subtitle">Sblocca scanner IA etichette (Gemini 2.5), Cloud Vault, PDF SOP e matrice 6 macinini.</string>
+    <string name="pro_highlight_ocr">OCR IA Etichette &amp; Estrattore Origine/Macinatura</string>
+    <string name="pro_highlight_cloud">Cloud Vault Multi-Dispositivo via Tenant Auth &amp; Firestore</string>
+    <string name="pro_highlight_pdf">Fogli SOP di Estrazione Condivisibili per Caffetterie</string>
+    <string name="pro_highlight_analytics" formatted="false">Archivio illimitato chicchi &amp; grafici tendenza EY%</string>
+    <string name="pro_pending_notice">Il tuo acquisto Google Play è in attesa. Pro si sbloccherà alla conferma.</string>
+    <string name="pro_msg_play_unavailable">Google Play Billing non è disponibile su questo dispositivo/build.</string>
+    <string name="pro_msg_canceled">Acquisto annullato.</string>
+    <string name="pro_msg_restored">Vantaggi Pro ripristinati.</string>
+    <string name="pro_msg_none_found">Nessun acquisto ShotDial Pro attivo trovato.</string>
+    <string name="pro_msg_error">Impossibile elaborare la richiesta Google Play Billing.</string>
+    <string name="pro_plan_monthly">Studio Mensile</string>
+    <string name="pro_plan_yearly">Studio Annuale · MIGLIOR VALORE</string>
+    <string name="pro_plan_lifetime">Sblocco Torrefattore a Vita</string>
+    <string name="pro_btn_active">Attivo</string>
+    <string name="pro_btn_select">Seleziona</string>
+    <string name="pro_restore_btn">Ripristina Acquisti Google Play</string>
+    <string name="pro_preview_title">Modalità Anteprima Pro Offline</string>
+    <string name="pro_preview_subtitle">Prova gli strumenti Pro in locale senza connessione</string>
+    <string name="pro_close_btn">Chiudi</string>
+    <string name="settings_title">Preferenze Studio &amp; Cloud Vault</string>
+    <string name="settings_cloud_header">SINCRONIZZAZIONE CLOUD FACOLTATIVA</string>
+    <string name="settings_signed_in_fmt">Accesso effettuato: %1$s</string>
+    <string name="settings_offline_mode" formatted="false">Accesso non effettuato (modalità locale 100% offline attiva)</string>
+    <string name="settings_sign_in_google">Accedi con Google</string>
+    <string name="settings_syncing">Sincronizzazione...</string>
+    <string name="settings_sync_now">Sincronizza Caveau Ora</string>
+    <string name="settings_sign_out">Esci</string>
+    <string name="settings_appearance_header">ASPETTO</string>
+    <string name="settings_dynamic_title">Colore Dinamico Material You</string>
+    <string name="settings_dynamic_subtitle">Sostituisci tavolozza Darkroom Studio con i colori dello sfondo</string>
+    <string name="settings_haptics_title">Aptica di Transizione di Fase</string>
+    <string name="settings_haptics_subtitle">Impuls tattile a pre-infusione, prima goccia &amp; estrazione</string>
+    <string name="settings_privacy_policy">Informativa sulla Privacy (Northfield Software LTD)</string>
+    <string name="settings_done_btn">Fatto</string>
+    <string name="widget_header">SHOTDIAL // CHICCO ATTIVO</string>
+    <string name="widget_roast_days_fmt">TORR %1$dd</string>
+    <string name="widget_microns_fmt">%1$s µm</string>
 </resources>

@@ -1,1 +1,1 @@
-v1.0.0 initial release: Precision shot timer, 2D extraction compass, grinder micron converter, and Quick Settings tile.
+v1.0.0 ilk sürüm: Hassas shot zamanlayıcı, 2D ekstraksiyon pusulası, öğütücü mikron dönüştürücü ve Hızlı Ayarlar widget'ı.

@@ -30,9 +30,11 @@ import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import com.northfield.shotdial.R
 import com.northfield.shotdial.domain.model.ShotLog
 import java.util.Locale
 
@@ -207,13 +209,13 @@ private fun BoxScope.CompassCardinalOverlay(
     onResetZoom: () -> Unit,
 ) {
     Text(
-        text = "STRONG",
+        text = stringResource(R.string.compass_strong),
         style = MaterialTheme.typography.labelSmall,
         color = inkMuted,
         modifier = Modifier.align(Alignment.TopCenter).padding(top = 8.dp),
     )
     Text(
-        text = "WEAK",
+        text = stringResource(R.string.compass_weak),
         style = MaterialTheme.typography.labelSmall,
         color = inkMuted,
         modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 8.dp),
@@ -225,15 +227,15 @@ private fun BoxScope.CompassCardinalOverlay(
             .padding(horizontal = 8.dp),
         horizontalArrangement = Arrangement.SpaceBetween,
     ) {
-        Text("SOUR", style = MaterialTheme.typography.labelSmall, color = inkMuted)
-        Text("BITTER", style = MaterialTheme.typography.labelSmall, color = inkMuted)
+        Text(stringResource(R.string.compass_sour), style = MaterialTheme.typography.labelSmall, color = inkMuted)
+        Text(stringResource(R.string.compass_bitter), style = MaterialTheme.typography.labelSmall, color = inkMuted)
     }
     if (zoom > 1.05f) {
         TextButton(
             onClick = onResetZoom,
             modifier = Modifier.align(Alignment.TopEnd).padding(4.dp),
         ) {
-            Text("Reset", style = MaterialTheme.typography.labelSmall)
+            Text(stringResource(R.string.btn_reset), style = MaterialTheme.typography.labelSmall)
         }
     }
 }

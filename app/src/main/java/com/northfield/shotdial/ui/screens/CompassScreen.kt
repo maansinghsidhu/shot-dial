@@ -33,8 +33,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import com.northfield.shotdial.R
 import com.northfield.shotdial.ui.CompassUiState
 import com.northfield.shotdial.ui.ShotDialUiState
 import com.northfield.shotdial.ui.components.ExtractionCompassCanvas
@@ -82,17 +84,17 @@ private fun CompassMetricsRow(compass: CompassUiState) {
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         MetricSummaryBox(
-            label = "EXTRACTION YIELD",
+            label = stringResource(R.string.compass_label_ey),
             value = "${String.format(Locale.US, "%.2f", compass.eyPercent)}%",
             modifier = Modifier.weight(1f).testTag("ey_value_text"),
         )
         MetricSummaryBox(
-            label = "BREW RATIO",
+            label = stringResource(R.string.compass_label_ratio),
             value = "1:${String.format(Locale.US, "%.2f", compass.brewRatio)}",
             modifier = Modifier.weight(1f).testTag("ratio_value_text"),
         )
         MetricSummaryBox(
-            label = "STRENGTH TDS",
+            label = stringResource(R.string.compass_label_tds),
             value = "${String.format(Locale.US, "%.2f", compass.tdsPercent)}%",
             modifier = Modifier.weight(1f),
         )
@@ -137,7 +139,8 @@ private fun CompassAdviceCard(
                     Icon(imageVector = Icons.Outlined.Tune, contentDescription = null)
                     Spacer(modifier = Modifier.width(6.dp))
                     val sign = if (compass.advice.suggestedMicronDelta > 0) "+" else ""
-                    Text("Apply $sign${compass.advice.suggestedMicronDelta} µm to Active Grinder")
+                    val deltaText = "$sign${compass.advice.suggestedMicronDelta}"
+                    Text(stringResource(R.string.compass_apply_micron_fmt, deltaText))
                 }
             }
         }
@@ -167,7 +170,7 @@ private fun RefractometerSolverCard(
     ) {
         Column(modifier = Modifier.padding(14.dp)) {
             Text(
-                text = "EY = (TDS% × Beverage) / Dose",
+                text = stringResource(R.string.compass_formula),
                 style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -179,7 +182,7 @@ private fun RefractometerSolverCard(
                 OutlinedTextField(
                     value = doseText,
                     onValueChange = { doseText = it },
-                    label = { Text("Dose (g)") },
+                    label = { Text(stringResource(R.string.compass_input_dose)) },
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                     modifier = Modifier.weight(1f).testTag("input_dose_grams"),
@@ -187,7 +190,7 @@ private fun RefractometerSolverCard(
                 OutlinedTextField(
                     value = yieldText,
                     onValueChange = { yieldText = it },
-                    label = { Text("Yield (g)") },
+                    label = { Text(stringResource(R.string.compass_input_yield)) },
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                     modifier = Modifier.weight(1f).testTag("input_yield_grams"),
@@ -195,7 +198,7 @@ private fun RefractometerSolverCard(
                 OutlinedTextField(
                     value = tdsText,
                     onValueChange = { tdsText = it },
-                    label = { Text("TDS %") },
+                    label = { Text(stringResource(R.string.compass_input_tds)) },
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                     modifier = Modifier.weight(1f).testTag("input_tds_percent"),
@@ -214,7 +217,7 @@ private fun RefractometerSolverCard(
                     .defaultMinSize(minHeight = 48.dp)
                     .testTag("btn_solve_ey"),
             ) {
-                Text("Solve EY & Plot Compass")
+                Text(stringResource(R.string.compass_solve_btn))
             }
         }
     }

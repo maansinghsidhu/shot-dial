@@ -7,6 +7,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.glance.GlanceId
 import androidx.glance.GlanceModifier
+import androidx.glance.LocalContext
 import androidx.glance.action.actionStartActivity
 import androidx.glance.action.clickable
 import androidx.glance.appwidget.GlanceAppWidget
@@ -28,6 +29,7 @@ import androidx.glance.text.Text
 import androidx.glance.text.TextStyle
 import androidx.glance.unit.ColorProvider
 import com.northfield.shotdial.MainActivity
+import com.northfield.shotdial.R
 import com.northfield.shotdial.data.prefs.UserPreferencesStore
 import com.northfield.shotdial.data.prefs.WidgetSnapshot
 import java.util.Locale
@@ -80,6 +82,7 @@ private fun ActiveBeanWidgetContent(snapshot: WidgetSnapshot) {
 
 @Composable
 private fun WidgetHeaderRow(daysOffRoast: Int) {
+    val context = LocalContext.current
     val copperAccent = Color(0xFFE89272)
     val mintAccent = Color(0xFF82C2A3)
     Row(
@@ -87,7 +90,7 @@ private fun WidgetHeaderRow(daysOffRoast: Int) {
         verticalAlignment = Alignment.Vertical.CenterVertically,
     ) {
         Text(
-            text = "SHOTDIAL // ACTIVE BEAN",
+            text = context.getString(R.string.widget_header),
             style = TextStyle(
                 color = ColorProvider(copperAccent),
                 fontSize = 10.sp,
@@ -97,7 +100,7 @@ private fun WidgetHeaderRow(daysOffRoast: Int) {
         )
         Spacer(modifier = GlanceModifier.defaultWeight())
         Text(
-            text = "${daysOffRoast}d ROAST",
+            text = context.getString(R.string.widget_roast_days_fmt, daysOffRoast),
             style = TextStyle(
                 color = ColorProvider(mintAccent),
                 fontSize = 10.sp,
@@ -110,6 +113,7 @@ private fun WidgetHeaderRow(daysOffRoast: Int) {
 
 @Composable
 private fun WidgetGrinderCard(snapshot: WidgetSnapshot) {
+    val context = LocalContext.current
     val cardDark = Color(0xFF23201D)
     val copperAccent = Color(0xFFE89272)
     val creamInk = Color(0xFFF5EFE6)
@@ -130,7 +134,10 @@ private fun WidgetGrinderCard(snapshot: WidgetSnapshot) {
                 style = TextStyle(color = ColorProvider(mutedInk), fontSize = 11.sp),
             )
             Text(
-                text = "${String.format(Locale.US, "%.1f", snapshot.clickValue)} clicks",
+                text = context.getString(
+                    R.string.grinder_clicks_fmt,
+                    String.format(Locale.US, "%.1f", snapshot.clickValue),
+                ),
                 style = TextStyle(
                     color = ColorProvider(creamInk),
                     fontSize = 14.sp,
@@ -140,7 +147,7 @@ private fun WidgetGrinderCard(snapshot: WidgetSnapshot) {
             )
         }
         Text(
-            text = "${snapshot.microns} µm",
+            text = context.getString(R.string.widget_microns_fmt, snapshot.microns),
             style = TextStyle(
                 color = ColorProvider(copperAccent),
                 fontSize = 16.sp,
