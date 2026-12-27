@@ -269,7 +269,11 @@ private fun AiBagScannerCard(uiState: ShotDialUiState, actions: VaultActions) {
                 color = MaterialTheme.colorScheme.onPrimaryContainer,
             )
             Spacer(modifier = Modifier.height(10.dp))
-            AiScannerControls(isScanning = scanner.isScanning, isProUnlocked = uiState.entitlement.isProUnlocked, actions = actions)
+            AiScannerControls(
+                isScanning = scanner.isScanning,
+                isProUnlocked = uiState.entitlement.isProUnlocked,
+                actions = actions,
+            )
             scanner.errorMessage?.let { err ->
                 Spacer(modifier = Modifier.height(8.dp))
                 Text(text = err, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
@@ -527,9 +531,9 @@ private fun AddBeanDialog(
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth().testTag("input_bean_name"),
                 )
-                OutlinedTextField(value = roaster, onValueChange = { roaster = it }, label = { Text("Roaster") }, singleLine = true)
-                OutlinedTextField(value = origin, onValueChange = { origin = it }, label = { Text("Origin") }, singleLine = true)
-                OutlinedTextField(value = process, onValueChange = { process = it }, label = { Text("Process") }, singleLine = true)
+                OutlinedTextField(value = roaster, onValueChange = { roaster = it }, label = { Text("Roaster") })
+                OutlinedTextField(value = origin, onValueChange = { origin = it }, label = { Text("Origin") })
+                OutlinedTextField(value = process, onValueChange = { process = it }, label = { Text("Process") })
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     OutlinedTextField(
                         value = daysAgo,
