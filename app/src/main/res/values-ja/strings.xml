@@ -57,7 +57,7 @@
     <string name="grinder_unlock_matrix_btn">6グラインダーマトリックスを解放 (Pro)</string>
     <string name="degas_header">CO2 脱ガス &amp; 最適な抽出ウィンドウ</string>
     <string name="degas_day_fmt">%1$d 日目 (%2$s)</string>
-    <string name="degas_peak_fmt">ピーク %1$s-%2$d日</string>
+    <string name="degas_peak_fmt">ピーク %1$d-%2$d日</string>
     <string name="vault_beans_header_fmt">ビーンボルト (%1$d)</string>
     <string name="vault_add_bean_btn">豆を追加</string>
     <string name="vault_export_header">エクスポート &amp; SOP スタジオ</string>
@@ -134,5 +134,5 @@
     <string name="settings_done_btn">完了</string>
     <string name="widget_header">SHOTDIAL // アクティブ豆</string>
     <string name="widget_roast_days_fmt">焙煎 %1$d日</string>
-    <string name="widget_microns_fmt">%1$s µm</string>
+    <string name="widget_microns_fmt">%1$d µm</string>
 </resources>

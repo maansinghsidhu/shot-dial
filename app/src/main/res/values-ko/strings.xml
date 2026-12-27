@@ -57,7 +57,7 @@
     <string name="grinder_unlock_matrix_btn">전체 6개 그라인더 매트릭스 잠금 해제 (Pro)</string>
     <string name="degas_header">CO2 디개싱 &amp; 최적 추출 구간</string>
     <string name="degas_day_fmt">%1$d일차 (%2$s)</string>
-    <string name="degas_peak_fmt">피크 %1$s-%2$d일</string>
+    <string name="degas_peak_fmt">피크 %1$d-%2$d일</string>
     <string name="vault_beans_header_fmt">원두 볼트 (%1$d)</string>
     <string name="vault_add_bean_btn">원두 추가</string>
     <string name="vault_export_header">내보내기 &amp; SOP 스튜디오</string>
@@ -134,5 +134,5 @@
     <string name="settings_done_btn">완료</string>
     <string name="widget_header">SHOTDIAL // 활성 원두</string>
     <string name="widget_roast_days_fmt">로스팅 %1$d일</string>
-    <string name="widget_microns_fmt">%1$s µm</string>
+    <string name="widget_microns_fmt">%1$d µm</string>
 </resources>

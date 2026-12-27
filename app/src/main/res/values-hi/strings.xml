@@ -57,7 +57,7 @@
     <string name="grinder_unlock_matrix_btn">पूर्ण 6-ग्राइंडर मैट्रिक्स अनलॉक करें (प्रो)</string>
     <string name="degas_header">CO2 डीगासिंग &amp; पीक विंडो</string>
     <string name="degas_day_fmt">दिन %1$d (%2$s)</string>
-    <string name="degas_peak_fmt">पीक %1$s-%2$dd</string>
+    <string name="degas_peak_fmt">पीक %1$d-%2$dd</string>
     <string name="vault_beans_header_fmt">बीन वॉल्ट (%1$d)</string>
     <string name="vault_add_bean_btn">बीन जोड़ें</string>
     <string name="vault_export_header">निर्यात &amp; SOP स्टूडियो</string>
@@ -134,5 +134,5 @@
     <string name="settings_done_btn">हो गया</string>
     <string name="widget_header">SHOTDIAL // सक्रिय बीन</string>
     <string name="widget_roast_days_fmt">रोस्ट %1$dd</string>
-    <string name="widget_microns_fmt">%1$s µm</string>
+    <string name="widget_microns_fmt">%1$d µm</string>
 </resources>

@@ -57,7 +57,7 @@
     <string name="grinder_unlock_matrix_btn">Sblocca Matrice Completa 6 Macinini (Pro)</string>
     <string name="degas_header">DEGASSAMENTO CO2 &amp; FINESTRA OTTIMALE</string>
     <string name="degas_day_fmt">Giorno %1$d (%2$s)</string>
-    <string name="degas_peak_fmt">Picco %1$s-%2$dd</string>
+    <string name="degas_peak_fmt">Picco %1$d-%2$dd</string>
     <string name="vault_beans_header_fmt">CAVEAU CAFFÈ (%1$d)</string>
     <string name="vault_add_bean_btn">Aggiungi Chicco</string>
     <string name="vault_export_header">ESPORTAZIONE &amp; STUDIO SOP</string>
@@ -84,7 +84,7 @@
     <string name="vault_trend_header" formatted="false">TENDENZA STORICA EY%</string>
     <string name="vault_unlock_pro">Sblocca Pro</string>
     <string name="vault_trend_need_two" formatted="false">Registra almeno 2 shot con TDS% per tracciare la curva di tendenza.</string>
-    <string name="vault_trend_pro_upsell" formatted="false">Passa a ShotDial Pro per sbloccare l'analisi storica EY% e l'archiviazione multi-chicco.</string>
+    <string name="vault_trend_pro_upsell" formatted="false">Passa a ShotDial Pro per sbloccare l\\'analisi storica EY% e l\\'archiviazione multi-chicco.</string>
     <string name="vault_cd_delete_shot">Elimina shot</string>
     <string name="vault_dialog_add_bean_title">Aggiungi Chicco di Caffè</string>
     <string name="vault_field_bean_name">Nome Chicco / Lotto*</string>
@@ -134,5 +134,5 @@
     <string name="settings_done_btn">Fatto</string>
     <string name="widget_header">SHOTDIAL // CHICCO ATTIVO</string>
     <string name="widget_roast_days_fmt">TORR %1$dd</string>
-    <string name="widget_microns_fmt">%1$s µm</string>
+    <string name="widget_microns_fmt">%1$d µm</string>
 </resources>

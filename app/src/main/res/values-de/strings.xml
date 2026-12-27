@@ -57,7 +57,7 @@
     <string name="grinder_unlock_matrix_btn">Vollständige 6-Mühlen-Matrix freischalten (Pro)</string>
     <string name="degas_header">CO2-ENTGASUNG &amp; OPTIMALES FENSTER</string>
     <string name="degas_day_fmt">Tag %1$d (%2$s)</string>
-    <string name="degas_peak_fmt">Peak %1$s-%2$dd</string>
+    <string name="degas_peak_fmt">Peak %1$d-%2$dd</string>
     <string name="vault_beans_header_fmt">BOHNENTRESOR (%1$d)</string>
     <string name="vault_add_bean_btn">Bohne hinzufügen</string>
     <string name="vault_export_header">EXPORT &amp; SOP STUDIO</string>
@@ -134,5 +134,5 @@
     <string name="settings_done_btn">Fertig</string>
     <string name="widget_header">SHOTDIAL // AKTIVE BOHNE</string>
     <string name="widget_roast_days_fmt">RÖSTUNG %1$dd</string>
-    <string name="widget_microns_fmt">%1$s µm</string>
+    <string name="widget_microns_fmt">%1$d µm</string>
 </resources>

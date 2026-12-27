@@ -57,7 +57,7 @@
     <string name="grinder_unlock_matrix_btn">فتح مصفوفة المطاحن الست الكاملة (Pro)</string>
     <string name="degas_header">تغريز CO2 &amp; نافذة الاستخلاص المثالية</string>
     <string name="degas_day_fmt">اليوم %1$d (%2$s)</string>
-    <string name="degas_peak_fmt">ذروة %1$s-%2$dd</string>
+    <string name="degas_peak_fmt">ذروة %1$d-%2$dd</string>
     <string name="vault_beans_header_fmt">خزنة حبوب القهوة (%1$d)</string>
     <string name="vault_add_bean_btn">إضافة حبوب</string>
     <string name="vault_export_header">التصدير &amp; استوديو SOP</string>
@@ -134,5 +134,5 @@
     <string name="settings_done_btn">تم</string>
     <string name="widget_header">SHOTDIAL // الحبوب النشطة</string>
     <string name="widget_roast_days_fmt">تحميص %1$dd</string>
-    <string name="widget_microns_fmt">%1$s µm</string>
+    <string name="widget_microns_fmt">%1$d µm</string>
 </resources>

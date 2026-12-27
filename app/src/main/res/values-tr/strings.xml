@@ -22,11 +22,11 @@
     <string name="btn_mark_first_drop">İlk Damla</string>
     <string name="btn_next_pour">Sonraki Döküş</string>
     <string name="btn_reset">Sıfırla</string>
-    <string name="btn_log_shot_and_compass">Shot'u Kaydet &amp; Pusulayı Aç</string>
+    <string name="btn_log_shot_and_compass">Shot\\'u Kaydet &amp; Pusulayı Aç</string>
     <string name="cd_pro_status">ShotDial Pro Durumu</string>
     <string name="cd_open_settings">Stüdyo Tercihlerini Aç</string>
     <string name="badge_pro_active">PRO</string>
-    <string name="badge_go_pro">PRO'YA GEÇ</string>
+    <string name="badge_go_pro">PRO\\'YA GEÇ</string>
     <string name="timer_label_dose">DOZ</string>
     <string name="timer_label_target_yield">HEDEF VERİM</string>
     <string name="timer_label_temp">SICAKLIK</string>
@@ -44,7 +44,7 @@
     <string name="compass_input_dose">Doz (g)</string>
     <string name="compass_input_yield">Verim (g)</string>
     <string name="compass_input_tds" formatted="false">TDS %</string>
-    <string name="compass_solve_btn">EY'yi Çöz &amp; Pusulayı Çiz</string>
+    <string name="compass_solve_btn">EY\\'yi Çöz &amp; Pusulayı Çiz</string>
     <string name="grinder_active_section">AKTİF BIÇAK PROFİLİ</string>
     <string name="grinder_degas_co2_fmt">%1$s · %2$d%% CO2</string>
     <string name="grinder_compensate_degas_fmt">Kavurma Yaşı İçin %1$s µm Telafi Et</string>
@@ -57,11 +57,11 @@
     <string name="grinder_unlock_matrix_btn">Tam 6 Öğütücü Matrisini Aç (Pro)</string>
     <string name="degas_header">CO2 GAZ ATIMI &amp; İDEAL PENCERE</string>
     <string name="degas_day_fmt">Gün %1$d (%2$s)</string>
-    <string name="degas_peak_fmt">Tepe %1$s-%2$dd</string>
+    <string name="degas_peak_fmt">Tepe %1$d-%2$dd</string>
     <string name="vault_beans_header_fmt">ÇEKİRDEK KASASI (%1$d)</string>
     <string name="vault_add_bean_btn">Çekirdek Ekle</string>
     <string name="vault_export_header">DIŞA AKTARIM &amp; SOP STÜDYOSU</string>
-    <string name="vault_export_csv">CSV Shot'ları</string>
+    <string name="vault_export_csv">CSV Shot\\'ları</string>
     <string name="vault_share_card">Reçete Kartı</string>
     <string name="vault_export_json">Yedek JSON</string>
     <string name="vault_import_json">JSON İçe Aktar</string>
@@ -82,10 +82,10 @@
     <string name="vault_bean_meta_fmt">Kavurmadan %1$dd · %2$s · Hedef %3$d µm</string>
     <string name="vault_cd_delete_bean_fmt">%1$s sil</string>
     <string name="vault_trend_header" formatted="false">GEÇMİŞ EY% EĞİLİMİ</string>
-    <string name="vault_unlock_pro">Pro'yu Aç</string>
+    <string name="vault_unlock_pro">Pro\\'yu Aç</string>
     <string name="vault_trend_need_two" formatted="false">Ekstraksiyon eğrisi grafiği için TDS% içeren en az 2 shot kaydedin.</string>
-    <string name="vault_trend_pro_upsell" formatted="false">Geçmiş EY% analitiği ve çoklu çekirdek arşivlemenin kilidini açmak için ShotDial Pro'ya yükseltin.</string>
-    <string name="vault_cd_delete_shot">Shot'u sil</string>
+    <string name="vault_trend_pro_upsell" formatted="false">Geçmiş EY% analitiği ve çoklu çekirdek arşivlemenin kilidini açmak için ShotDial Pro\\'ya yükseltin.</string>
+    <string name="vault_cd_delete_shot">Shot\\'u sil</string>
     <string name="vault_dialog_add_bean_title">Kahve Çekirdeği Ekle</string>
     <string name="vault_field_bean_name">Çekirdek / Parti Adı*</string>
     <string name="vault_field_roaster">Kavurucu</string>
@@ -97,13 +97,13 @@
     <string name="vault_dialog_save">Kaydet</string>
     <string name="vault_dialog_cancel">İptal</string>
     <string name="pro_sheet_title">ShotDial Pro Stüdyo</string>
-    <string name="pro_sheet_subtitle">Yapay zeka etiket tarayıcı (Gemini 2.5), bulut kasa senkronizasyonu, kafe SOP PDF'leri ve 6'lı öğütücü matrisinin kilidini açın.</string>
+    <string name="pro_sheet_subtitle">Yapay zeka etiket tarayıcı (Gemini 2.5), bulut kasa senkronizasyonu, kafe SOP PDF\\'leri ve 6\\'lı öğütücü matrisinin kilidini açın.</string>
     <string name="pro_highlight_ocr">Yapay Zeka Kahve Paketi OCR &amp; Menşe/Öğütme Çıkarıcı</string>
     <string name="pro_highlight_cloud">Tenant Auth &amp; Firestore ile Çoklu Cihaz Bulut Kasası</string>
     <string name="pro_highlight_pdf">Paylaşılabilir Kafe Sınıfı PDF Demleme SOP Sayfaları</string>
     <string name="pro_highlight_analytics" formatted="false">Sınırsız Çekirdek Arşivi &amp; Geçmiş EY% Trend Grafikleri</string>
     <string name="pro_pending_notice">Google Play satın alımınız onay bekliyor. Onaylandığında Pro otomatik olarak açılır.</string>
-    <string name="pro_msg_play_unavailable">Google Play Faturalandırma bu cihazda/build'de kullanılamıyor.</string>
+    <string name="pro_msg_play_unavailable">Google Play Faturalandırma bu cihazda/build\\'de kullanılamıyor.</string>
     <string name="pro_msg_canceled">Satın alım iptal edildi.</string>
     <string name="pro_msg_restored">Pro hakları geri yüklendi.</string>
     <string name="pro_msg_none_found">Aktif ShotDial Pro satın alımı bulunamadı.</string>
@@ -134,5 +134,5 @@
     <string name="settings_done_btn">Bitti</string>
     <string name="widget_header">SHOTDIAL // AKTİF ÇEKİRDEK</string>
     <string name="widget_roast_days_fmt">KAVURMA %1$dd</string>
-    <string name="widget_microns_fmt">%1$s µm</string>
+    <string name="widget_microns_fmt">%1$d µm</string>
 </resources>

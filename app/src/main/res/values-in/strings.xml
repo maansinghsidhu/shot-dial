@@ -57,7 +57,7 @@
     <string name="grinder_unlock_matrix_btn">Buka Matriks 6 Grinder Penuh (Pro)</string>
     <string name="degas_header">DEGASING CO2 &amp; JENDELA OPTIMAL</string>
     <string name="degas_day_fmt">Hari %1$d (%2$s)</string>
-    <string name="degas_peak_fmt">Puncak %1$s-%2$dd</string>
+    <string name="degas_peak_fmt">Puncak %1$d-%2$dd</string>
     <string name="vault_beans_header_fmt">BRANKAS BIJI (%1$d)</string>
     <string name="vault_add_bean_btn">Tambah Biji Kopi</string>
     <string name="vault_export_header">EKSPOR &amp; STUDIO SOP</string>
@@ -134,5 +134,5 @@
     <string name="settings_done_btn">Selesai</string>
     <string name="widget_header">SHOTDIAL // BIJI AKTIF</string>
     <string name="widget_roast_days_fmt">ROAST %1$dd</string>
-    <string name="widget_microns_fmt">%1$s µm</string>
+    <string name="widget_microns_fmt">%1$d µm</string>
 </resources>
