@@ -21,6 +21,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -76,7 +77,6 @@ fun ShotDialRoot(viewModel: ShotDialViewModel) {
         Scaffold(
             modifier = Modifier.fillMaxSize().semantics { testTagsAsResourceId = true },
             contentWindowInsets = WindowInsets.safeDrawing,
-            snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
         ) { innerPadding ->
             Column(modifier = Modifier.fillMaxSize().padding(innerPadding)) {
                 TelemetryHudHeader(
@@ -95,6 +95,10 @@ fun ShotDialRoot(viewModel: ShotDialViewModel) {
                         viewModel = viewModel,
                         ioLaunchers = ioLaunchers,
                         context = context,
+                    )
+                    SnackbarHost(
+                        hostState = snackbarHostState,
+                        modifier = Modifier.align(Alignment.BottomCenter),
                     )
                 }
                 CircularDialDock(selectedStation = uiState.station, onSelectStation = viewModel::selectStation)
