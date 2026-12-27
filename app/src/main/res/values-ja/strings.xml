@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ShotDial</string>
+    <string name="hud_subtitle">ダークルーム抽出 ＆ ミクロンラボ</string>
+    <string name="qs_tile_label">ShotDial タイマー</string>
+    <string name="qs_tile_subtitle">エスプレッソタイマー</string>
+    <string name="widget_label">アクティブ豆 ShotDial</string>
+    <string name="widget_description">現在使用中のコーヒー豆、焙煎経過日数、µmダイヤル目標を表示します。</string>
+    <string name="shortcut_timer_short">タイマー</string>
+    <string name="shortcut_timer_long">エスプレッソタイマーを開始</string>
+    <string name="shortcut_compass_short">EYコンパス</string>
+    <string name="shortcut_compass_long">2D抽出コンパスを開く</string>
+
+    <string name="nav_timer">タイマー</string>
+    <string name="nav_compass">コンパス</string>
+    <string name="nav_grinder">グラインダー</string>
+    <string name="nav_vault">セルト</string>
+
+    <string name="method_espresso">エスプレッソ</string>
+    <string name="method_pourover">ドリップ</string>
+
+    <string name="btn_start_shot">抽出開始</string>
+    <string name="btn_stop_shot">停止</string>
+    <string name="btn_resume_shot">再開</string>
+    <string name="btn_mark_first_drop">最初の一滴</string>
+    <string name="btn_next_pour">次へ</string>
+    <string name="btn_reset">リセット</string>
+    <string name="btn_log_shot_and_compass">記録してコンパスを開く</string>
+
+    <string name="cd_pro_status">ShotDial Pro ステータス</string>
+    <string name="cd_open_settings">設定を開く</string>
+</resources>

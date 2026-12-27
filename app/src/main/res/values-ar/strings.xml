@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ShotDial</string>
+    <string name="hud_subtitle">استخلاص غرفة التصاميم ومختبر الميكرون</string>
+    <string name="qs_tile_label">مؤقت ShotDial</string>
+    <string name="qs_tile_subtitle">ساعة إيقاف الإسبريسو</string>
+    <string name="widget_label">حبوب القهوة النشطة ShotDial</string>
+    <string name="widget_description">يعرض حبوب القهوة النشطة، وعمر التحميص، وهدف الميكرون للطاحونة.</string>
+    <string name="shortcut_timer_short">المؤقت</string>
+    <string name="shortcut_timer_long">بدء مؤقت الإسبريسو</string>
+    <string name="shortcut_compass_short">بوصلة EY</string>
+    <string name="shortcut_compass_long">فتح بوصلة الاستخلاص ثنائية الأبعاد</string>
+
+    <string name="nav_timer">المؤقت</string>
+    <string name="nav_compass">البوصلة</string>
+    <string name="nav_grinder">الطاحونة</string>
+    <string name="nav_vault">الخزنة</string>
+
+    <string name="method_espresso">إسبريسو</string>
+    <string name="method_pourover">بور أوفر</string>
+
+    <string name="btn_start_shot">بدء الاستخلاص</string>
+    <string name="btn_stop_shot">إيقاف</string>
+    <string name="btn_resume_shot">استئناف</string>
+    <string name="btn_mark_first_drop">القطرة الأولى</string>
+    <string name="btn_next_pour">الصبة التالية</string>
+    <string name="btn_reset">إعادة ضبط</string>
+    <string name="btn_log_shot_and_compass">حفظ وفتح البوصلة</string>
+
+    <string name="cd_pro_status">حالة ShotDial Pro</string>
+    <string name="cd_open_settings">فتح الإعدادات</string>
+</resources>

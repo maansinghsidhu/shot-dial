@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ShotDial</string>
+    <string name="hud_subtitle">Dunkelkammer-Extraktion &amp; Mikron-Labor</string>
+    <string name="qs_tile_label">ShotDial Timer</string>
+    <string name="qs_tile_subtitle">Espresso-Stoppuhr</string>
+    <string name="widget_label">Aktiver ShotDial-Kaffee</string>
+    <string name="widget_description">Zeigt Ihren aktiven Kaffee, Röstalter und kalibriertes Mikron-Ziel.</string>
+    <string name="shortcut_timer_short">Stoppuhr</string>
+    <string name="shortcut_timer_long">Espresso-Stoppuhr starten</string>
+    <string name="shortcut_compass_short">EY-Kompass</string>
+    <string name="shortcut_compass_long">2D-Extraktionskompass öffnen</string>
+
+    <string name="nav_timer">Timer</string>
+    <string name="nav_compass">Kompass</string>
+    <string name="nav_grinder">Mühle</string>
+    <string name="nav_vault">Tresor</string>
+
+    <string name="method_espresso">Espresso</string>
+    <string name="method_pourover">Filterkaffee</string>
+
+    <string name="btn_start_shot">Starten</string>
+    <string name="btn_stop_shot">Stoppen</string>
+    <string name="btn_resume_shot">Fortsetzen</string>
+    <string name="btn_mark_first_drop">1. Tropfen</string>
+    <string name="btn_next_pour">Nächster Guss</string>
+    <string name="btn_reset">Zurücksetzen</string>
+    <string name="btn_log_shot_and_compass">Speichern &amp; Kompass öffnen</string>
+
+    <string name="cd_pro_status">ShotDial Pro-Status</string>
+    <string name="cd_open_settings">Einstellungen öffnen</string>
+</resources>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ShotDial</string>
+    <string name="hud_subtitle">다크룸 추출 및 미크론 연구소</string>
+    <string name="qs_tile_label">ShotDial 타이머</string>
+    <string name="qs_tile_subtitle">에스프레소 크로노그래프</string>
+    <string name="widget_label">활성 원두 ShotDial</string>
+    <string name="widget_description">현재 사용 중인 원두, 로스팅 경과일 및 그라인더 미크론 목표를 표시합니다.</string>
+    <string name="shortcut_timer_short">타이머</string>
+    <string name="shortcut_timer_long">에스프레소 타이머 시작</string>
+    <string name="shortcut_compass_short">EY 컴퍼스</string>
+    <string name="shortcut_compass_long">2D 추출 컴퍼스 열기</string>
+
+    <string name="nav_timer">타이머</string>
+    <string name="nav_compass">컴퍼스</string>
+    <string name="nav_grinder">그라인더</string>
+    <string name="nav_vault">보관함</string>
+
+    <string name="method_espresso">에스프레소</string>
+    <string name="method_pourover">푸어오버</string>
+
+    <string name="btn_start_shot">추출 시작</string>
+    <string name="btn_stop_shot">정지</string>
+    <string name="btn_resume_shot">재개</string>
+    <string name="btn_mark_first_drop">첫 방울</string>
+    <string name="btn_next_pour">다음 붓기</string>
+    <string name="btn_reset">초기화</string>
+    <string name="btn_log_shot_and_compass">저장 및 컴퍼스 열기</string>
+
+    <string name="cd_pro_status">ShotDial Pro 상태</string>
+    <string name="cd_open_settings">설정 열기</string>
+</resources>

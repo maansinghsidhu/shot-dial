@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ShotDial</string>
+    <string name="hud_subtitle">Karanlık Oda Ekstraksiyonu &amp; Mikron Laboratuvarı</string>
+    <string name="qs_tile_label">ShotDial Zamanlayıcı</string>
+    <string name="qs_tile_subtitle">Espresso Kronometresi</string>
+    <string name="widget_label">Aktif ShotDial Kahvesi</string>
+    <string name="widget_description">Aktif kahve çekirdeğinizi, kavurma yaşını ve öğütücü mikron hedefini gösterir.</string>
+    <string name="shortcut_timer_short">Zamanlayıcı</string>
+    <string name="shortcut_timer_long">Espresso Zamanlayıcısını Başlat</string>
+    <string name="shortcut_compass_short">EY Pusulası</string>
+    <string name="shortcut_compass_long">2D Ekstraksiyon Pusulasını Aç</string>
+
+    <string name="nav_timer">Zamanlayıcı</string>
+    <string name="nav_compass">Pusula</string>
+    <string name="nav_grinder">Öğütücü</string>
+    <string name="nav_vault">Kasa</string>
+
+    <string name="method_espresso">Espresso</string>
+    <string name="method_pourover">Pour-Over</string>
+
+    <string name="btn_start_shot">Başlat</string>
+    <string name="btn_stop_shot">Durdur</string>
+    <string name="btn_resume_shot">Devam Et</string>
+    <string name="btn_mark_first_drop">1. Damla</string>
+    <string name="btn_next_pour">Sonraki Döküş</string>
+    <string name="btn_reset">Sıfırla</string>
+    <string name="btn_log_shot_and_compass">Kaydet &amp; Pusulayı Aç</string>
+
+    <string name="cd_pro_status">ShotDial Pro Durumu</string>
+    <string name="cd_open_settings">Tercihleri Aç</string>
+</resources>

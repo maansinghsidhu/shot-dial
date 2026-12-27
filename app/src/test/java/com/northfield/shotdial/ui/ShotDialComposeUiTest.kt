@@ -1,0 +1,43 @@
+package com.northfield.shotdial.ui
+
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import com.northfield.shotdial.MainActivity
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+
+@RunWith(RobolectricTestRunner::class)
+class ShotDialComposeUiTest {
+
+    @get:Rule
+    val composeRule = createAndroidComposeRule<MainActivity>()
+
+    @Test
+    fun `cold start lands on timer hud and navigates across compass grinder and vault`() {
+        composeRule.onNodeWithTag("shot_timer_dial_canvas").assertIsDisplayed()
+        composeRule.onNodeWithTag("btn_timer_toggle").performClick()
+        composeRule.onNodeWithTag("btn_log_shot").performClick()
+
+        composeRule.onNodeWithTag("extraction_compass_canvas").assertIsDisplayed()
+        composeRule.onNodeWithTag("ey_value_text").assertIsDisplayed()
+
+        composeRule.onNodeWithTag("nav_grinder").performClick()
+        composeRule.onNodeWithTag("btn_click_plus").assertIsDisplayed()
+        composeRule.onNodeWithTag("btn_click_plus").performClick()
+        composeRule.onNodeWithTag("grinder_microns_text").assertIsDisplayed()
+
+        composeRule.onNodeWithTag("btn_open_pro").performClick()
+        composeRule.onNodeWithTag("switch_pro_preview").performClick()
+        composeRule.onNodeWithText("Close").performClick()
+
+        composeRule.onNodeWithTag("nav_vault").performClick()
+        composeRule.onNodeWithTag("btn_ai_preview_scan").performClick()
+        composeRule.onNodeWithTag("ai_scan_result_card").assertIsDisplayed()
+        composeRule.onNodeWithTag("btn_save_scanned_bean").performClick()
+    }
+}

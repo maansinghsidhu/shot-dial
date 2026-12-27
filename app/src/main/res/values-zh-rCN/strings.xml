@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ShotDial</string>
+    <string name="hud_subtitle">暗室萃取与微米实验室</string>
+    <string name="qs_tile_label">ShotDial 计时器</string>
+    <string name="qs_tile_subtitle">意式浓缩秒表</string>
+    <string name="widget_label">ShotDial 激活咖啡豆</string>
+    <string name="widget_description">显示您当前使用的咖啡豆、烘焙天数及磨豆机微米刻度目标。</string>
+    <string name="shortcut_timer_short">计时器</string>
+    <string name="shortcut_timer_long">启动意式浓缩计时器</string>
+    <string name="shortcut_compass_short">EY 指南针</string>
+    <string name="shortcut_compass_long">打开 2D 萃取指南针</string>
+
+    <string name="nav_timer">计时器</string>
+    <string name="nav_compass">指南针</string>
+    <string name="nav_grinder">磨豆机</string>
+    <string name="nav_vault">豆仓</string>
+
+    <string name="method_espresso">意式浓缩</string>
+    <string name="method_pourover">手冲咖啡</string>
+
+    <string name="btn_start_shot">开始萃取</string>
+    <string name="btn_stop_shot">停止</string>
+    <string name="btn_resume_shot">恢复</string>
+    <string name="btn_mark_first_drop">第一滴</string>
+    <string name="btn_next_pour">下一步</string>
+    <string name="btn_reset">重置</string>
+    <string name="btn_log_shot_and_compass">保存并打开指南针</string>
+
+    <string name="cd_pro_status">ShotDial Pro 状态</string>
+    <string name="cd_open_settings">打开设置</string>
+</resources>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ShotDial</string>
+    <string name="hud_subtitle">Extracción en Cuarto Oscuro y Laboratorio de Micras</string>
+    <string name="qs_tile_label">Temporizador ShotDial</string>
+    <string name="qs_tile_subtitle">Cronógrafo de Espresso</string>
+    <string name="widget_label">Grano Activo ShotDial</string>
+    <string name="widget_description">Muestra tu grano de café activo, tueste y objetivo de micras del molino.</string>
+    <string name="shortcut_timer_short">Cronómetro</string>
+    <string name="shortcut_timer_long">Iniciar Cronómetro de Espresso</string>
+    <string name="shortcut_compass_short">Brújula EY</string>
+    <string name="shortcut_compass_long">Abrir Brújula de Extracción 2D</string>
+
+    <string name="nav_timer">Cronómetro</string>
+    <string name="nav_compass">Brújula</string>
+    <string name="nav_grinder">Molino</string>
+    <string name="nav_vault">Bóveda</string>
+
+    <string name="method_espresso">Espresso</string>
+    <string name="method_pourover">Vertido</string>
+
+    <string name="btn_start_shot">Iniciar</string>
+    <string name="btn_stop_shot">Parar</string>
+    <string name="btn_resume_shot">Reanudar</string>
+    <string name="btn_mark_first_drop">1ra Gota</string>
+    <string name="btn_next_pour">Siguiente</string>
+    <string name="btn_reset">Reiniciar</string>
+    <string name="btn_log_shot_and_compass">Guardar y Abrir Brújula</string>
+
+    <string name="cd_pro_status">Estado Pro ShotDial</string>
+    <string name="cd_open_settings">Abrir Preferencias</string>
+</resources>

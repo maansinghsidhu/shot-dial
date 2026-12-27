@@ -1,0 +1,157 @@
+package com.northfield.shotdial.ui
+
+import android.app.Activity
+import android.content.Context
+import androidx.room.Room
+import androidx.test.core.app.ApplicationProvider
+import com.northfield.shotdial.data.ai.BagLabelScannerRepository
+import com.northfield.shotdial.data.billing.EntitlementRepository
+import com.northfield.shotdial.data.export.PdfSopExporter
+import com.northfield.shotdial.data.local.ShotDialDatabase
+import com.northfield.shotdial.data.prefs.UserPreferencesStore
+import com.northfield.shotdial.data.repository.ShotDialRepository
+import com.northfield.shotdial.data.sync.CloudSyncRepository
+import com.northfield.shotdial.domain.model.AppTier
+import com.northfield.shotdial.domain.model.BillingMessage
+import com.northfield.shotdial.domain.model.BillingPlan
+import com.northfield.shotdial.domain.model.BrewMethod
+import com.northfield.shotdial.domain.model.EntitlementState
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.test.StandardTestDispatcher
+import kotlinx.coroutines.test.advanceUntilIdle
+import kotlinx.coroutines.test.resetMain
+import kotlinx.coroutines.test.runTest
+import kotlinx.coroutines.test.setMain
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertTrue
+import org.junit.Before
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+
+@OptIn(ExperimentalCoroutinesApi::class)
+@RunWith(RobolectricTestRunner::class)
+class ShotDialViewModelAndRepoTest {
+
+    private val testDispatcher = StandardTestDispatcher()
+    private lateinit var context: Context
+    private lateinit var db: ShotDialDatabase
+    private lateinit var entitlementRepo: FakeEntitlementRepository
+    private lateinit var viewModel: ShotDialViewModel
+
+    @Before
+    fun setup() {
+        Dispatchers.setMain(testDispatcher)
+        context = ApplicationProvider.getApplicationContext()
+        db = Room.inMemoryDatabaseBuilder(context, ShotDialDatabase::class.java)
+            .allowMainThreadQueries()
+            .build()
+        val prefs = UserPreferencesStore(context)
+        val repo = ShotDialRepository(context, db.shotDialDao(), prefs)
+        entitlementRepo = FakeEntitlementRepository()
+        val scanner = BagLabelScannerRepository(context)
+        val sync = CloudSyncRepository(context, prefs)
+        val pdf = PdfSopExporter(context)
+        viewModel = ShotDialViewModel(
+            repository = repo,
+            prefsStore = prefs,
+            entitlementRepository = entitlementRepo,
+            scannerRepository = scanner,
+            cloudSyncRepository = sync,
+            pdfSopExporter = pdf,
+            nowProvider = { 1_750_000_000_000L },
+        )
+    }
+
+    @After
+    fun tearDown() {
+        db.close()
+        Dispatchers.resetMain()
+    }
+
+    @Test
+    fun `seed data populates beans and grinders and logging shot transitions to compass`() = runTest {
+        advanceUntilIdle()
+        val initial = viewModel.uiState.first { it.beans.isNotEmpty() && it.grinders.isNotEmpty() }
+        assertEquals(3, initial.beans.size)
+        assertEquals(6, initial.grinders.size)
+
+        viewModel.setBrewMethod(BrewMethod.POUR_OVER)
+        advanceUntilIdle()
+        assertEquals(BrewMethod.POUR_OVER, viewModel.uiState.value.preferences.activeMethod)
+
+        viewModel.logCurrentShotAndOpenCompass(tdsOverride = 1.40, rating = 5, notes = "Crisp floral")
+        advanceUntilIdle()
+
+        val afterLog = viewModel.uiState.value
+        assertEquals(HudStation.COMPASS, afterLog.station)
+        assertEquals(3, afterLog.shots.size)
+        assertTrue(afterLog.compass.eyPercent > 20.0)
+    }
+
+    @Test
+    fun `pro gate blocks preview bag scan until pro preview enabled`() = runTest {
+        advanceUntilIdle()
+        viewModel.uiState.first { it.beans.isNotEmpty() }
+
+        viewModel.runPreviewBagScan()
+        assertTrue(viewModel.uiState.value.showPaywallSheet)
+
+        viewModel.closePaywall()
+        viewModel.setPreviewProEnabled(true)
+        advanceUntilIdle()
+        assertTrue(viewModel.uiState.value.entitlement.isProUnlocked)
+
+        viewModel.runPreviewBagScan()
+        val scanned = viewModel.uiState.value.bagScanner.lastScan
+        assertNotNull(scanned)
+        assertTrue(scanned!!.isOfflineFallback)
+
+        viewModel.saveScannedBagToVault(scanned)
+        advanceUntilIdle()
+        assertEquals(4, viewModel.uiState.value.beans.size)
+    }
+
+    @Test
+    fun `pending purchase does not unlock pro prematurely`() {
+        entitlementRepo.emitPending()
+        assertTrue(entitlementRepo.state.value.isPendingPurchase)
+        assertFalse(entitlementRepo.state.value.isProUnlocked)
+    }
+
+    private class FakeEntitlementRepository : EntitlementRepository {
+        private val _state = MutableStateFlow(EntitlementState())
+        override val state: StateFlow<EntitlementState> = _state
+
+        override fun start() = Unit
+        override fun refreshPurchases() = Unit
+        override fun restorePurchases() = Unit
+        override fun launchPurchase(activity: Activity, plan: BillingPlan) = Unit
+        override fun clearMessage() {
+            _state.value = _state.value.copy(message = BillingMessage.NONE)
+        }
+        override fun destroy() = Unit
+
+        override suspend fun setPreviewProEnabled(enabled: Boolean) {
+            _state.value = _state.value.copy(
+                tier = if (enabled) AppTier.PRO else AppTier.FREE,
+                isPreviewProEnabled = enabled,
+            )
+        }
+
+        fun emitPending() {
+            _state.value = _state.value.copy(
+                tier = AppTier.FREE,
+                isPendingPurchase = true,
+                message = BillingMessage.PENDING_PURCHASE,
+            )
+        }
+    }
+}

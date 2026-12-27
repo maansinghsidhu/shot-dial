@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ShotDial</string>
+    <string name="hud_subtitle">Extraction Chambre Noire &amp; Laboratoire Microns</string>
+    <string name="qs_tile_label">Chronomètre ShotDial</string>
+    <string name="qs_tile_subtitle">Chronomètre d\'Espresso</string>
+    <string name="widget_label">Café Actif ShotDial</string>
+    <string name="widget_description">Affiche votre café actif, l\'âge de torréfaction et la cible de microns.</string>
+    <string name="shortcut_timer_short">Chronomètre</string>
+    <string name="shortcut_timer_long">Démarrer le Chrono d\'Espresso</string>
+    <string name="shortcut_compass_short">Boussole EY</string>
+    <string name="shortcut_compass_long">Ouvrir la Boussole d\'Extraction 2D</string>
+
+    <string name="nav_timer">Chrono</string>
+    <string name="nav_compass">Boussole</string>
+    <string name="nav_grinder">Moulin</string>
+    <string name="nav_vault">Coffre</string>
+
+    <string name="method_espresso">Espresso</string>
+    <string name="method_pourover">Café Filtre</string>
+
+    <string name="btn_start_shot">Démarrer</string>
+    <string name="btn_stop_shot">Arrêter</string>
+    <string name="btn_resume_shot">Reprendre</string>
+    <string name="btn_mark_first_drop">1ère Goutte</string>
+    <string name="btn_next_pour">Verser Suiv.</string>
+    <string name="btn_reset">Réinitialiser</string>
+    <string name="btn_log_shot_and_compass">Enregistrer &amp; Ouvrir Boussole</string>
+
+    <string name="cd_pro_status">Statut Pro ShotDial</string>
+    <string name="cd_open_settings">Ouvrir Préférences</string>
+</resources>

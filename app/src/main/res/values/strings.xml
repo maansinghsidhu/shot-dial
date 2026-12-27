@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ShotDial</string>
+    <string name="hud_subtitle">Darkroom Extraction &amp; Micron Lab</string>
+    <string name="qs_tile_label">ShotDial Timer</string>
+    <string name="qs_tile_subtitle">Espresso Chronograph</string>
+    <string name="widget_label">ShotDial Active Bean</string>
+    <string name="widget_description">Shows your active coffee bean, roast age, and calibrated grinder click/micron target.</string>
+    <string name="shortcut_timer_short">Shot Timer</string>
+    <string name="shortcut_timer_long">Launch Instant Espresso Shot Timer</string>
+    <string name="shortcut_compass_short">EY Compass</string>
+    <string name="shortcut_compass_long">Open 2D Extraction Compass</string>
+
+    <string name="nav_timer">Timer</string>
+    <string name="nav_compass">Compass</string>
+    <string name="nav_grinder">Grinder</string>
+    <string name="nav_vault">Vault</string>
+
+    <string name="method_espresso">Espresso</string>
+    <string name="method_pourover">Pour-Over</string>
+
+    <string name="btn_start_shot">Start Pull</string>
+    <string name="btn_stop_shot">Stop</string>
+    <string name="btn_resume_shot">Resume</string>
+    <string name="btn_mark_first_drop">First Drop</string>
+    <string name="btn_next_pour">Next Pour</string>
+    <string name="btn_reset">Reset</string>
+    <string name="btn_log_shot_and_compass">Log Shot &amp; Open Compass</string>
+
+    <string name="cd_pro_status">ShotDial Pro Status</string>
+    <string name="cd_open_settings">Open Studio Preferences</string>
+</resources>

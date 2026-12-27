@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ShotDial</string>
+    <string name="hud_subtitle">Ekstraksi Darkroom &amp; Laboratorium Mikron</string>
+    <string name="qs_tile_label">Timer ShotDial</string>
+    <string name="qs_tile_subtitle">Kronograf Espresso</string>
+    <string name="widget_label">Biji Kopi Aktif ShotDial</string>
+    <string name="widget_description">Menampilkan biji kopi aktif, usia sangrai, dan target mikron grinder Anda.</string>
+    <string name="shortcut_timer_short">Timer</string>
+    <string name="shortcut_timer_long">Mulai Timer Espresso</string>
+    <string name="shortcut_compass_short">Kompas EY</string>
+    <string name="shortcut_compass_long">Buka Kompas Ekstraksi 2D</string>
+
+    <string name="nav_timer">Timer</string>
+    <string name="nav_compass">Kompas</string>
+    <string name="nav_grinder">Grinder</string>
+    <string name="nav_vault">Vault</string>
+
+    <string name="method_espresso">Espresso</string>
+    <string name="method_pourover">Pour-Over</string>
+
+    <string name="btn_start_shot">Mulai</string>
+    <string name="btn_stop_shot">Berhenti</string>
+    <string name="btn_resume_shot">Lanjutkan</string>
+    <string name="btn_mark_first_drop">Tetes 1</string>
+    <string name="btn_next_pour">Tuang Berikutnya</string>
+    <string name="btn_reset">Reset</string>
+    <string name="btn_log_shot_and_compass">Simpan &amp; Buka Kompas</string>
+
+    <string name="cd_pro_status">Status Pro ShotDial</string>
+    <string name="cd_open_settings">Buka Pengaturan</string>
+</resources>

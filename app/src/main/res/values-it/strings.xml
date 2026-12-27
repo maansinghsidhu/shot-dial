@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ShotDial</string>
+    <string name="hud_subtitle">Estrazione Camera Chiara &amp; Lab Micron</string>
+    <string name="qs_tile_label">Timer ShotDial</string>
+    <string name="qs_tile_subtitle">Cronografo Espresso</string>
+    <string name="widget_label">Caffè Attivo ShotDial</string>
+    <string name="widget_description">Mostra il caffè attivo, l\'età di torrefazione e l\'obiettivo in micron.</string>
+    <string name="shortcut_timer_short">Timer</string>
+    <string name="shortcut_timer_long">Avvia Timer Espresso</string>
+    <string name="shortcut_compass_short">Bussola EY</string>
+    <string name="shortcut_compass_long">Apri Bussola Estrazione 2D</string>
+
+    <string name="nav_timer">Timer</string>
+    <string name="nav_compass">Bussola</string>
+    <string name="nav_grinder">Macinino</string>
+    <string name="nav_vault">Caveau</string>
+
+    <string name="method_espresso">Espresso</string>
+    <string name="method_pourover">Pour-Over</string>
+
+    <string name="btn_start_shot">Avvia</string>
+    <string name="btn_stop_shot">Ferma</string>
+    <string name="btn_resume_shot">Riprendi</string>
+    <string name="btn_mark_first_drop">1° Goccia</string>
+    <string name="btn_next_pour">Prossima</string>
+    <string name="btn_reset">Reset</string>
+    <string name="btn_log_shot_and_compass">Salva &amp; Apri Bussola</string>
+
+    <string name="cd_pro_status">Stato Pro ShotDial</string>
+    <string name="cd_open_settings">Apri Impostazioni</string>
+</resources>

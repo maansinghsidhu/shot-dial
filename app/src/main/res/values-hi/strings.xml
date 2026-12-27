@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ShotDial</string>
+    <string name="hud_subtitle">डार्करूम निष्कर्षण और micron लैब</string>
+    <string name="qs_tile_label">ShotDial 타이머</string>
+    <string name="qs_tile_subtitle">Espresso क्रोनograph</string>
+    <string name="widget_label">ShotDial एक्टिव बीन</string>
+    <string name="widget_description">आपकी सक्रिय कॉफी बीन, रोस्ट आयु और कैलिब्रेटेड ग्रinder micron लक्ष्य प्रदर्शित करता है।</string>
+    <string name="shortcut_timer_short">टाइमर</string>
+    <string name="shortcut_timer_long">Espresso शॉट timer शुरू करें</string>
+    <string name="shortcut_compass_short">EY Compass</string>
+    <string name="shortcut_compass_long">2D निष्कर्षण compass खोलें</string>
+
+    <string name="nav_timer">टाइमर</string>
+    <string name="nav_compass">Compass</string>
+    <string name="nav_grinder">ग्रinder</string>
+    <string name="nav_vault">वॉल्ट</string>
+
+    <string name="method_espresso">Espresso</string>
+    <string name="method_pourover">Pour-Over</string>
+
+    <string name="btn_start_shot">शुरू करें</string>
+    <string name="btn_stop_shot">रोकें</string>
+    <string name="btn_resume_shot">फिर से शुरू</string>
+    <string name="btn_mark_first_drop">पहली बूंद</string>
+    <string name="btn_next_pour">अगला</string>
+    <string name="btn_reset">रीसेट</string>
+    <string name="btn_log_shot_and_compass">सहेजें और Compass खोलें</string>
+
+    <string name="cd_pro_status">ShotDial Pro स्थिति</string>
+    <string name="cd_open_settings">सेटिंग्स खोलें</string>
+</resources>
