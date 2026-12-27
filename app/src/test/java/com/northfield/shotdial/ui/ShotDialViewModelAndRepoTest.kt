@@ -2,6 +2,9 @@ package com.northfield.shotdial.ui
 
 import android.app.Activity
 import android.content.Context
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.ViewModelStore
 import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
 import com.northfield.shotdial.data.ai.BagLabelScannerRepository
@@ -16,15 +19,10 @@ import com.northfield.shotdial.domain.model.BillingMessage
 import com.northfield.shotdial.domain.model.BillingPlan
 import com.northfield.shotdial.domain.model.BrewMethod
 import com.northfield.shotdial.domain.model.EntitlementState
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
-import kotlinx.coroutines.test.UnconfinedTestDispatcher
-import kotlinx.coroutines.test.resetMain
-import kotlinx.coroutines.test.setMain
 import kotlinx.coroutines.withTimeout
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -36,19 +34,17 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 
-@OptIn(ExperimentalCoroutinesApi::class)
 @RunWith(RobolectricTestRunner::class)
 class ShotDialViewModelAndRepoTest {
 
-    private val testDispatcher = UnconfinedTestDispatcher()
     private lateinit var context: Context
     private lateinit var db: ShotDialDatabase
     private lateinit var entitlementRepo: FakeEntitlementRepository
+    private lateinit var viewModelStore: ViewModelStore
     private lateinit var viewModel: ShotDialViewModel
 
     @Before
     fun setup() {
-        Dispatchers.setMain(testDispatcher)
         context = ApplicationProvider.getApplicationContext()
         db = Room.inMemoryDatabaseBuilder(context, ShotDialDatabase::class.java)
             .allowMainThreadQueries()
@@ -59,21 +55,28 @@ class ShotDialViewModelAndRepoTest {
         val scanner = BagLabelScannerRepository(context)
         val sync = CloudSyncRepository(context, prefs)
         val pdf = PdfSopExporter(context)
-        viewModel = ShotDialViewModel(
-            repository = repo,
-            prefsStore = prefs,
-            entitlementRepository = entitlementRepo,
-            scannerRepository = scanner,
-            cloudSyncRepository = sync,
-            pdfSopExporter = pdf,
-            nowProvider = { 1_750_000_000_000L },
-        )
+        viewModelStore = ViewModelStore()
+        val factory = object : ViewModelProvider.Factory {
+            @Suppress("UNCHECKED_CAST")
+            override fun <T : ViewModel> create(modelClass: Class<T>): T {
+                return ShotDialViewModel(
+                    repository = repo,
+                    prefsStore = prefs,
+                    entitlementRepository = entitlementRepo,
+                    scannerRepository = scanner,
+                    cloudSyncRepository = sync,
+                    pdfSopExporter = pdf,
+                    nowProvider = { 1_750_000_000_000L },
+                ) as T
+            }
+        }
+        viewModel = ViewModelProvider(viewModelStore, factory)[ShotDialViewModel::class.java]
     }
 
     @After
     fun tearDown() {
+        viewModelStore.clear()
         db.close()
-        Dispatchers.resetMain()
     }
 
     @Test
@@ -106,7 +109,10 @@ class ShotDialViewModelAndRepoTest {
         }
 
         viewModel.runPreviewBagScan()
-        assertTrue(viewModel.uiState.value.showPaywallSheet)
+        val paywallShown = withTimeout(10_000) {
+            viewModel.uiState.first { it.showPaywallSheet }
+        }
+        assertTrue(paywallShown.showPaywallSheet)
 
         viewModel.closePaywall()
         viewModel.setPreviewProEnabled(true)
@@ -116,7 +122,10 @@ class ShotDialViewModelAndRepoTest {
         assertTrue(unlocked.entitlement.isProUnlocked)
 
         viewModel.runPreviewBagScan()
-        val scanned = viewModel.uiState.value.bagScanner.lastScan
+        val scanState = withTimeout(10_000) {
+            viewModel.uiState.first { it.bagScanner.lastScan != null }
+        }
+        val scanned = scanState.bagScanner.lastScan
         assertNotNull(scanned)
         assertTrue(scanned!!.isOfflineFallback)
 

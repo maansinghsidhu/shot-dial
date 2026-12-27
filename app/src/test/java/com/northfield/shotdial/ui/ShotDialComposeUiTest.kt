@@ -54,7 +54,8 @@ class ShotDialComposeUiTest {
 
         composeRule.onNodeWithTag("nav_vault").performClick()
         composeRule.waitUntil(timeoutMillis = 10_000) {
-            composeRule.onAllNodesWithTag("btn_ai_preview_scan").fetchSemanticsNodes().isNotEmpty()
+            composeRule.onAllNodesWithText("PRO ACTIVE").fetchSemanticsNodes().isNotEmpty() &&
+                composeRule.onAllNodesWithTag("btn_ai_preview_scan").fetchSemanticsNodes().isNotEmpty()
         }
         composeRule.onNodeWithTag("btn_ai_preview_scan").performScrollTo().performClick()
         composeRule.waitUntil(timeoutMillis = 10_000) {
