@@ -197,7 +197,7 @@ private fun GrinderDialCard(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Column {
+                Column(modifier = Modifier.weight(1f).padding(end = 8.dp)) {
                     val clicksText = String.format(Locale.US, "%.1f", grinder.currentClick)
                     Text(
                         text = stringResource(R.string.grinder_clicks_fmt, clicksText),
@@ -227,10 +227,12 @@ private fun GrinderDialCard(
                 }
             }
             Spacer(modifier = Modifier.height(8.dp))
+            val minClick = minOf(grinder.minClick, grinder.maxClick)
+            val maxClick = maxOf(grinder.minClick, grinder.maxClick).coerceAtLeast(minClick + 1f)
             Slider(
-                value = grinder.currentClick.coerceIn(grinder.minClick, grinder.maxClick),
+                value = grinder.currentClick.coerceIn(minClick, maxClick),
                 onValueChange = onSetClickExact,
-                valueRange = grinder.minClick..grinder.maxClick,
+                valueRange = minClick..maxClick,
                 modifier = Modifier.fillMaxWidth().testTag("grinder_click_slider"),
             )
         }
@@ -263,6 +265,7 @@ private fun CrossGrinderTranslatorCard(
                     text = stringResource(R.string.grinder_translator_title),
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.weight(1f).padding(end = 8.dp),
                 )
                 if (!uiState.entitlement.isProUnlocked) {
                     Text(

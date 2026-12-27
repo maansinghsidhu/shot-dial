@@ -28,10 +28,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
@@ -152,14 +153,21 @@ private fun RefractometerSolverCard(
     compass: CompassUiState,
     onUpdateMetrics: (Double, Double, Double) -> Unit,
 ) {
-    var doseText by remember { mutableStateOf(String.format(Locale.US, "%.1f", compass.doseGrams)) }
-    var yieldText by remember { mutableStateOf(String.format(Locale.US, "%.1f", compass.yieldGrams)) }
-    var tdsText by remember { mutableStateOf(String.format(Locale.US, "%.2f", compass.tdsPercent)) }
+    var doseText by rememberSaveable { mutableStateOf(String.format(Locale.US, "%.1f", compass.doseGrams)) }
+    var yieldText by rememberSaveable { mutableStateOf(String.format(Locale.US, "%.1f", compass.yieldGrams)) }
+    var tdsText by rememberSaveable { mutableStateOf(String.format(Locale.US, "%.2f", compass.tdsPercent)) }
+    var lastMetricKey by rememberSaveable {
+        mutableStateOf("${compass.doseGrams}:${compass.yieldGrams}:${compass.tdsPercent}")
+    }
 
     LaunchedEffect(compass.doseGrams, compass.yieldGrams, compass.tdsPercent) {
-        doseText = String.format(Locale.US, "%.1f", compass.doseGrams)
-        yieldText = String.format(Locale.US, "%.1f", compass.yieldGrams)
-        tdsText = String.format(Locale.US, "%.2f", compass.tdsPercent)
+        val nextKey = "${compass.doseGrams}:${compass.yieldGrams}:${compass.tdsPercent}"
+        if (nextKey != lastMetricKey) {
+            lastMetricKey = nextKey
+            doseText = String.format(Locale.US, "%.1f", compass.doseGrams)
+            yieldText = String.format(Locale.US, "%.1f", compass.yieldGrams)
+            tdsText = String.format(Locale.US, "%.2f", compass.tdsPercent)
+        }
     }
 
     Surface(
@@ -175,35 +183,14 @@ private fun RefractometerSolverCard(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Spacer(modifier = Modifier.height(8.dp))
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                OutlinedTextField(
-                    value = doseText,
-                    onValueChange = { doseText = it },
-                    label = { Text(stringResource(R.string.compass_input_dose)) },
-                    singleLine = true,
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                    modifier = Modifier.weight(1f).testTag("input_dose_grams"),
-                )
-                OutlinedTextField(
-                    value = yieldText,
-                    onValueChange = { yieldText = it },
-                    label = { Text(stringResource(R.string.compass_input_yield)) },
-                    singleLine = true,
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                    modifier = Modifier.weight(1f).testTag("input_yield_grams"),
-                )
-                OutlinedTextField(
-                    value = tdsText,
-                    onValueChange = { tdsText = it },
-                    label = { Text(stringResource(R.string.compass_input_tds)) },
-                    singleLine = true,
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                    modifier = Modifier.weight(1f).testTag("input_tds_percent"),
-                )
-            }
+            SolverInputsGrid(
+                doseText = doseText,
+                yieldText = yieldText,
+                tdsText = tdsText,
+                onDoseChange = { doseText = it },
+                onYieldChange = { yieldText = it },
+                onTdsChange = { tdsText = it },
+            )
             Spacer(modifier = Modifier.height(10.dp))
             Button(
                 onClick = {
@@ -221,6 +208,91 @@ private fun RefractometerSolverCard(
             }
         }
     }
+}
+
+@Composable
+private fun SolverInputsGrid(
+    doseText: String,
+    yieldText: String,
+    tdsText: String,
+    onDoseChange: (String) -> Unit,
+    onYieldChange: (String) -> Unit,
+    onTdsChange: (String) -> Unit,
+) {
+    val isLargeFont = LocalDensity.current.fontScale > 1.2f
+    if (isLargeFont) {
+        Column(
+            modifier = Modifier.fillMaxWidth(),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            SolverNumberField(
+                value = doseText,
+                onValueChange = onDoseChange,
+                labelRes = R.string.compass_input_dose,
+                tag = "input_dose_grams",
+                modifier = Modifier.fillMaxWidth(),
+            )
+            SolverNumberField(
+                value = yieldText,
+                onValueChange = onYieldChange,
+                labelRes = R.string.compass_input_yield,
+                tag = "input_yield_grams",
+                modifier = Modifier.fillMaxWidth(),
+            )
+            SolverNumberField(
+                value = tdsText,
+                onValueChange = onTdsChange,
+                labelRes = R.string.compass_input_tds,
+                tag = "input_tds_percent",
+                modifier = Modifier.fillMaxWidth(),
+            )
+        }
+    } else {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            SolverNumberField(
+                value = doseText,
+                onValueChange = onDoseChange,
+                labelRes = R.string.compass_input_dose,
+                tag = "input_dose_grams",
+                modifier = Modifier.weight(1f),
+            )
+            SolverNumberField(
+                value = yieldText,
+                onValueChange = onYieldChange,
+                labelRes = R.string.compass_input_yield,
+                tag = "input_yield_grams",
+                modifier = Modifier.weight(1f),
+            )
+            SolverNumberField(
+                value = tdsText,
+                onValueChange = onTdsChange,
+                labelRes = R.string.compass_input_tds,
+                tag = "input_tds_percent",
+                modifier = Modifier.weight(1f),
+            )
+        }
+    }
+}
+
+@Composable
+private fun SolverNumberField(
+    value: String,
+    onValueChange: (String) -> Unit,
+    labelRes: Int,
+    tag: String,
+    modifier: Modifier = Modifier,
+) {
+    OutlinedTextField(
+        value = value,
+        onValueChange = onValueChange,
+        label = { Text(stringResource(labelRes)) },
+        singleLine = true,
+        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+        modifier = modifier.testTag(tag),
+    )
 }
 
 @Composable

@@ -1,0 +1,43 @@
+appId: com.northfield.shotdial
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible:
+      id: "shot_timer_dial_canvas"
+    timeout: 15000
+- assertVisible:
+    id: "timer_elapsed_text"
+- tapOn:
+    id: "method_espresso"
+- tapOn:
+    id: "btn_timer_toggle"
+- waitForAnimationToEnd
+- tapOn:
+    id: "btn_timer_mark"
+- tapOn:
+    id: "btn_timer_toggle"
+- takeScreenshot: "01_timer_hud"
+- scrollUntilVisible:
+    element:
+      id: "btn_log_shot"
+    direction: DOWN
+    timeout: 10000
+- tapOn:
+    id: "btn_log_shot"
+- extendedWaitUntil:
+    visible:
+      id: "extraction_compass_canvas"
+    timeout: 10000
+- assertVisible:
+    id: "ey_value_text"
+- assertVisible:
+    id: "ratio_value_text"
+- scrollUntilVisible:
+    element:
+      id: "btn_solve_ey"
+    direction: DOWN
+    timeout: 15000
+- tapOn:
+    id: "btn_solve_ey"
+- takeScreenshot: "02_ey_compass"

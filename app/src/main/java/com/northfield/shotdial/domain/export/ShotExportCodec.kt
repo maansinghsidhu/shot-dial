@@ -22,7 +22,7 @@ object ShotExportCodec {
     }
 
     fun sanitizeCsvCell(raw: String): String {
-        val trimmedStart = raw.trimStart { it == ' ' }
+        val trimmedStart = raw.trimStart { it.isWhitespace() || it == '\r' || it == '\n' }
         val neutralized = if (isFormulaTrigger(trimmedStart, raw)) "'$raw" else raw
 
         val needsQuotes = neutralized.contains(',') ||
@@ -39,7 +39,10 @@ object ShotExportCodec {
     private fun isFormulaTrigger(trimmedStart: String, raw: String): Boolean {
         val firstTrimmed = trimmedStart.firstOrNull()
         val firstRaw = raw.firstOrNull()
-        return firstTrimmed in setOf('=', '+', '-', '@') || firstRaw == '\t' || firstRaw == '\r'
+        return firstTrimmed in setOf('=', '+', '-', '@', '|') ||
+            firstRaw == '\t' ||
+            firstRaw == '\r' ||
+            firstRaw == '\n'
     }
 
     fun exportShotsToCsv(
@@ -145,7 +148,13 @@ object ShotExportCodec {
             require(parsed.shots.size <= MAX_SHOTS) { "Backup exceeds $MAX_SHOTS shots limit." }
             parsed.copy(
                 beans = parsed.beans.filter { it.id.isNotBlank() && it.name.isNotBlank() },
-                grinders = parsed.grinders.filter { it.id.isNotBlank() && it.name.isNotBlank() },
+                grinders = parsed.grinders
+                    .filter { it.id.isNotBlank() && it.name.isNotBlank() && it.micronsPerClick > 0f }
+                    .map { g ->
+                        val minC = minOf(g.minClick, g.maxClick)
+                        val maxC = maxOf(g.minClick, g.maxClick).coerceAtLeast(minC + 1f)
+                        g.copy(minClick = minC, maxClick = maxC, currentClick = g.currentClick.coerceIn(minC, maxC))
+                    },
                 shots = parsed.shots.filter { it.id.isNotBlank() && it.doseGrams > 0.0 },
             )
         }

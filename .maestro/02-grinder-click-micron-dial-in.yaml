@@ -1,0 +1,30 @@
+appId: com.northfield.shotdial
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible:
+      id: "nav_grinder"
+    timeout: 15000
+- tapOn:
+    id: "nav_grinder"
+- extendedWaitUntil:
+    visible:
+      id: "grinder_click_text"
+    timeout: 10000
+- assertVisible:
+    id: "grinder_microns_text"
+- tapOn:
+    id: "grinder_chip_grinder_comandante_c40"
+- tapOn:
+    id: "btn_click_plus"
+- assertVisible:
+    id: "grinder_microns_text"
+- scrollUntilVisible:
+    element:
+      id: "translator_result_text"
+    direction: DOWN
+    timeout: 10000
+- assertVisible:
+    id: "translator_result_text"
+- takeScreenshot: "03_grinder_micron_dial"
